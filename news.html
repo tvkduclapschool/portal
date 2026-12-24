@@ -21,18 +21,20 @@
   .hero p{margin:0;color:#d6e2ee;font-size:14px}
 
   .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:26px 0 20px}
-  .cats{display:flex;gap:8px;flex-wrap:wrap}
-  .cat-btn{padding:8px 15px;border:1px solid var(--line);background:#fff;border-radius:20px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s}
-  .cat-btn:hover{border-color:var(--navy);color:var(--navy)}
+  .cats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .cat-btn,.lang-btn{padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:20px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s}
+  .cat-btn:hover,.lang-btn:hover{border-color:var(--navy);color:var(--navy)}
   .cat-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .search-inp{min-width:240px;flex:1;max-width:340px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px;background:#fff}
+  .lang-btn.active{background:var(--gold);color:#142d43;border-color:var(--gold)}
+  .search-inp{min-width:220px;flex:1;max-width:300px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13px;background:#fff}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding-bottom:60px}
   .card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 3px 12px rgba(9,45,75,.05);display:flex;flex-direction:column;transition:.2s}
   .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(9,45,75,.1)}
   .card img{width:100%;height:195px;object-fit:cover;background:#edf2f7}
   .card-body{padding:18px;display:flex;flex-direction:column;flex:1}
-  .meta{font-size:11px;font-weight:700;color:#9a762e;text-transform:uppercase;letter-spacing:.06em}
+  .meta{font-size:11px;font-weight:700;color:#9a762e;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+  .lang-pill{background:#f1f5f9;color:var(--navy);padding:2px 7px;border-radius:10px;font-size:10px}
   .card h3{margin:8px 0;color:var(--navy);font-size:17px;line-height:1.38}
   .card p{color:#475569;font-size:13px;line-height:1.6;margin:0 0 14px;flex:1}
   .read{font-size:12px;font-weight:700;color:#1559a6}
@@ -61,7 +63,10 @@
 <div class="container">
   <div class="tools">
     <div class="cats">
-      <button type="button" class="cat-btn active" onclick="locChuyenMuc('ALL',this)">Tất cả</button>
+      <button type="button" class="lang-btn active" onclick="locNgonNgu('ALL',this)">Tất cả</button>
+      <button type="button" class="lang-btn" onclick="locNgonNgu('vi',this)">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lang-btn" onclick="locNgonNgu('en',this)">🇬🇧 English</button>
+      <button type="button" class="cat-btn active" onclick="locChuyenMuc('ALL',this)">Mọi mục</button>
       <button type="button" class="cat-btn" onclick="locChuyenMuc('COMMUNITY',this)">Cộng đồng</button>
       <button type="button" class="cat-btn" onclick="locChuyenMuc('ACADEMICS',this)">Học thuật</button>
       <button type="button" class="cat-btn" onclick="locChuyenMuc('SCHOOL LIFE',this)">Đời sống học đường</button>
@@ -88,13 +93,19 @@
   const db=firebase.firestore();
   const FALLBACK="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80";
   const CAT_VI={"COMMUNITY":"Cộng đồng","ACADEMICS":"Học thuật","SCHOOL LIFE":"Đời sống học đường"};
-  let allNews=[], curCat="ALL";
+  let allNews=[], curCat="ALL", curLang="ALL";
 
   db.collection("news").orderBy("time","desc").get().then(snap=>{
     snap.forEach(doc=>allNews.push({id:doc.id,...doc.data()}));
     veTin();
   }).catch(e=>document.getElementById('list-tin').innerHTML="<p style='color:red'>Lỗi: "+e.message+"</p>");
 
+  function locNgonNgu(l,btn){
+    curLang=l;
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    veTin();
+  }
   function locChuyenMuc(cat,btn){
     curCat=cat;
     document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
@@ -104,21 +115,27 @@
   function veTin(){
     const q=(document.getElementById('q').value||"").toLowerCase().trim();
     const ds=allNews.filter(t=>{
+      const l=t.lang||"vi";
+      const mL=curLang==="ALL"||l===curLang;
       const mC=curCat==="ALL"||t.category===curCat;
       const mQ=(t.title||"").toLowerCase().includes(q)||(t.desc||"").toLowerCase().includes(q);
-      return mC&&mQ;
+      return mL&&mC&&mQ;
     });
     const el=document.getElementById('list-tin');
     if(!ds.length){ el.innerHTML="<p>Không tìm thấy bài viết phù hợp.</p>"; return; }
     el.innerHTML=ds.map(t=>{
+      const l=t.lang||"vi";
       const dt=t.time&&t.time.toDate?t.time.toDate().toLocaleDateString('vi-VN'):'';
       return `<a class="card" href="news-detail.html?id=${t.id}">
         <img src="${t.image||FALLBACK}" alt="${t.title}" onerror="this.src='${FALLBACK}'">
         <div class="card-body">
-          <div class="meta">${CAT_VI[t.category]||t.category||'TIN TỨC'}${dt?' · '+dt:''}</div>
+          <div class="meta">
+            <span>${l==='en'?(t.category||'NEWS'):(CAT_VI[t.category]||t.category||'TIN TỨC')}${dt?' · '+dt:''}</span>
+            <span class="lang-pill">${l==='en'?'🇬🇧 EN':'🇻🇳 VI'}</span>
+          </div>
           <h3>${t.title}</h3>
           <p>${t.desc||''}</p>
-          <span class="read">ĐỌC CHI TIẾT →</span>
+          <span class="read">${l==='en'?'READ STORY →':'ĐỌC CHI TIẾT →'}</span>
         </div>
       </a>`;
     }).join('');

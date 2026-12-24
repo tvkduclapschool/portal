@@ -129,7 +129,7 @@
     <button type="button" class="tab-btn" onclick="chuyenTab('readers',this)">👥 Bạn đọc</button>
     <button type="button" class="tab-btn" onclick="chuyenTab('pdfs',this)">📄 Tủ sách số (PDF)</button>
     <button type="button" class="tab-btn" onclick="chuyenTab('news',this)">📰 Tin tức &amp; Hoạt động</button>
-      <button type="button" class="tab-btn" onclick="chuyenTab('home',this)">⚙️ Giao diện trang chủ</button>
+    <button type="button" class="tab-btn" onclick="chuyenTab('home',this)">⚙️ Giao diện trang chủ</button>
   </div>
 </div>
 
@@ -372,6 +372,11 @@
 
       <div class="card">
         <h2>⚙️ Xuất bản bài viết</h2>
+        <label>Ngôn ngữ bài viết</label>
+        <select id="news-lang">
+          <option value="vi">🇻🇳 Tiếng Việt</option>
+          <option value="en">🇬🇧 English</option>
+        </select>
         <label>Chuyên mục</label>
         <select id="category">
           <option value="COMMUNITY">Cộng đồng</option>
@@ -393,15 +398,14 @@
       <h2>📰 Danh sách bài viết đã đăng</h2>
       <div style="overflow-x:auto">
         <table>
-          <thead><tr><th>Ảnh</th><th>Tiêu đề</th><th>Chuyên mục</th><th>Ngày đăng</th><th>Thao tác</th></tr></thead>
-          <tbody id="list-news"><tr><td colspan="5">Đang tải...</td></tr></tbody>
+          <thead><tr><th>Ảnh</th><th>Tiêu đề</th><th>Ngôn ngữ</th><th>Chuyên mục</th><th>Ngày đăng</th><th>Thao tác</th></tr></thead>
+          <tbody id="list-news"><tr><td colspan="6">Đang tải...</td></tr></tbody>
         </table>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ ==================== -->
 <!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ (SONG NGỮ VI - EN) ==================== -->
 <div id="tab-home" class="tab-panel">
   <div class="container">
@@ -511,6 +515,7 @@
     </div>
   </div>
 </div>
+
 <!-- ==================== MODAL QUẢN LÝ BẢN SAO & IN QR ==================== -->
 <div class="modal" id="qr-modal" onclick="if(event.target===this)dongModal()">
   <div class="modal-box">
@@ -563,7 +568,7 @@
     document.getElementById('tab-'+id).classList.add('active');
     if(id==='news') taiTin();
     else if(id==='pdfs') taiPDF();
-        else if(id==='home') taiTrangChu();
+    else if(id==='home') taiTrangChu();
     else taiTatCaThuVien();
   }
 
@@ -1020,7 +1025,7 @@
     });
   }
 
-  // --- TIN TỨC ---
+  // --- TIN TỨC (SONG NGỮ VI - EN) ---
   const editor=document.getElementById('editor');
   function fmt(c,v=null){ editor.focus(); document.execCommand(c,false,v); }
   function chenLink(){ const u=prompt("Dán đường dẫn URL:"); if(u) fmt('createLink',u); }
@@ -1047,7 +1052,14 @@
     const id=document.getElementById('edit-id').value;
     const title=document.getElementById('title').value.trim();
     if(!title){ alert("Chưa nhập tiêu đề!"); return; }
-    const data={category:document.getElementById('category').value,title,image:chuyenLinkAnh(document.getElementById('image').value)||FALLBACK_NEWS,desc:document.getElementById('desc').value.trim(),content:editor.innerHTML};
+    const data={
+      lang:document.getElementById('news-lang').value,
+      category:document.getElementById('category').value,
+      title,
+      image:chuyenLinkAnh(document.getElementById('image').value)||FALLBACK_NEWS,
+      desc:document.getElementById('desc').value.trim(),
+      content:editor.innerHTML
+    };
     const st=document.getElementById('status'); st.style.color="#092d4b"; st.innerText="⏳ Đang lưu...";
     const p=id?db.collection("news").doc(id).update(data):db.collection("news").add({...data,time:new Date()});
     p.then(()=>{ st.style.color="green"; st.innerText=id?"✅ Đã cập nhật!":"✅ Đã đăng bài!"; huySuaTin(); taiTin(); })
@@ -1056,6 +1068,7 @@
   function suaTin(id){
     const t=allNews.find(x=>x.id===id); if(!t) return;
     document.getElementById('edit-id').value=id;
+    document.getElementById('news-lang').value=t.lang||"vi";
     document.getElementById('category').value=t.category||"COMMUNITY";
     document.getElementById('title').value=t.title||"";
     document.getElementById('image').value=t.image||"";
@@ -1069,6 +1082,7 @@
   function huySuaTin(){
     document.getElementById('edit-id').value=""; document.getElementById('title').value="";
     document.getElementById('image').value=""; document.getElementById('desc').value="";
+    document.getElementById('news-lang').value="vi";
     editor.innerHTML="<p></p>";
     document.getElementById('form-title').innerText="✍️ Soạn bài viết mới";
     document.getElementById('btn-submit').innerText="🚀 ĐĂNG BÀI VIẾT";
@@ -1079,22 +1093,26 @@
     db.collection("news").orderBy("time","desc").get().then(snap=>{
       allNews=[]; snap.forEach(d=>allNews.push({id:d.id,...d.data()}));
       const tb=document.getElementById('list-news');
-      if(!allNews.length){ tb.innerHTML='<tr><td colspan="5">Chưa có bài viết.</td></tr>'; return; }
-      tb.innerHTML=allNews.map(t=>`<tr>
-        <td><img class="thumb" src="${t.image||FALLBACK_NEWS}" onerror="this.src='${FALLBACK_NEWS}'"></td>
-        <td><strong>${t.title}</strong></td>
-        <td>${t.category||''}</td>
-        <td>${fmtDate(t.time)}</td>
-        <td>
-          <a class="btn-sm b-view" href="news-detail.html?id=${t.id}" target="_blank">Xem</a>
-          <button type="button" class="btn-sm b-edit" onclick="suaTin('${t.id}')">Sửa</button>
-          <button type="button" class="btn-sm b-del" onclick="if(confirm('Xóa bài?'))db.collection('news').doc('${t.id}').delete().then(taiTin)">Xóa</button>
-        </td>
-      </tr>`).join('');
+      if(!allNews.length){ tb.innerHTML='<tr><td colspan="6">Chưa có bài viết.</td></tr>'; return; }
+      tb.innerHTML=allNews.map(t=>{
+        const l=t.lang||"vi";
+        return `<tr>
+          <td><img class="thumb" src="${t.image||FALLBACK_NEWS}" onerror="this.src='${FALLBACK_NEWS}'"></td>
+          <td><strong>${t.title}</strong></td>
+          <td><span class="badge ${l==='en'?'bg-warn':'bg-ok'}">${l==='en'?'🇬🇧 EN':'🇻🇳 VI'}</span></td>
+          <td>${t.category||''}</td>
+          <td>${fmtDate(t.time)}</td>
+          <td>
+            <a class="btn-sm b-view" href="news-detail.html?id=${t.id}" target="_blank">Xem</a>
+            <button type="button" class="btn-sm b-edit" onclick="suaTin('${t.id}')">Sửa</button>
+            <button type="button" class="btn-sm b-del" onclick="if(confirm('Xóa bài?'))db.collection('news').doc('${t.id}').delete().then(taiTin)">Xóa</button>
+          </td>
+        </tr>`;
+      }).join('');
     });
   }
-// --- GIAO DIỆN TRANG CHỦ (CMS) ---
- // --- GIAO DIỆN TRANG CHỦ (CMS SONG NGỮ VI - EN) ---
+
+  // --- GIAO DIỆN TRANG CHỦ (CMS SONG NGỮ VI - EN) ---
   async function taiTrangChu(){
     try{
       const doc = await db.collection("site_settings").doc("homepage").get();

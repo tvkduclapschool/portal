@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chi Tiết Tin Tức | Trường TVK</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=block" rel="stylesheet">
 <style>
   :root{--ink:#102b4e;--navy:#092d4b;--gold:#efc65c;--muted:#64748b;--line:#e3e9ef;--serif:"Playfair Display",serif;--sans:"Be Vietnam Pro",Arial,sans-serif}
-  *{box-sizing:border-box} body{margin:0;background:#f5f7fa;color:var(--ink);font-family:var(--sans)} a{text-decoration:none;color:inherit}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5f7fa;color:var(--ink);font-family:var(--sans);overflow-y:scroll}
+  a{text-decoration:none;color:inherit}
   .container{width:min(880px,calc(100% - 32px));margin:auto}
   header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
   .nav{height:70px;display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -15,18 +17,18 @@
   .navlinks{display:flex;gap:16px;align-items:center;font-size:13px;font-weight:700}
   .navlinks a:hover{color:#1559a6}
   .btn-admin{padding:8px 13px;background:var(--navy);color:#fff;border-radius:6px;font-size:12px}
-  article{background:#fff;margin:28px auto 30px;padding:38px;border-radius:12px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(9,45,75,.05)}
+  article{background:#fff;margin:28px auto 30px;padding:38px;border-radius:12px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(9,45,75,.05);min-height:420px}
   .top-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
   .meta{color:#9a762e;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
   .share-btn{padding:6px 12px;border:1px solid var(--line);background:#f8fafc;color:var(--navy);border-radius:6px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
   .share-btn:hover{background:var(--gold);border-color:var(--gold)}
   h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.25;margin:14px 0 18px;color:var(--navy)}
   .sapo{font-size:16px;font-weight:500;line-height:1.7;color:#334e68;border-left:4px solid var(--gold);padding-left:16px;margin-bottom:24px}
-  .cover{width:100%;max-height:460px;object-fit:cover;border-radius:8px;margin-bottom:26px;background:#edf2f7}
+  .cover{width:100%;aspect-ratio:16/9;max-height:460px;object-fit:cover;border-radius:8px;margin-bottom:26px;background:#edf2f7;display:block}
   .content{font-size:15.5px;line-height:1.85;color:#243b53}
   .content h2,.content h3{font-family:var(--serif);color:var(--navy);margin:24px 0 12px}
   .content p{margin:0 0 14px}
-  .content img{max-width:100%;height:auto;border-radius:8px;margin:16px 0;display:block}
+  .content img{max-width:100%;height:auto;border-radius:8px;margin:16px 0;display:block;background:#edf2f7}
   .content iframe,.content video{width:100%;max-height:450px;border:0;border-radius:8px;margin:18px 0;background:#000}
   .content iframe{height:420px}
   .content blockquote{border-left:4px solid var(--gold);margin:18px 0;padding:10px 18px;background:#f8fafc;font-style:italic;color:#334155}
@@ -36,7 +38,7 @@
   .related h2{font-family:var(--serif);font-size:22px;color:var(--navy);margin:0 0 14px}
   .rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
   .rel-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-  .rel-card img{width:100%;height:140px;object-fit:cover}
+  .rel-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#edf2f7}
   .rel-card div{padding:12px;font-size:14px;font-weight:700;color:var(--navy);line-height:1.35}
   footer{background:var(--navy);color:#b6c6d7;text-align:center;padding:20px;font-size:12px}
   @media(max-width:600px){article{padding:22px}.content iframe{height:240px}}
@@ -45,11 +47,11 @@
 <body>
 <header>
   <div class="container nav">
-    <a class="brand" href="index.html"><span class="mark">TVK</span><span>TIN TỨC TRƯỜNG TVK</span></a>
+    <a class="brand" href="index.html"><span class="mark">TVK</span><span id="brand-label">TIN TỨC TRƯỜNG TVK</span></a>
     <div class="navlinks">
-      <a href="index.html">Trang chủ</a>
-      <a href="news.html">Tin tức</a>
-      <a href="library.html">Thư viện</a>
+      <a href="index.html" id="nav-home">Trang chủ</a>
+      <a href="news.html" id="nav-news">Tin tức</a>
+      <a href="library.html" id="nav-lib">Thư viện</a>
       <a href="admin.html" class="btn-admin">ADMIN ↗</a>
     </div>
   </div>
@@ -58,7 +60,7 @@
 <div class="container">
   <article id="article-box"><p>Đang tải bài viết...</p></article>
   <section class="related" id="related-box" style="display:none">
-    <h2>Tin tức liên quan</h2>
+    <h2 id="related-heading">Tin tức liên quan</h2>
     <div class="rel-grid" id="related-grid"></div>
   </section>
 </div>
@@ -80,11 +82,23 @@
   const db=firebase.firestore();
   const FALLBACK="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80";
   const CAT_VI={"COMMUNITY":"Cộng đồng","ACADEMICS":"Học thuật","SCHOOL LIFE":"Đời sống học đường"};
+  const CAT_EN={"COMMUNITY":"Community","ACADEMICS":"Academics","SCHOOL LIFE":"School Life"};
   const id=new URLSearchParams(window.location.search).get("id");
   const box=document.getElementById("article-box");
+  let currentLang="vi";
 
   function copyLink(){
-    navigator.clipboard.writeText(window.location.href).then(()=>alert("Đã sao chép liên kết bài viết!"));
+    navigator.clipboard.writeText(window.location.href).then(()=>alert(currentLang==="en"?"Link copied!":"Đã sao chép liên kết bài viết!"));
+  }
+
+  function applyLangUI(lang){
+    document.documentElement.lang=lang;
+    const isEn=lang==="en";
+    document.getElementById("brand-label").textContent=isEn?"TVK SCHOOL NEWS":"TIN TỨC TRƯỜNG TVK";
+    document.getElementById("nav-home").textContent=isEn?"Home":"Trang chủ";
+    document.getElementById("nav-news").textContent=isEn?"News":"Tin tức";
+    document.getElementById("nav-lib").textContent=isEn?"Library":"Thư viện";
+    document.getElementById("related-heading").textContent=isEn?"Related News":"Tin tức liên quan";
   }
 
   if(!id){
@@ -93,35 +107,44 @@
     db.collection("news").doc(id).get().then(doc=>{
       if(!doc.exists){ box.innerHTML="<p>Bài viết không tồn tại hoặc đã bị xóa.</p>"; return; }
       const tin=doc.data();
-      const catLabel=CAT_VI[tin.category]||tin.category||"TIN TỨC";
-      const dateStr=tin.time&&tin.time.toDate?tin.time.toDate().toLocaleDateString('vi-VN'):'';
-      document.title=tin.title+" | Trường TVK";
+      currentLang=tin.lang||"vi";
+      const isEn=currentLang==="en";
+      applyLangUI(currentLang);
+
+      const catLabel=(isEn?CAT_EN[tin.category]:CAT_VI[tin.category])||tin.category||(isEn?"NEWS":"TIN TỨC");
+      const dateStr=tin.time&&tin.time.toDate?tin.time.toDate().toLocaleDateString(isEn?'en-US':'vi-VN'):'';
+      document.title=tin.title+(isEn?" | TVK School":" | Trường TVK");
       box.innerHTML=`
         <div class="top-meta">
           <div class="meta">${catLabel}${dateStr?' · '+dateStr:''}</div>
-          <button type="button" class="share-btn" onclick="copyLink()">🔗 Chia sẻ liên kết</button>
+          <button type="button" class="share-btn" onclick="copyLink()">${isEn?"🔗 Copy link":"🔗 Chia sẻ liên kết"}</button>
         </div>
         <h1>${tin.title}</h1>
         ${tin.desc?`<div class="sapo">${tin.desc}</div>`:''}
         <img class="cover" src="${tin.image||FALLBACK}" alt="${tin.title}" onerror="this.src='${FALLBACK}'">
         <div class="content">${tin.content||tin.desc||''}</div>
         <div class="back-bar">
-          <a href="news.html">← Tất cả tin tức</a>
-          <a href="library.html">Khám phá Thư viện →</a>
+          <a href="news.html">${isEn?"← All news":"← Tất cả tin tức"}</a>
+          <a href="library.html">${isEn?"Explore Library →":"Khám phá Thư viện →"}</a>
         </div>
       `;
-    });
 
-    db.collection("news").orderBy("time","desc").limit(4).get().then(snap=>{
-      const rel=[]; snap.forEach(d=>{ if(d.id!==id) rel.push({id:d.id,...d.data()}); });
-      if(!rel.length) return;
-      document.getElementById('related-box').style.display='block';
-      document.getElementById('related-grid').innerHTML=rel.slice(0,3).map(t=>`
-        <a class="rel-card" href="news-detail.html?id=${t.id}">
-          <img src="${t.image||FALLBACK}" alt="${t.title}" onerror="this.src='${FALLBACK}'">
-          <div>${t.title}</div>
-        </a>
-      `).join('');
+      // Tải tin liên quan cùng ngôn ngữ
+      db.collection("news").orderBy("time","desc").limit(20).get().then(snap=>{
+        const rel=[];
+        snap.forEach(d=>{
+          const data=d.data();
+          if(d.id!==id && (data.lang||"vi")===currentLang) rel.push({id:d.id,...data});
+        });
+        if(!rel.length) return;
+        document.getElementById('related-box').style.display='block';
+        document.getElementById('related-grid').innerHTML=rel.slice(0,3).map(t=>`
+          <a class="rel-card" href="news-detail.html?id=${t.id}">
+            <img src="${t.image||FALLBACK}" alt="${t.title}" onerror="this.src='${FALLBACK}'">
+            <div>${t.title}</div>
+          </a>
+        `).join('');
+      });
     });
   }
 </script>
