@@ -129,6 +129,7 @@
     <button type="button" class="tab-btn" onclick="chuyenTab('readers',this)">👥 Bạn đọc</button>
     <button type="button" class="tab-btn" onclick="chuyenTab('pdfs',this)">📄 Tủ sách số (PDF)</button>
     <button type="button" class="tab-btn" onclick="chuyenTab('news',this)">📰 Tin tức &amp; Hoạt động</button>
+      <button type="button" class="tab-btn" onclick="chuyenTab('home',this)">⚙️ Giao diện trang chủ</button>
   </div>
 </div>
 
@@ -400,6 +401,116 @@
   </div>
 </div>
 
+<!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ ==================== -->
+<!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ (SONG NGỮ VI - EN) ==================== -->
+<div id="tab-home" class="tab-panel">
+  <div class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h2>⚙️ Chỉnh sửa nội dung trang chủ (Việt – Anh)</h2>
+        <p class="hint" style="margin-bottom:12px">Điền cả 2 cột để khi người xem bấm nút đổi ngôn ngữ, nội dung đều tự động cập nhật.</p>
+
+        <div class="row2">
+          <div>
+            <label>🇻🇳 Tiêu đề lớn (Hero - VI)</label>
+            <input id="hm-hero" placeholder="VD: Nuôi dưỡng trí tuệ. Hình thành nhân cách.">
+          </div>
+          <div>
+            <label>🇬🇧 Hero Title (EN)</label>
+            <input id="hm-hero-en" placeholder="Ex: Nurturing minds. Forming hearts.">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>🇻🇳 Mô tả ngắn dưới tiêu đề (VI)</label>
+            <textarea id="hm-intro" rows="2" placeholder="Giới thiệu ngắn về trường..."></textarea>
+          </div>
+          <div>
+            <label>🇬🇧 Hero Intro (EN)</label>
+            <textarea id="hm-intro-en" rows="2" placeholder="Short intro about the school..."></textarea>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>🇻🇳 Tiêu đề mục Giới thiệu (VI)</label>
+            <input id="hm-aboutH" placeholder="Nền giáo dục nhìn nhận con người toàn diện.">
+          </div>
+          <div>
+            <label>🇬🇧 About Heading (EN)</label>
+            <input id="hm-aboutH-en" placeholder="Education that sees the whole person.">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>🇻🇳 Đoạn văn Giới thiệu (VI)</label>
+            <textarea id="hm-aboutP" rows="3" placeholder="Nội dung giới thiệu về nhà trường..."></textarea>
+          </div>
+          <div>
+            <label>🇬🇧 About Paragraph (EN)</label>
+            <textarea id="hm-aboutP-en" rows="3" placeholder="About Truong Vinh Ky School..."></textarea>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>🇻🇳 Tiêu đề mục Tuyển sinh (VI)</label>
+            <input id="hm-admH" placeholder="Hành trình của bạn bắt đầu từ đây.">
+          </div>
+          <div>
+            <label>🇬🇧 Admissions Heading (EN)</label>
+            <input id="hm-admH-en" placeholder="Your journey starts here.">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label>🇻🇳 Câu trích dẫn cuối trang (VI)</label>
+            <textarea id="hm-quote" rows="2" placeholder="Cùng nhau xây dựng cộng đồng..."></textarea>
+          </div>
+          <div>
+            <label>🇬🇧 Footer Quote (EN)</label>
+            <textarea id="hm-quote-en" rows="2" placeholder="Together, we build a community..."></textarea>
+          </div>
+        </div>
+
+        <div class="row3">
+          <div><label>Số điện thoại</label><input id="hm-phone" placeholder="0261 3 620 999"></div>
+          <div><label>Email</label><input id="hm-email" placeholder="info@tvkduclap.edu.vn"></div>
+          <div><label>Địa chỉ</label><input id="hm-address" placeholder="Đức Lập, Lâm Đồng"></div>
+        </div>
+        <label>Link Facebook</label>
+        <input id="hm-fb" placeholder="https://facebook.com/...">
+      </div>
+
+      <div class="card">
+        <h2>🖼️ Ảnh trang chủ &amp; Lưu</h2>
+        <label>Ảnh nền đầu trang (Hero Banner)</label>
+        <input id="hm-heroImg" placeholder="Dán link ảnh hoặc tải từ máy..." oninput="previewImg('hm-heroImg','hm-hero-prev')">
+        <button type="button" class="btn-sec" onclick="document.getElementById('up-hm-hero').click()">⬆️ Tải ảnh từ máy</button>
+        <input type="file" id="up-hm-hero" accept="image/*" style="display:none" onchange="uploadAnhBia(this,'hm-heroImg','hm-hero-prev')">
+        <img id="hm-hero-prev" class="preview-img" alt="Hero preview">
+
+        <label>Ảnh mục Giới thiệu</label>
+        <input id="hm-aboutImg" placeholder="Dán link ảnh hoặc tải từ máy..." oninput="previewImg('hm-aboutImg','hm-about-prev')">
+        <button type="button" class="btn-sec" onclick="document.getElementById('up-hm-about').click()">⬆️ Tải ảnh từ máy</button>
+        <input type="file" id="up-hm-about" accept="image/*" style="display:none" onchange="uploadAnhBia(this,'hm-aboutImg','hm-about-prev')">
+        <img id="hm-about-prev" class="preview-img" alt="About preview">
+
+        <label>Ảnh mục Tuyển sinh</label>
+        <input id="hm-admImg" placeholder="Dán link ảnh hoặc tải từ máy..." oninput="previewImg('hm-admImg','hm-adm-prev')">
+        <button type="button" class="btn-sec" onclick="document.getElementById('up-hm-adm').click()">⬆️ Tải ảnh từ máy</button>
+        <input type="file" id="up-hm-adm" accept="image/*" style="display:none" onchange="uploadAnhBia(this,'hm-admImg','hm-adm-prev')">
+        <img id="hm-adm-prev" class="preview-img" alt="Admissions preview">
+
+        <button type="button" class="btn-main" onclick="luuTrangChu()">💾 LƯU GIAO DIỆN TRANG CHỦ</button>
+        <p id="hm-status" class="status-msg"></p>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- ==================== MODAL QUẢN LÝ BẢN SAO & IN QR ==================== -->
 <div class="modal" id="qr-modal" onclick="if(event.target===this)dongModal()">
   <div class="modal-box">
@@ -452,6 +563,7 @@
     document.getElementById('tab-'+id).classList.add('active');
     if(id==='news') taiTin();
     else if(id==='pdfs') taiPDF();
+        else if(id==='home') taiTrangChu();
     else taiTatCaThuVien();
   }
 
@@ -981,7 +1093,63 @@
       </tr>`).join('');
     });
   }
-
+// --- GIAO DIỆN TRANG CHỦ (CMS) ---
+ // --- GIAO DIỆN TRANG CHỦ (CMS SONG NGỮ VI - EN) ---
+  async function taiTrangChu(){
+    try{
+      const doc = await db.collection("site_settings").doc("homepage").get();
+      if(!doc.exists) return;
+      const d = doc.data();
+      const map = {
+        'hm-hero':'hero','hm-intro':'intro','hm-aboutH':'aboutH','hm-aboutP':'aboutP',
+        'hm-admH':'admH','hm-quote':'quote',
+        'hm-hero-en':'hero_en','hm-intro-en':'intro_en','hm-aboutH-en':'aboutH_en',
+        'hm-aboutP-en':'aboutP_en','hm-admH-en':'admH_en','hm-quote-en':'quote_en',
+        'hm-phone':'phone','hm-email':'email','hm-address':'address','hm-fb':'fb',
+        'hm-heroImg':'heroImg','hm-aboutImg':'aboutImg','hm-admImg':'admImg'
+      };
+      for(const [elId, key] of Object.entries(map)){
+        if(d[key] !== undefined) document.getElementById(elId).value = d[key];
+      }
+      previewImg('hm-heroImg','hm-hero-prev');
+      previewImg('hm-aboutImg','hm-about-prev');
+      previewImg('hm-admImg','hm-adm-prev');
+    }catch(e){
+      console.error("Lỗi tải cấu hình trang chủ:", e);
+    }
+  }
+  async function luuTrangChu(){
+    const st = document.getElementById('hm-status');
+    st.style.color="#092d4b"; st.innerText="⏳ Đang lưu...";
+    const data = {
+      hero: document.getElementById('hm-hero').value.trim(),
+      intro: document.getElementById('hm-intro').value.trim(),
+      aboutH: document.getElementById('hm-aboutH').value.trim(),
+      aboutP: document.getElementById('hm-aboutP').value.trim(),
+      admH: document.getElementById('hm-admH').value.trim(),
+      quote: document.getElementById('hm-quote').value.trim(),
+      hero_en: document.getElementById('hm-hero-en').value.trim(),
+      intro_en: document.getElementById('hm-intro-en').value.trim(),
+      aboutH_en: document.getElementById('hm-aboutH-en').value.trim(),
+      aboutP_en: document.getElementById('hm-aboutP-en').value.trim(),
+      admH_en: document.getElementById('hm-admH-en').value.trim(),
+      quote_en: document.getElementById('hm-quote-en').value.trim(),
+      phone: document.getElementById('hm-phone').value.trim(),
+      email: document.getElementById('hm-email').value.trim(),
+      address: document.getElementById('hm-address').value.trim(),
+      fb: document.getElementById('hm-fb').value.trim(),
+      heroImg: chuyenLinkAnh(document.getElementById('hm-heroImg').value),
+      aboutImg: chuyenLinkAnh(document.getElementById('hm-aboutImg').value),
+      admImg: chuyenLinkAnh(document.getElementById('hm-admImg').value),
+      updatedAt: new Date()
+    };
+    try{
+      await db.collection("site_settings").doc("homepage").set(data, {merge:true});
+      st.style.color="green"; st.innerText="✅ Đã lưu cả Tiếng Việt & Tiếng Anh!";
+    }catch(e){
+      st.style.color="red"; st.innerText="❌ Lỗi: "+e.message;
+    }
+  }
   // Khởi động mặc định vào tab Đầu sách & Bản sao
   taiTatCaThuVien();
 </script>

@@ -86,5 +86,44 @@ let lang="en";function toggleLang(){lang=lang==="en"?"vi":"en";document.document
     });
     grid.innerHTML = html;
   });
+// Tự động tải nội dung song ngữ VI/EN & ảnh trang chủ từ Firebase (site_settings/homepage)
+  db.collection("site_settings").doc("homepage").get().then((doc) => {
+    if (!doc.exists) return;
+    const d = doc.data();
+    const keys = ["hero", "intro", "aboutH", "aboutP", "admH", "quote"];
+    keys.forEach(k => {
+      if (d[k]) dict.vi[k] = d[k];
+      if (d[k + "_en"]) dict.en[k] = d[k + "_en"];
+    });
+    // Áp dụng ngay theo ngôn ngữ đang hiển thị trên trang chủ
+    document.querySelectorAll("[data-key]").forEach(el => {
+      const k = el.dataset.key;
+      if (dict[lang] && dict[lang][k]) el.innerHTML = dict[lang][k];
+    });
+
+    if (d.heroImg) {
+      const hero = document.querySelector(".hero");
+      if (hero) hero.style.backgroundImage = `url('${d.heroImg}')`;
+    }
+    if (d.aboutImg) {
+      const img = document.querySelector(".story-image img");
+      if (img) img.src = d.aboutImg;
+    }
+    if (d.admImg) {
+      const adm = document.querySelector(".admission-photo");
+      if (adm) adm.style.backgroundImage = `url('${d.admImg}')`;
+    }
+    if (d.fb) {
+      document.querySelectorAll('footer a').forEach(a => {
+        if (a.textContent.toLowerCase().includes('facebook')) a.href = d.fb;
+      });
+    }
+    if (d.phone || d.email) {
+      const right = document.querySelector('.announcement .right');
+      if (right) {
+        right.innerHTML = `✉ ${d.email || 'info@tvkduclap.edu.vn'}  ☎ ${d.phone || '0261 3 620 999'}  <a href="admin.html">QUẢN TRỊ ↗</a>`;
+      }
+    }
+  }).catch(() => {});
 </script>
 </body></html>
