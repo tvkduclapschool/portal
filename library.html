@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Thư viện Trường THCS & THPT Trương Vĩnh Ký – Đức Lập">
+<title>TVK Library | Thư viện Trường THCS & THPT Trương Vĩnh Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#092d4b;--navy2:#123c5d;--gold:#efc65c;--gold-dark:#9a762e;
+    --ink:#172b40;--muted:#64748b;--line:#e3e9ef;--paper:#f5f7fa;--white:#fff;
+    --ok:#166534;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--err:#991b1b;--errbg:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:14px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+
+  .topbar{min-height:74px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 4%;gap:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#123c5d;border:3px solid var(--gold);color:var(--gold);font-weight:800;font-size:14px;letter-spacing:-1px}
+  .brand b{font-size:20px;letter-spacing:.6px;display:block;line-height:1.1}
+  .brand small{font-size:10px;color:#d6e0e9;letter-spacing:.08em}
+  .top-quote{font-family:"Playfair Display",serif;font-style:italic;color:#f6d77f;font-size:15px}
+  .top-quote i{color:var(--gold);padding:0 8px;font-style:normal}
+  .top-actions{display:flex;align-items:center;gap:10px}
+  .login{border:1px solid #69849a;padding:9px 16px;border-radius:7px;font-size:13px;font-weight:600;transition:.2s}
+  .login:hover{background:#ffffff1a}
+  .login.gold{background:var(--gold);color:#142d43;border-color:var(--gold);font-weight:700}
+
+  .nav{background:var(--navy2);color:#fff;display:flex;justify-content:center;gap:6px;padding:9px 3%;flex-wrap:wrap;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .nav a{padding:10px 14px;border-radius:7px;font-size:13px;font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+  .nav a.active,.nav a:hover{background:var(--gold);color:#142d43}
+
+  .hero{
+    min-height:300px;position:relative;color:#fff;display:flex;align-items:center;
+    background:linear-gradient(90deg,rgba(4,23,38,.92) 0%,rgba(4,23,38,.62) 55%,rgba(4,23,38,.22) 100%),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85") center/cover;
+  }
+  .hero-content{position:relative;z-index:1;width:min(1180px,92%);margin:auto;padding:40px 0}
+  .eyebrow{font-size:11px;letter-spacing:2px;color:#f4d27c;font-weight:700;text-transform:uppercase;margin:0}
+  .hero h1{font:700 clamp(34px,4.8vw,54px) "Playfair Display",serif;margin:8px 0 10px;line-height:1.1}
+  .hero p{color:#edf2f5;margin:0;font-size:15px}
+  .search{display:flex;background:#fff;border-radius:9px;padding:5px;max-width:620px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  .search input{flex:1;border:0;padding:12px 14px;font:inherit;min-width:0;outline:none;color:var(--ink)}
+  .search button{border:0;background:var(--gold);padding:0 24px;border-radius:7px;font-weight:700;color:#17334b;transition:.2s}
+  .search button:hover{filter:brightness(1.05)}
+  .quick-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#f1f5f9}
+  .quick-links a{text-decoration:underline;text-underline-offset:4px}
+  .quick-links a:hover{color:var(--gold)}
+
+  .wrap{width:min(1260px,94%);margin:22px auto 40px}
+  .shortcuts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+  .shortcuts a{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 8px;text-align:center;box-shadow:0 3px 12px rgba(18,43,64,.04);display:flex;flex-direction:column;gap:4px;transition:.2s}
+  .shortcuts a:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .shortcuts strong{font-size:22px;color:#1d5a86}
+  .shortcuts b{font-size:13px;color:var(--navy)}
+  .shortcuts small{font-size:11px;color:var(--muted)}
+
+  .dashboard{display:grid;grid-template-columns:250px minmax(0,1fr) 260px;gap:18px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 3px 14px rgba(18,43,64,.04);margin-bottom:18px}
+  .panel h2{font-size:16px;margin:0 0 14px;color:var(--navy);display:flex;align-items:center;gap:8px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+  .section-head h2{margin:0}
+  .section-head a,.text-link{font-size:12px;font-weight:700;color:var(--gold-dark)}
+  .section-head a:hover,.text-link:hover{text-decoration:underline}
+
+  .library-photo{
+    height:130px;border-radius:8px;margin-bottom:14px;color:#fff;
+    background:linear-gradient(135deg,rgba(9,45,75,.82),rgba(18,60,93,.65)),url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=80") center/cover;
+    display:grid;place-content:center;text-align:center;font:700 20px "Playfair Display",serif;letter-spacing:1.5px;
+  }
+  .library-info p{font-size:12px;line-height:1.65;margin:10px 0;color:#334155}
+  .dark-button{display:block;text-align:center;background:var(--navy);color:#fff;padding:11px;border-radius:7px;margin-top:14px;font-size:13px;font-weight:700}
+  .dark-button:hover{background:var(--navy2)}
+
+  .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .mini-stat{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+  .mini-stat b{display:block;font-size:18px;color:var(--navy)}
+  .mini-stat span{font-size:11px;color:var(--muted)}
+
+  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .filter-bar input,.filter-bar select{padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;font-size:13px;background:#fff}
+  .filter-bar input{flex:1;min-width:200px}
+
+  .books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+  .book-card{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer}
+  .book-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(9,45,75,.09);border-color:#cbd5e1}
+  .book-card img{width:100%;height:200px;object-fit:cover;background:#edf2f7;display:block}
+  .book-body{padding:11px;display:flex;flex-direction:column;flex:1}
+  .book-cat{font-size:10px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;margin-bottom:4px}
+  .book-body h3{font-size:14px;margin:0 0 4px;color:var(--navy);line-height:1.35}
+  .book-author{font-size:12px;color:var(--muted);margin-bottom:8px;flex:1}
+  .book-foot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #f1f5f9;font-size:11px;gap:4px}
+  .badge{padding:3px 7px;border-radius:10px;font-weight:700;font-size:10px;white-space:nowrap}
+  .bg-ok{background:var(--okbg);color:var(--ok)}
+  .bg-warn{background:var(--warnbg);color:var(--warn)}
+  .bg-err{background:var(--errbg);color:var(--err)}
+  .ddc{font-family:monospace;background:#f1f5f9;padding:2px 5px;border-radius:4px;font-weight:700;color:var(--navy);font-size:10px}
+
+  .lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .event-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
+  .event-item:last-child{border-bottom:0}
+  .event-item img{width:64px;height:50px;object-fit:cover;border-radius:6px;flex-shrink:0}
+  .event-item b{color:var(--navy);display:block;margin-bottom:3px;line-height:1.3}
+  .event-item small{color:var(--muted)}
+
+  .reader{padding:0;overflow:hidden}
+  .reader h2{background:var(--navy);color:#fff;padding:15px 16px;margin:0;font-size:15px}
+  .reader>a,.reader>button{width:100%;background:#fff;border:0;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink)}
+  .reader>a:hover,.reader>button:hover{background:#f8fafc;color:var(--navy);font-weight:600}
+  .reader>a span,.reader>button span{color:var(--gold-dark);font-weight:700}
+  .note{margin:12px;background:#f8f4e9;border-radius:8px;padding:12px;font-size:12px;border-left:3px solid var(--gold)}
+  .note p{margin:4px 0 0;color:#475569;line-height:1.5}
+
+  .modal{display:none;position:fixed;inset:0;background:rgba(5,20,40,.65);z-index:100;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:12px;max-width:740px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:16px}
+  .modal-head h3{margin:0;font-size:18px;color:var(--navy)}
+  .btn-close{background:var(--errbg);color:var(--err);border:0;padding:6px 12px;border-radius:6px;font-weight:700;font-size:12px}
+  .detail-grid{display:grid;grid-template-columns:160px 1fr;gap:18px;margin-bottom:18px}
+  .detail-grid img{width:100%;height:220px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .detail-meta p{margin:6px 0;font-size:13px;line-height:1.55}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:#f1f5f9;color:var(--navy);font-size:11px;text-transform:uppercase}
+
+  footer{background:var(--navy);color:#fff;padding:26px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
+  footer b{color:var(--gold);font-size:18px}
+  footer small{color:#c6d3dd}
+
+  @media(max-width:1024px){
+    .dashboard{grid-template-columns:1fr 1fr}
+    .main-column{grid-column:1/-1;grid-row:1}
+    .shortcuts{grid-template-columns:repeat(3,1fr)}
+    .top-quote{display:none}
+  }
+  @media(max-width:640px){
+    .shortcuts{grid-template-columns:repeat(2,1fr)}
+    .dashboard{grid-template-columns:1fr}
+    .lower-grid,.detail-grid{grid-template-columns:1fr}
+    .detail-grid img{height:240px;max-width:180px}
+    .nav{justify-content:flex-start;overflow:auto;flex-wrap:nowrap}
+    .nav a{white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="library.html">
+    <span class="brand-mark">TVK</span>
+    <span><b>TVK LIBRARY</b><small>THƯ VIỆN TRƯỜNG THCS &amp; THPT TRƯƠNG VĨNH KÝ</small></span>
+  </a>
+  <div class="top-quote">Đọc để học <i>•</i> Học để sống <i>•</i> Sống để phục vụ</div>
+  <div class="top-actions">
+    <a class="login" href="index.html">Trang chủ trường</a>
+    <a class="login gold" href="admin.html">Quản trị ↗</a>
+  </div>
+</header>
+
+<nav class="nav">
+  <a class="active" href="#top">⌂ Trang chủ</a>
+  <a href="#catalog">⌕ Tra cứu sách</a>
+  <a href="#new">◫ Sách mới</a>
+  <a href="#digital">▤ Tủ sách số (PDF)</a>
+  <a href="#events">▦ Hoạt động thư viện</a>
+  <a href="#about">ⓘ Giới thiệu</a>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-content">
+    <p class="eyebrow">TRI THỨC · HỌC TẬP · CẢM HỨNG · PHỤC VỤ</p>
+    <h1>Thư viện TVK</h1>
+    <p>Không gian khám phá tri thức, tra cứu sách giấy và nuôi dưỡng văn hóa đọc.</p>
+    <form class="search" onsubmit="timKiemHero(event)">
+      <input id="heroSearchInput" placeholder="Tìm tên sách, tác giả, mã DDC, chủ đề...">
+      <button type="submit">Tìm kiếm</button>
+    </form>
+    <div class="quick-links">
+      <a href="#catalog" onclick="resetFilter()">Tất cả đầu sách</a>
+      <a href="#catalog" onclick="locNhanhTheLoai('Văn học')">Văn học</a>
+      <a href="#catalog" onclick="locNhanhTheLoai('Khoa học')">Khoa học</a>
+      <a href="#catalog" onclick="locNhanhTheLoai('Kỹ năng sống')">Kỹ năng sống</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="shortcuts">
+    <a href="#catalog"><strong>▤</strong><b>Danh mục sách</b><small>Duyệt theo lĩnh vực</small></a>
+    <a href="#new"><strong>◫</strong><b>Sách mới</b><small>Cập nhật từ kho</small></a>
+    <a href="#catalog" onclick="locConSach()"><strong>✧</strong><b>Còn sẵn sàng</b><small>Có thể mượn ngay</small></a>
+    <a href="#digital"><strong>PDF</strong><b>Tài liệu số</b><small>Phân hệ bổ trợ</small></a>
+    <a href="admin.html"><strong>▦</strong><b>Mượn – Trả</b><small>Dành cho thủ thư</small></a>
+    <a href="#about"><strong>▥</strong><b>Thống kê</b><small>Số liệu thời gian thực</small></a>
+  </section>
+
+  <div class="dashboard">
+    <aside class="panel library-info" id="about">
+      <h2>Thông tin thư viện</h2>
+      <div class="library-photo">TVK<br>LIBRARY</div>
+      <p><b>🕒 Giờ mở cửa</b><br>Thứ 2 – Thứ 7: 7:00 – 17:00</p>
+      <p><b>📍 Địa điểm</b><br>Khu A – Trường THCS &amp; THPT Trương Vĩnh Ký, Đức Lập</p>
+      <p><b>☎ Liên hệ</b><br>0261 3 620 999</p>
+      <div class="mini-stats">
+        <div class="mini-stat"><b id="st-titles">0</b><span>Đầu sách</span></div>
+        <div class="mini-stat"><b id="st-copies">0</b><span>Tổng số cuốn</span></div>
+        <div class="mini-stat"><b id="st-avail">0</b><span>Sẵn sàng</span></div>
+        <div class="mini-stat"><b id="st-borrowed">0</b><span>Đang mượn</span></div>
+      </div>
+      <a class="dark-button" href="#catalog">Tra cứu danh mục</a>
+    </aside>
+
+    <section class="main-column">
+      <section class="panel" id="new">
+        <div class="section-head">
+          <h2>📖 Sách mới cập nhật</h2>
+          <a href="#catalog">Xem tất cả →</a>
+        </div>
+        <div class="books-grid" id="newBooksGrid"><p style="color:#64748b">Đang tải sách mới...</p></div>
+      </section>
+
+      <section class="panel" id="catalog">
+        <div class="section-head">
+          <h2>🔎 Tra cứu danh mục sách giấy</h2>
+          <span id="resultCount" style="font-size:12px;color:var(--muted)"></span>
+        </div>
+        <div class="filter-bar">
+          <input id="q" placeholder="Nhập tên sách, tác giả hoặc mã DDC..." oninput="veDanhMuc()">
+          <select id="cat" onchange="veDanhMuc()">
+            <option value="ALL">Tất cả thể loại</option>
+            <option value="Sách giáo khoa">Sách giáo khoa</option>
+            <option value="Văn học">Văn học</option>
+            <option value="Khoa học">Khoa học</option>
+            <option value="Kỹ năng sống">Kỹ năng sống</option>
+            <option value="Tham khảo">Sách tham khảo</option>
+            <option value="Ngoại ngữ">Ngoại ngữ</option>
+            <option value="Lịch sử">Lịch sử</option>
+            <option value="Khác">Khác</option>
+          </select>
+          <select id="statusFilter" onchange="veDanhMuc()">
+            <option value="ALL">Mọi tình trạng</option>
+            <option value="AVAIL">Chỉ sách còn sẵn sàng</option>
+          </select>
+        </div>
+        <div class="books-grid" id="catalogGrid"><p style="color:#64748b">Đang tải danh sách sách...</p></div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="panel" id="events">
+          <div class="section-head">
+            <h2>📅 Hoạt động thư viện</h2>
+            <a href="news.html">Xem thêm →</a>
+          </div>
+          <div id="eventsList"><p style="color:#64748b;font-size:12px">Đang tải tin hoạt động...</p></div>
+        </section>
+
+        <section class="panel" id="digital">
+          <h2>📄 Tủ sách số (PDF)</h2>
+          <div id="pdfList"><p style="color:#64748b;font-size:12px">Đang tải tài liệu PDF...</p></div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="panel reader" id="reader">
+      <h2>👤 Dành cho bạn đọc</h2>
+      <a href="#catalog">Tra cứu sách nhanh <span>→</span></a>
+      <button type="button" onclick="alert('Vui lòng mang thẻ học sinh/mã bạn đọc đến quầy thủ thư (Khu A) để đăng ký mượn sách.')">Hướng dẫn mượn sách <span>→</span></button>
+      <button type="button" onclick="alert('Thời gian mượn mặc định là 14 ngày. Vui lòng liên hệ thủ thư để gia hạn.')">Quy định gia hạn <span>→</span></button>
+      <a href="news.html">Thông báo &amp; Tin tức <span>→</span></a>
+      <a href="admin.html">Cổng quản trị (Thủ thư) <span>→</span></a>
+      <div class="note">
+        <b>Lưu ý</b>
+        <p>Bấm vào bất kỳ cuốn sách nào để xem <b>mã DDC, vị trí kệ</b> và <b>tình trạng từng bản sao vật lý</b>.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="bookModal" onclick="if(event.target===this)dongChiTiet()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="mdTitle">Chi tiết đầu sách</h3>
+      <button type="button" class="btn-close" onclick="dongChiTiet()">Đóng ✕</button>
+    </div>
+    <div id="mdBody"></div>
+  </div>
+</div>
+
+<footer>
+  <div><b>TVK LIBRARY</b><br><small>THƯ VIỆN TRƯỜNG THCS &amp; THPT TRƯƠNG VĨNH KÝ</small></div>
+  <small>Đức Lập, Lâm Đồng · Việt Nam | A Lasallian Learning Community</small>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBNRiWgN1YEJZNuiBoSMKtzfDnVHQOFVKU",
+    authDomain: "tvk-school.firebaseapp.com",
+    projectId: "tvk-school",
+    storageBucket: "tvk-school.firebasestorage.app",
+    messagingSenderId: "1096999416660",
+    appId: "1:1096999416660:web:9055d2e6e66818ebd80ec1",
+    measurementId: "G-PHKZLBQDT2"
+  });
+  const db = firebase.firestore();
+  const FALLBACK_BOOK = "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80";
+  const FALLBACK_NEWS = "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80";
+
+  let allBooks = [], allCopies = [];
+
+  Promise.all([
+    db.collection("books").orderBy("time", "desc").get(),
+    db.collection("book_copies").get(),
+    db.collection("news").orderBy("time", "desc").limit(3).get(),
+    db.collection("digital_resources").orderBy("time", "desc").limit(5).get().catch(() => ({ empty: true, forEach: () => {} }))
+  ]).then(([bs, cs, ns, ps]) => {
+    allBooks = []; bs.forEach(d => allBooks.push({ id: d.id, ...d.data() }));
+    allCopies = []; cs.forEach(d => allCopies.push({ id: d.id, ...d.data() }));
+
+    const availCount = allCopies.filter(c => c.status === "Sẵn sàng").length;
+    document.getElementById('st-titles').innerText = allBooks.length;
+    document.getElementById('st-copies').innerText = allCopies.length;
+    document.getElementById('st-avail').innerText = availCount;
+    document.getElementById('st-borrowed').innerText = allCopies.length - availCount;
+
+    const newEl = document.getElementById('newBooksGrid');
+    newEl.innerHTML = allBooks.length
+      ? allBooks.slice(0, 4).map(taoCardSach).join('')
+      : '<p style="color:#64748b">Chưa có đầu sách nào.</p>';
+
+    veDanhMuc();
+
+    const evEl = document.getElementById('eventsList');
+    if (ns.empty) {
+      evEl.innerHTML = '<p style="color:#64748b;font-size:12px">Chưa có thông báo mới.</p>';
+    } else {
+      let html = '';
+      ns.forEach(d => {
+        const t = d.data();
+        const dt = t.time && t.time.toDate ? t.time.toDate().toLocaleDateString('vi-VN') : '';
+        html += `<a class="event-item" href="news-detail.html?id=${d.id}">
+          <img src="${t.image || FALLBACK_NEWS}" alt="${t.title}" onerror="this.src='${FALLBACK_NEWS}'">
+          <div><b>${t.title}</b><small>${dt || 'TVK News'}</small></div>
+        </a>`;
+      });
+      evEl.innerHTML = html;
+    }
+
+    const pdfEl = document.getElementById('pdfList');
+    if (ps.empty) {
+      pdfEl.innerHTML = '<p style="color:#64748b;font-size:12px;margin:0">Chưa có tài liệu PDF nào. Thủ thư có thể tải lên tại trang Quản trị.</p>';
+    } else {
+      let pHtml = '';
+      ps.forEach(d => {
+        const p = d.data();
+        pHtml += `<a class="event-item" href="${p.url}" target="_blank" style="align-items:center;justify-content:space-between">
+          <div><b>📄 ${p.title}</b><small>${p.category || 'PDF'}</small></div>
+          <span class="text-link">Mở ↗</span>
+        </a>`;
+      });
+      pdfEl.innerHTML = pHtml;
+    }
+  }).catch(e => {
+    document.getElementById('catalogGrid').innerHTML = "<p style='color:red'>Lỗi tải dữ liệu: " + e.message + "</p>";
+  });
+
+  function taoCardSach(b) {
+    const copies = allCopies.filter(c => c.bookId === b.id);
+    const avail = copies.filter(c => c.status === "Sẵn sàng").length;
+    return `<article class="book-card" onclick="moChiTiet('${b.id}')">
+      <img src="${b.image || FALLBACK_BOOK}" alt="${b.title}" onerror="this.src='${FALLBACK_BOOK}'">
+      <div class="book-body">
+        <div class="book-cat">${b.category || 'Sách'} · <span class="ddc">DDC ${b.ddc || '—'}</span></div>
+        <h3>${b.title}</h3>
+        <div class="book-author">${b.author || 'Chưa rõ tác giả'}</div>
+        <div class="book-foot">
+          <span style="color:#64748b">${b.shelf || 'Kệ chung'}</span>
+          <span class="badge ${avail > 0 ? 'bg-ok' : 'bg-err'}">${avail > 0 ? `Còn ${avail}/${copies.length}` : 'Đã hết'}</span>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function veDanhMuc() {
+    const q = (document.getElementById('q').value || "").toLowerCase().trim();
+    const cat = document.getElementById('cat').value;
+    const sf = document.getElementById('statusFilter').value;
+
+    const ds = allBooks.filter(b => {
+      const mC = cat === "ALL" || b.category === cat;
+      const mQ = (b.title || "").toLowerCase().includes(q)
+        || (b.author || "").toLowerCase().includes(q)
+        || (b.ddc || "").toLowerCase().includes(q);
+      const copies = allCopies.filter(c => c.bookId === b.id);
+      const avail = copies.filter(c => c.status === "Sẵn sàng").length;
+      const mS = sf === "ALL" || avail > 0;
+      return mC && mQ && mS;
+    });
+
+    document.getElementById('resultCount').innerText = `Hiển thị ${ds.length} đầu sách`;
+    document.getElementById('catalogGrid').innerHTML = ds.length
+      ? ds.map(taoCardSach).join('')
+      : '<p style="color:#64748b">Không tìm thấy đầu sách phù hợp.</p>';
+  }
+
+  function timKiemHero(e) {
+    e.preventDefault();
+    document.getElementById('q').value = document.getElementById('heroSearchInput').value;
+    veDanhMuc();
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  }
+  function locNhanhTheLoai(catName) {
+    document.getElementById('cat').value = catName;
+    document.getElementById('statusFilter').value = 'ALL';
+    veDanhMuc();
+  }
+  function locConSach() {
+    document.getElementById('cat').value = 'ALL';
+    document.getElementById('statusFilter').value = 'AVAIL';
+    veDanhMuc();
+  }
+  function resetFilter() {
+    document.getElementById('q').value = '';
+    document.getElementById('cat').value = 'ALL';
+    document.getElementById('statusFilter').value = 'ALL';
+    veDanhMuc();
+  }
+
+  function moChiTiet(bookId) {
+    const b = allBooks.find(x => x.id === bookId);
+    if (!b) return;
+    const copies = allCopies.filter(c => c.bookId === bookId).sort((a, c) => (a.code || "").localeCompare(c.code || ""));
+    const avail = copies.filter(c => c.status === "Sẵn sàng").length;
+
+    document.getElementById('mdTitle').innerText = b.title;
+    const rows = copies.length
+      ? copies.map((c, i) => `<tr>
+          <td>${i + 1}</td>
+          <td><span class="ddc">${c.code}</span></td>
+          <td>${b.shelf || 'Kệ chung'}</td>
+          <td><span class="badge ${c.status === 'Sẵn sàng' ? 'bg-ok' : 'bg-warn'}">${c.status}</span></td>
+        </tr>`).join('')
+      : '<tr><td colspan="4">Chưa có bản sao vật lý nào.</td></tr>';
+
+    document.getElementById('mdBody').innerHTML = `
+      <div class="detail-grid">
+        <img src="${b.image || FALLBACK_BOOK}" alt="${b.title}" onerror="this.src='${FALLBACK_BOOK}'">
+        <div class="detail-meta">
+          <p><b>Tác giả:</b> ${b.author || 'Chưa rõ'}</p>
+          <p><b>Thể loại:</b> ${b.category || 'Khác'}</p>
+          <p><b>Mã phân loại DDC:</b> <span class="ddc">${b.ddc || '—'}</span></p>
+          <p><b>Nhà xuất bản / Năm XB:</b> ${b.publisher || '—'} ${b.year ? '(' + b.year + ')' : ''}</p>
+          <p><b>Vị trí kệ:</b> ${b.shelf || 'Khu A'}</p>
+          <p><b>Tình trạng:</b> <span class="badge ${avail > 0 ? 'bg-ok' : 'bg-err'}">Còn ${avail}/${copies.length} cuốn sẵn sàng</span></p>
+          ${b.desc ? `<p style="margin-top:10px;color:#475569">${b.desc}</p>` : ''}
+        </div>
+      </div>
+      <h4 style="margin:0 0 8px;color:var(--navy)">Danh sách từng bản sao vật lý tại thư viện</h4>
+      <table>
+        <thead><tr><th>#</th><th>Mã cá biệt</th><th>Vị trí</th><th>Trạng thái</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+    document.getElementById('bookModal').classList.add('open');
+  }
+  function dongChiTiet() {
+    document.getElementById('bookModal').classList.remove('open');
+  }
+</script>
+</body>
+</html>

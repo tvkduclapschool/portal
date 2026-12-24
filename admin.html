@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản Trị Tổng Hợp | TVK School & Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#092d4b;--navy2:#123c5d;--blue:#1559a6;--gold:#efc65c;--gold-dark:#9a762e;
+    --bg:#f1f5f9;--line:#cbd5e1;--muted:#64748b;--ink:#102b4e;
+    --ok:#166534;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--err:#991b1b;--errbg:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:14px}
+  header{background:var(--navy);color:#fff;padding:12px 20px;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .topbar{max-width:1320px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .topbar strong{font-size:15px;letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+  .topbar .links a{color:#f6d77f;text-decoration:none;font-size:13px;font-weight:700;margin-left:16px}
+  .topbar .links a:hover{text-decoration:underline}
+
+  .tabs-bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:48px;z-index:30}
+  .tabs{max-width:1320px;margin:auto;display:flex;gap:4px;padding:0 16px;overflow-x:auto}
+  .tab-btn{padding:13px 16px;background:none;border:0;border-bottom:3px solid transparent;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:inherit}
+  .tab-btn:hover{color:var(--navy)}
+  .tab-btn.active{color:var(--navy);border-bottom-color:var(--gold)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  .container{max-width:1320px;margin:20px auto;padding:0 16px}
+  .grid-2{display:grid;grid-template-columns:1fr 340px;gap:20px}
+  .grid-even{display:grid;grid-template-columns:390px 1fr;gap:20px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(9,45,75,.05);margin-bottom:20px;border:1px solid #e2e8f0}
+  h2{margin:0 0 14px;font-size:16px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  label{display:block;font-size:11px;font-weight:700;color:#475569;margin:11px 0 5px;text-transform:uppercase;letter-spacing:.03em}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,89,166,.12)}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#f8fafc;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0}
+  .tb-btn{padding:6px 9px;background:#fff;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:12px;font-weight:700;color:#1e293b}
+  .tb-btn:hover{background:#e2e8f0}
+  .tb-accent{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+  #editor{min-height:320px;max-height:600px;overflow-y:auto;padding:14px;border:1px solid var(--line);border-radius:0 0 6px 6px;background:#fff;font-size:15px;line-height:1.7;outline:none}
+  #editor img{max-width:100%;height:auto;border-radius:6px;margin:10px 0;display:block}
+  #editor iframe,#editor video{width:100%;max-height:380px;border:0;border-radius:6px;margin:12px 0;background:#000}
+  #editor blockquote{border-left:4px solid var(--gold);margin:12px 0;padding:8px 14px;background:#f8fafc;font-style:italic}
+
+  .preview-img{width:100%;height:160px;object-fit:cover;border-radius:6px;margin-top:8px;display:none;border:1px solid #e2e8f0;background:#f8fafc}
+  .hint{font-size:11px;color:var(--muted);margin-top:5px;display:block;line-height:1.45}
+  .btn-main{width:100%;padding:11px 16px;background:var(--navy);color:#fff;border:0;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;margin-top:14px}
+  .btn-main:hover{background:var(--blue)}
+  .btn-sec{width:100%;padding:9px 14px;background:#e2e8f0;color:#334155;border:0;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px}
+  .btn-sm{padding:6px 10px;border:0;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .b-view{background:#f1f5f9;color:#334155}
+  .b-edit{background:#e0f2fe;color:#0369a1}
+  .b-del{background:var(--errbg);color:var(--err)}
+  .b-ok{background:var(--okbg);color:var(--ok)}
+  .b-warn{background:var(--warnbg);color:var(--warn)}
+  .b-gold{background:var(--gold);color:#142d43}
+  .status-msg{margin-top:10px;font-weight:700;font-size:13px}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+  .stat{background:#fff;padding:15px;border-radius:9px;border:1px solid #e2e8f0;border-left:4px solid var(--navy)}
+  .stat.warn{border-left-color:#d97706}
+  .stat.err{border-left-color:#dc2626}
+  .stat b{display:block;font-size:24px;color:var(--navy)}
+  .stat.err b{color:#dc2626}
+  .stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:middle}
+  th{font-size:11px;text-transform:uppercase;color:var(--muted);background:#f8fafc}
+  .thumb{width:52px;height:42px;object-fit:cover;border-radius:4px;background:#e2e8f0;display:block}
+  .badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap}
+  .bg-ok{background:var(--okbg);color:var(--ok)}
+  .bg-warn{background:var(--warnbg);color:var(--warn)}
+  .bg-err{background:var(--errbg);color:var(--err)}
+  .code-pill{font-family:monospace;font-size:12px;background:#f1f5f9;padding:3px 7px;border-radius:4px;border:1px solid #cbd5e1;font-weight:700;color:var(--navy);white-space:nowrap}
+
+  /* BẢNG CON XỔ XUỐNG */
+  .sub-row td{background:#f8fafc;padding:0;border-bottom:2px solid var(--line)}
+  .sub-wrap{padding:14px 16px 14px 26px;border-left:4px solid var(--gold)}
+  .sub-table{background:#fff;border:1px solid #e2e8f0;border-radius:6px;overflow:hidden}
+  .sub-table th{background:#eff6ff;color:var(--navy)}
+  .sub-table td,.sub-table th{padding:8px 10px;font-size:12px}
+
+  /* MODAL */
+  .modal{display:none;position:fixed;inset:0;background:rgba(5,20,40,.65);z-index:100;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:10px;max-width:880px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .modal-tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:14px}
+  .qr-card{border:1px solid #cbd5e1;border-radius:8px;padding:12px;text-align:center;background:#fff}
+  .qr-card img{width:120px;height:120px;display:block;margin:0 auto 8px}
+  .qr-card .qcode{font-family:monospace;font-weight:700;font-size:12px;color:var(--navy)}
+  .qr-card .qtitle{font-size:11px;color:#475569;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  @media print{
+    body *{visibility:hidden}
+    #print-area,#print-area *{visibility:visible}
+    #print-area{position:absolute;left:0;top:0;width:100%}
+  }
+  @media(max-width:960px){
+    .grid-2,.grid-even,.stats,.row3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <strong>🛡️ TVK ADMIN &amp; LIBRARY MANAGER</strong>
+    <div class="links">
+      <a href="library.html" target="_blank">Thư viện ↗</a>
+      <a href="news.html" target="_blank">Tin tức ↗</a>
+      <a href="index.html" target="_blank">Trang chủ ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-bar">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="chuyenTab('books',this)">📚 Đầu sách &amp; Bản sao / QR</button>
+    <button type="button" class="tab-btn" onclick="chuyenTab('loans',this)">🔄 Mượn – Trả &amp; Quá hạn</button>
+    <button type="button" class="tab-btn" onclick="chuyenTab('readers',this)">👥 Bạn đọc</button>
+    <button type="button" class="tab-btn" onclick="chuyenTab('pdfs',this)">📄 Tủ sách số (PDF)</button>
+    <button type="button" class="tab-btn" onclick="chuyenTab('news',this)">📰 Tin tức &amp; Hoạt động</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 1: ĐẦU SÁCH & BẢN SAO ==================== -->
+<div id="tab-books" class="tab-panel active">
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><b id="st-titles">0</b><span>Đầu sách</span></div>
+      <div class="stat"><b id="st-copies">0</b><span>Tổng bản sao</span></div>
+      <div class="stat warn"><b id="st-borrowed">0</b><span>Đang cho mượn</span></div>
+      <div class="stat err"><b id="st-overdue">0</b><span>Phiếu quá hạn</span></div>
+      <div class="stat"><b id="st-readers">0</b><span>Bạn đọc</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 id="book-form-title">➕ Thêm đầu sách mới</h2>
+        <input type="hidden" id="book-edit-id">
+        <label>Tên đầu sách (*)</label>
+        <input id="book-title" placeholder="Ví dụ: Dế Mèn Phiêu Lưu Ký">
+        <div class="row2">
+          <div><label>Tác giả</label><input id="book-author" placeholder="Tô Hoài"></div>
+          <div><label>Mã phân loại DDC (*)</label><input id="book-ddc" placeholder="Ví dụ: 895.922"></div>
+        </div>
+        <div class="row3">
+          <div><label>Nhà xuất bản</label><input id="book-pub" placeholder="NXB Kim Đồng"></div>
+          <div><label>Năm XB</label><input id="book-year" type="number" placeholder="2024"></div>
+          <div><label>Vị trí kệ</label><input id="book-shelf" placeholder="Kệ A2 - Ngăn 1"></div>
+        </div>
+        <div class="row2">
+          <div>
+            <label>Thể loại</label>
+            <select id="book-cat">
+              <option value="Sách giáo khoa">Sách giáo khoa</option>
+              <option value="Văn học">Văn học</option>
+              <option value="Khoa học">Khoa học</option>
+              <option value="Kỹ năng sống">Kỹ năng sống</option>
+              <option value="Tham khảo">Sách tham khảo</option>
+              <option value="Ngoại ngữ">Ngoại ngữ</option>
+              <option value="Lịch sử">Lịch sử</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div id="wrap-init-qty">
+            <label>Số cuốn nhập kho ban đầu</label>
+            <input id="book-init-qty" type="number" min="1" max="100" value="3">
+          </div>
+        </div>
+        <label>Mô tả ngắn</label>
+        <textarea id="book-desc" rows="2" placeholder="Giới thiệu nội dung sách..."></textarea>
+        <span class="hint">Tự động sinh mã cá biệt riêng (VD: <b>TVK-895.922-001</b>, <b>002</b>...) và nhãn mã QR cho từng cuốn.</span>
+      </div>
+
+      <div class="card">
+        <h2>🖼️ Bìa sách &amp; Lưu</h2>
+        <label>Link ảnh bìa (URL / Google Drive)</label>
+        <input id="book-image" placeholder="Dán link ảnh bìa..." oninput="previewImg('book-image','book-img-preview')">
+        <button type="button" class="btn-sec" onclick="document.getElementById('up-cover-book').click()">⬆️ Tải ảnh bìa từ máy</button>
+        <input type="file" id="up-cover-book" accept="image/*" style="display:none" onchange="uploadAnhBia(this,'book-image','book-img-preview')">
+        <img id="book-img-preview" class="preview-img" alt="Bìa sách">
+        <button type="button" class="btn-main" id="btn-book-submit" onclick="luuDauSach()">💾 LƯU ĐẦU SÁCH &amp; TẠO MÃ QR</button>
+        <button type="button" class="btn-sec" id="btn-book-cancel" style="display:none" onclick="huySuaSach()">Hủy sửa</button>
+        <p id="book-status" class="status-msg"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>📚 Danh mục đầu sách</span>
+        <button type="button" class="btn-sm b-gold" onclick="xuatCSVSach()">⬇️ Xuất Excel (CSV)</button>
+      </h2>
+      <div class="row2" style="margin-bottom:14px">
+        <input id="book-search" placeholder="🔎 Tìm theo tên sách, tác giả hoặc mã DDC..." oninput="veBangSach()">
+        <select id="book-cat-filter" onchange="veBangSach()">
+          <option value="ALL">Tất cả thể loại</option>
+          <option value="Sách giáo khoa">Sách giáo khoa</option>
+          <option value="Văn học">Văn học</option>
+          <option value="Khoa học">Khoa học</option>
+          <option value="Kỹ năng sống">Kỹ năng sống</option>
+          <option value="Tham khảo">Sách tham khảo</option>
+          <option value="Ngoại ngữ">Ngoại ngữ</option>
+          <option value="Lịch sử">Lịch sử</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Bìa</th><th>Tên sách / Tác giả</th><th>Mã DDC</th><th>Vị trí</th><th>Tình trạng bản sao</th><th>Thao tác</th></tr></thead>
+          <tbody id="list-books"><tr><td colspan="6">Đang tải...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: MƯỢN - TRẢ ==================== -->
+<div id="tab-loans" class="tab-panel">
+  <div class="container">
+    <div class="grid-even">
+      <div class="card">
+        <h2>🔄 Lập phiếu mượn sách</h2>
+        <label>Chọn bạn đọc (*)</label>
+        <select id="loan-reader"></select>
+        <label>Chọn cuốn sách (mã cá biệt sẵn sàng) (*)</label>
+        <select id="loan-copy"></select>
+        <label>Hoặc nhập nhanh mã cá biệt / quét QR</label>
+        <input id="loan-scan" placeholder="VD: TVK-895.922-001" oninput="chonNhanhTheoMa(this.value)">
+        <label>Hạn trả sách (*)</label>
+        <input id="loan-due" type="date">
+        <button type="button" class="btn-main" onclick="taoPhieuMuon()">✅ XÁC NHẬN CHO MƯỢN</button>
+        <p id="loan-status" class="status-msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>📋 Danh sách phiếu mượn – trả</span>
+          <button type="button" class="btn-sm b-gold" onclick="xuatCSVMuon()">⬇️ Xuất Excel (CSV)</button>
+        </h2>
+        <div class="row2" style="margin-bottom:12px">
+          <input id="loan-search" placeholder="🔎 Tìm tên bạn đọc hoặc mã sách..." oninput="veBangMuon()">
+          <select id="loan-filter" onchange="veBangMuon()">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="Đang mượn">Đang mượn</option>
+            <option value="Quá hạn">Quá hạn</option>
+            <option value="Đã trả">Đã trả</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Bạn đọc</th><th>Sách / Mã cá biệt</th><th>Ngày mượn → Hạn trả</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody id="list-loans"><tr><td colspan="5">Đang tải...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: BẠN ĐỌC ==================== -->
+<div id="tab-readers" class="tab-panel">
+  <div class="container">
+    <div class="grid-even">
+      <div class="card">
+        <h2 id="reader-form-title">👤 Thêm bạn đọc mới</h2>
+        <input type="hidden" id="reader-edit-id">
+        <label>Họ và tên (*)</label>
+        <input id="r-name" placeholder="Nguyễn Văn A">
+        <div class="row2">
+          <div><label>Loại bạn đọc</label><select id="r-type"><option value="Học sinh">Học sinh</option><option value="Giáo viên">Giáo viên</option><option value="Nhân viên">Nhân viên</option></select></div>
+          <div><label>Lớp / Bộ phận</label><input id="r-class" placeholder="10A1"></div>
+        </div>
+        <label>Số điện thoại / Liên hệ</label>
+        <input id="r-phone" placeholder="09xx xxx xxx">
+        <button type="button" class="btn-main" id="btn-reader-submit" onclick="luuBanDoc()">💾 LƯU BẠN ĐỌC</button>
+        <button type="button" class="btn-sec" id="btn-reader-cancel" style="display:none" onclick="huySuaBanDoc()">Hủy sửa</button>
+        <p id="r-status" class="status-msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>👥 Danh sách bạn đọc</h2>
+        <input id="reader-search" placeholder="🔎 Tìm theo tên, mã thẻ hoặc lớp..." oninput="veBangBanDoc()" style="margin-bottom:12px">
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Mã thẻ</th><th>Họ tên</th><th>Loại / Lớp</th><th>Đang mượn</th><th>Thao tác</th></tr></thead>
+            <tbody id="list-readers"><tr><td colspan="5">Đang tải...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: TỦ SÁCH SỐ (PDF) ==================== -->
+<div id="tab-pdfs" class="tab-panel">
+  <div class="container">
+    <div class="grid-even">
+      <div class="card">
+        <h2>📄 Thêm tài liệu số (PDF)</h2>
+        <label>Tên tài liệu (*)</label>
+        <input id="pdf-title" placeholder="VD: Đề cương ôn tập Toán 10">
+        <label>Chuyên mục</label>
+        <select id="pdf-cat">
+          <option value="Học tập">Tài liệu học tập</option>
+          <option value="Tham khảo">Sách tham khảo</option>
+          <option value="Nội quy">Nội quy &amp; Hướng dẫn</option>
+          <option value="Khác">Khác</option>
+        </select>
+        <label>Link file PDF (Google Drive / URL)</label>
+        <input id="pdf-url" placeholder="https://drive.google.com/...">
+        <label>Hoặc tải file PDF từ máy (&lt; 20MB)</label>
+        <input type="file" id="pdf-file" accept="application/pdf">
+        <label>Ghi chú bản quyền / Mô tả</label>
+        <textarea id="pdf-note" rows="2" placeholder="Chỉ chia sẻ tài liệu nhà trường có quyền lưu trữ..."></textarea>
+        <button type="button" class="btn-main" onclick="luuPDF()">💾 LƯU TÀI LIỆU PDF</button>
+        <p id="pdf-status" class="status-msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>📂 Danh sách tài liệu PDF</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Tên tài liệu</th><th>Chuyên mục</th><th>Ghi chú</th><th>Thao tác</th></tr></thead>
+            <tbody id="list-pdfs"><tr><td colspan="4">Đang tải...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 5: TIN TỨC ==================== -->
+<div id="tab-news" class="tab-panel">
+  <div class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h2 id="form-title">✍️ Soạn bài viết mới</h2>
+        <input type="hidden" id="edit-id">
+        <label>Tiêu đề bài viết (*)</label>
+        <input id="title" placeholder="Nhập tiêu đề bài viết...">
+        <label>Mô tả ngắn (Sapo)</label>
+        <textarea id="desc" rows="2" placeholder="Tóm tắt 1–2 câu hiển thị ngoài trang chủ..."></textarea>
+        <label>Nội dung chi tiết</label>
+        <div class="toolbar">
+          <button type="button" class="tb-btn" onclick="fmt('bold')"><b>B</b></button>
+          <button type="button" class="tb-btn" onclick="fmt('italic')"><i>I</i></button>
+          <button type="button" class="tb-btn" onclick="fmt('underline')"><u>U</u></button>
+          <button type="button" class="tb-btn" onclick="fmt('formatBlock','h2')">H2</button>
+          <button type="button" class="tb-btn" onclick="fmt('formatBlock','h3')">H3</button>
+          <button type="button" class="tb-btn" onclick="fmt('formatBlock','p')">P</button>
+          <button type="button" class="tb-btn" onclick="fmt('insertUnorderedList')">• List</button>
+          <button type="button" class="tb-btn" onclick="fmt('formatBlock','blockquote')">❝❞</button>
+          <button type="button" class="tb-btn" onclick="chenLink()">🔗 Link</button>
+          <button type="button" class="tb-btn tb-accent" onclick="document.getElementById('up-img-editor').click()">⬆️ Upload ảnh</button>
+          <button type="button" class="tb-btn tb-accent" onclick="chenAnhUrl()">🖼️ Ảnh URL</button>
+          <button type="button" class="tb-btn tb-accent" onclick="chenVideoUrl()">🎬 Video Drive/YT</button>
+        </div>
+        <input type="file" id="up-img-editor" accept="image/*" style="display:none" onchange="uploadAnhVaoEditor(this)">
+        <div id="editor" contenteditable="true"><p>Nhập nội dung bài viết tại đây...</p></div>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ Xuất bản bài viết</h2>
+        <label>Chuyên mục</label>
+        <select id="category">
+          <option value="COMMUNITY">Cộng đồng</option>
+          <option value="ACADEMICS">Học thuật</option>
+          <option value="SCHOOL LIFE">Đời sống học đường</option>
+        </select>
+        <label>Ảnh bìa bài viết</label>
+        <input id="image" placeholder="Dán link URL hoặc Google Drive..." oninput="previewImg('image','img-preview')">
+        <button type="button" class="btn-sec" onclick="document.getElementById('up-cover-news').click()">⬆️ Tải ảnh bìa từ máy</button>
+        <input type="file" id="up-cover-news" accept="image/*" style="display:none" onchange="uploadAnhBia(this,'image','img-preview')">
+        <img id="img-preview" class="preview-img" alt="Xem trước">
+        <button type="button" class="btn-main" id="btn-submit" onclick="luuTin()">🚀 ĐĂNG BÀI VIẾT</button>
+        <button type="button" class="btn-sec" id="btn-cancel" style="display:none" onclick="huySuaTin()">Hủy chỉnh sửa</button>
+        <p id="status" class="status-msg"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📰 Danh sách bài viết đã đăng</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Ảnh</th><th>Tiêu đề</th><th>Chuyên mục</th><th>Ngày đăng</th><th>Thao tác</th></tr></thead>
+          <tbody id="list-news"><tr><td colspan="5">Đang tải...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL QUẢN LÝ BẢN SAO & IN QR ==================== -->
+<div class="modal" id="qr-modal" onclick="if(event.target===this)dongModal()">
+  <div class="modal-box">
+    <h2><span id="modal-book-title">Quản lý bản sao &amp; Mã QR</span> <button type="button" class="btn-sm b-del" onclick="dongModal()">Đóng ✕</button></h2>
+    <div class="modal-tabs">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-sm b-edit" id="btn-mode-table" onclick="doiCheDoModal('table')">📋 Bảng chi tiết từng cuốn</button>
+        <button type="button" class="btn-sm b-view" id="btn-mode-qr" onclick="doiCheDoModal('qr')">🖨️ Nhãn mã QR để in</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="add-copy-qty" type="number" min="1" max="50" value="1" style="width:72px;padding:6px">
+        <button type="button" class="btn-sm b-ok" onclick="themBanSao()">+ Thêm cuốn</button>
+        <button type="button" class="btn-sm b-view" id="btn-print-qr" style="display:none" onclick="window.print()">🖨️ In</button>
+      </div>
+    </div>
+    <div id="modal-table-view" style="overflow-x:auto"></div>
+    <div id="print-area" style="display:none"><div class="qr-grid" id="modal-qr-grid"></div></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey:"AIzaSyBNRiWgN1YEJZNuiBoSMKtzfDnVHQOFVKU",
+    authDomain:"tvk-school.firebaseapp.com",
+    projectId:"tvk-school",
+    storageBucket:"tvk-school.firebasestorage.app",
+    messagingSenderId:"1096999416660",
+    appId:"1:1096999416660:web:9055d2e6e66818ebd80ec1",
+    measurementId:"G-PHKZLBQDT2"
+  });
+  const db=firebase.firestore();
+  const storage=firebase.storage();
+  const FALLBACK_NEWS="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80";
+  const FALLBACK_BOOK="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80";
+
+  let allNews=[], allBooks=[], allCopies=[], allReaders=[], allLoans=[], allPdfs=[];
+  let currentBookId=null, expandedBookIds=new Set();
+
+  function chuyenTab(id, btn){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    else {
+      const tb=Array.from(document.querySelectorAll('.tab-btn')).find(b=>b.getAttribute('onclick').includes(`'${id}'`));
+      if(tb) tb.classList.add('active');
+    }
+    document.getElementById('tab-'+id).classList.add('active');
+    if(id==='news') taiTin();
+    else if(id==='pdfs') taiPDF();
+    else taiTatCaThuVien();
+  }
+
+  function layDriveId(url){
+    const m1=(url||"").match(/\/d\/([a-zA-Z0-9_-]+)/); if(m1) return m1[1];
+    const m2=(url||"").match(/[?&]id=([a-zA-Z0-9_-]+)/); return m2?m2[1]:null;
+  }
+  function chuyenLinkAnh(url){
+    url=(url||"").trim();
+    if(url.includes("drive.google.com")){ const id=layDriveId(url); if(id) return `https://drive.google.com/thumbnail?id=${id}&sz=w1200`; }
+    return url;
+  }
+  function previewImg(inp, imgId){
+    const raw=document.getElementById(inp).value.trim(), el=document.getElementById(imgId);
+    if(raw){ el.src=chuyenLinkAnh(raw); el.style.display="block"; } else el.style.display="none";
+  }
+  function nenAnhFile(file, maxW=900, quality=0.75){
+    return new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=e=>{
+        const img=new Image();
+        img.onload=()=>{
+          let w=img.width, h=img.height;
+          if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
+          const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+          cv.getContext('2d').drawImage(img,0,0,w,h);
+          resolve(cv.toDataURL('image/jpeg',quality));
+        };
+        img.onerror=reject; img.src=e.target.result;
+      };
+      reader.onerror=reject; reader.readAsDataURL(file);
+    });
+  }
+  function qrUrl(text){ return `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(text)}`; }
+  function fmtDate(val){
+    if(!val) return '';
+    const d=val.toDate?val.toDate():new Date(val);
+    return isNaN(d)?'':d.toLocaleDateString('vi-VN');
+  }
+  function taiFileCSV(filename, rows){
+    const csv="\uFEFF"+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+    a.download=filename; a.click();
+  }
+
+  // ==================== THƯ VIỆN ====================
+  async function taiTatCaThuVien(){
+    const [bSnap,cSnap,rSnap,lSnap]=await Promise.all([
+      db.collection("books").orderBy("time","desc").get(),
+      db.collection("book_copies").get(),
+      db.collection("readers").orderBy("code").get(),
+      db.collection("loans").orderBy("borrowDate","desc").get()
+    ]);
+    allBooks=[]; bSnap.forEach(d=>allBooks.push({id:d.id,...d.data()}));
+    allCopies=[]; cSnap.forEach(d=>allCopies.push({id:d.id,...d.data()}));
+    allReaders=[]; rSnap.forEach(d=>allReaders.push({id:d.id,...d.data()}));
+    allLoans=[]; lSnap.forEach(d=>allLoans.push({id:d.id,...d.data()}));
+
+    const today=new Date().toISOString().split('T')[0];
+    document.getElementById('st-titles').innerText=allBooks.length;
+    document.getElementById('st-copies').innerText=allCopies.length;
+    document.getElementById('st-borrowed').innerText=allCopies.filter(c=>c.status==='Đang mượn').length;
+    document.getElementById('st-overdue').innerText=allLoans.filter(l=>l.status==='Đang mượn'&&l.dueDate&&l.dueDate<today).length;
+    document.getElementById('st-readers').innerText=allReaders.length;
+
+    veBangSach(); veSelectMuon(); veBangMuon(); veBangBanDoc();
+    if(document.getElementById('qr-modal').classList.contains('open') && currentBookId) veChiTietBanSaoTrongModal();
+  }
+
+  function sinhMaCaBiet(ddc, stt){
+    const cleanDdc=(ddc||"000").trim().toUpperCase().replace(/[^A-Z0-9.]/g,'');
+    return `TVK-${cleanDdc}-${String(stt).padStart(3,'0')}`;
+  }
+
+  function taoHtmlBangBanSao(bookId){
+    const copies=allCopies.filter(c=>c.bookId===bookId).sort((a,b)=>(a.code||"").localeCompare(b.code||""));
+    const today=new Date().toISOString().split('T')[0];
+    if(!copies.length) return '<p style="color:#64748b;margin:8px 0">Chưa có bản sao nào.</p>';
+    const rows=copies.map((c,idx)=>{
+      const activeLoan=allLoans.find(l=>l.copyId===c.id&&l.status==="Đang mượn");
+      const isBorrowed=c.status==="Đang mượn"||!!activeLoan;
+      const isOverdue=isBorrowed&&activeLoan&&activeLoan.dueDate&&activeLoan.dueDate<today;
+      let badge='<span class="badge bg-ok">Sẵn sàng</span>';
+      if(c.status==='Hỏng/Mất') badge='<span class="badge bg-err">Hỏng/Mất</span>';
+      else if(isOverdue) badge='<span class="badge bg-err">Quá hạn</span>';
+      else if(isBorrowed) badge='<span class="badge bg-warn">Đang cho mượn</span>';
+
+      const borrower=activeLoan?`<strong>${activeLoan.readerName}</strong> <small style="color:#64748b">(${activeLoan.readerCode||''})</small>`:'<span style="color:#94a3b8">—</span>';
+      const due=activeLoan?`${fmtDate(activeLoan.borrowDate)} → <strong style="${isOverdue?'color:#991b1b':''}">${activeLoan.dueDate||''}</strong>`:'<span style="color:#94a3b8">—</span>';
+      const actions=activeLoan
+        ? `<button type="button" class="btn-sm b-edit" onclick="giaHan('${activeLoan.id}','${activeLoan.dueDate}')">+7 ngày</button>
+           <button type="button" class="btn-sm b-ok" onclick="traSach('${activeLoan.id}','${c.id}')">Trả sách</button>`
+        : `<button type="button" class="btn-sm b-edit" onclick="muonNhanhCuon('${c.id}')">Cho mượn</button>
+           <button type="button" class="btn-sm b-warn" onclick="doiTrangThaiHong('${c.id}','${c.status}')">${c.status==='Hỏng/Mất'?'Khôi phục':'Báo hỏng'}</button>`;
+
+      return `<tr>
+        <td>${idx+1}</td>
+        <td><span class="code-pill">${c.code}</span></td>
+        <td>${badge}</td>
+        <td>${borrower}</td>
+        <td>${due}</td>
+        <td style="white-space:nowrap">${actions} <button type="button" class="btn-sm b-del" onclick="xoaBanSao('${c.id}')">Xóa</button></td>
+      </tr>`;
+    }).join('');
+    return `<table class="sub-table"><thead><tr><th>#</th><th>Mã cá biệt</th><th>Trạng thái</th><th>Người đang mượn</th><th>Ngày mượn → Hạn trả</th><th>Thao tác</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  async function doiTrangThaiHong(copyId, curStatus){
+    const next=curStatus==='Hỏng/Mất'?'Sẵn sàng':'Hỏng/Mất';
+    await db.collection("book_copies").doc(copyId).update({status:next});
+    taiTatCaThuVien();
+  }
+  function muonNhanhCuon(copyId){
+    dongModal(); chuyenTab('loans');
+    setTimeout(()=>{ document.getElementById('loan-copy').value=copyId; document.getElementById('loan-reader').focus(); },250);
+  }
+  function toggleXemBanSao(bookId){
+    if(expandedBookIds.has(bookId)) expandedBookIds.delete(bookId); else expandedBookIds.add(bookId);
+    veBangSach();
+  }
+
+  async function luuDauSach(){
+    const id=document.getElementById('book-edit-id').value;
+    const title=document.getElementById('book-title').value.trim();
+    const ddc=document.getElementById('book-ddc').value.trim();
+    if(!title||!ddc){ alert("Vui lòng nhập Tên sách và Mã phân loại DDC!"); return; }
+    const data={
+      title, ddc,
+      author:document.getElementById('book-author').value.trim(),
+      publisher:document.getElementById('book-pub').value.trim(),
+      year:document.getElementById('book-year').value.trim(),
+      shelf:document.getElementById('book-shelf').value.trim(),
+      category:document.getElementById('book-cat').value,
+      desc:document.getElementById('book-desc').value.trim(),
+      image:chuyenLinkAnh(document.getElementById('book-image').value)||FALLBACK_BOOK
+    };
+    const st=document.getElementById('book-status'); st.style.color="#092d4b"; st.innerText="⏳ Đang lưu...";
+    try{
+      if(id){
+        await db.collection("books").doc(id).update(data);
+        st.style.color="green"; st.innerText="✅ Đã cập nhật đầu sách!";
+      }else{
+        const qty=Math.max(1,parseInt(document.getElementById('book-init-qty').value)||1);
+        const ref=await db.collection("books").add({...data,time:new Date()});
+        const existing=allCopies.filter(c=>(c.ddc||"")===ddc).length;
+        const batch=db.batch();
+        for(let i=1;i<=qty;i++){
+          const code=sinhMaCaBiet(ddc,existing+i);
+          batch.set(db.collection("book_copies").doc(),{bookId:ref.id,bookTitle:title,ddc,code,status:"Sẵn sàng",time:new Date()});
+        }
+        await batch.commit();
+        expandedBookIds.add(ref.id);
+        st.style.color="green"; st.innerText=`✅ Đã thêm đầu sách & tạo ${qty} mã cá biệt kèm QR!`;
+      }
+      huySuaSach(); taiTatCaThuVien();
+    }catch(e){ st.style.color="red"; st.innerText="❌ Lỗi: "+e.message; }
+  }
+  function suaSach(id){
+    const b=allBooks.find(x=>x.id===id); if(!b) return;
+    document.getElementById('book-edit-id').value=id;
+    document.getElementById('book-title').value=b.title||"";
+    document.getElementById('book-author').value=b.author||"";
+    document.getElementById('book-ddc').value=b.ddc||"";
+    document.getElementById('book-pub').value=b.publisher||"";
+    document.getElementById('book-year').value=b.year||"";
+    document.getElementById('book-shelf').value=b.shelf||"";
+    document.getElementById('book-cat').value=b.category||"Khác";
+    document.getElementById('book-desc').value=b.desc||"";
+    document.getElementById('book-image').value=b.image||"";
+    document.getElementById('wrap-init-qty').style.display="none";
+    document.getElementById('book-form-title').innerText="✏️ Sửa thông tin đầu sách";
+    document.getElementById('btn-book-submit').innerText="💾 LƯU THAY ĐỔI";
+    document.getElementById('btn-book-cancel').style.display="block";
+    previewImg('book-image','book-img-preview'); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function huySuaSach(){
+    ['book-edit-id','book-title','book-author','book-ddc','book-pub','book-year','book-shelf','book-desc','book-image'].forEach(i=>document.getElementById(i).value="");
+    document.getElementById('book-init-qty').value=3;
+    document.getElementById('wrap-init-qty').style.display="block";
+    document.getElementById('book-form-title').innerText="➕ Thêm đầu sách mới";
+    document.getElementById('btn-book-submit').innerText="💾 LƯU ĐẦU SÁCH & TẠO MÃ QR";
+    document.getElementById('btn-book-cancel').style.display="none";
+    previewImg('book-image','book-img-preview');
+  }
+  async function xoaDauSach(id){
+    if(!confirm("Xóa đầu sách này và toàn bộ bản sao?")) return;
+    const batch=db.batch();
+    batch.delete(db.collection("books").doc(id));
+    allCopies.filter(c=>c.bookId===id).forEach(c=>batch.delete(db.collection("book_copies").doc(c.id)));
+    await batch.commit(); taiTatCaThuVien();
+  }
+  function veBangSach(){
+    const kw=(document.getElementById('book-search').value||"").toLowerCase().trim();
+    const cat=document.getElementById('book-cat-filter').value;
+    const ds=allBooks.filter(b=>{
+      const mC=cat==="ALL"||b.category===cat;
+      const mK=(b.title||"").toLowerCase().includes(kw)||(b.author||"").toLowerCase().includes(kw)||(b.ddc||"").toLowerCase().includes(kw);
+      return mC&&mK;
+    });
+    const tb=document.getElementById('list-books');
+    if(!ds.length){ tb.innerHTML='<tr><td colspan="6">Không có đầu sách nào.</td></tr>'; return; }
+    tb.innerHTML=ds.map(b=>{
+      const copies=allCopies.filter(c=>c.bookId===b.id);
+      const avail=copies.filter(c=>c.status==="Sẵn sàng").length;
+      const borrowed=copies.filter(c=>c.status==="Đang mượn").length;
+      const isOpen=expandedBookIds.has(b.id);
+      return `<tr>
+        <td><img class="thumb" src="${b.image||FALLBACK_BOOK}" onerror="this.src='${FALLBACK_BOOK}'"></td>
+        <td><strong>${b.title}</strong><br><small style="color:#64748b">${b.author||''} · ${b.category||''}</small></td>
+        <td><span class="code-pill">${b.ddc||'—'}</span></td>
+        <td>${b.shelf||'—'}</td>
+        <td>
+          <span class="badge ${avail>0?'bg-ok':'bg-err'}" style="cursor:pointer" onclick="toggleXemBanSao('${b.id}')">Còn ${avail}/${copies.length}</span>
+          ${borrowed>0?`<br><small style="color:#92400e;font-weight:700">(${borrowed} đang mượn)</small>`:''}
+        </td>
+        <td style="white-space:nowrap">
+          <button type="button" class="btn-sm b-view" onclick="toggleXemBanSao('${b.id}')">${isOpen?'▴ Ẩn':'▾ Xem bản sao'}</button>
+          <button type="button" class="btn-sm b-ok" onclick="moModalQR('${b.id}')">Quản lý &amp; QR</button>
+          <button type="button" class="btn-sm b-edit" onclick="suaSach('${b.id}')">Sửa</button>
+          <button type="button" class="btn-sm b-del" onclick="xoaDauSach('${b.id}')">Xóa</button>
+        </td>
+      </tr>` + (isOpen?`<tr class="sub-row"><td colspan="6"><div class="sub-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+          <strong style="font-size:13px;color:var(--navy)">📋 Danh sách ${copies.length} bản cá nhân của "${b.title}"</strong>
+          <button type="button" class="btn-sm b-ok" onclick="moModalQR('${b.id}')">+ Thêm cuốn / In nhãn QR</button>
+        </div>
+        ${taoHtmlBangBanSao(b.id)}
+      </div></td></tr>`:'');
+    }).join('');
+  }
+  function xuatCSVSach(){
+    const rows=[["Tên sách","Tác giả","Mã DDC","Thể loại","Vị trí kệ","Tổng cuốn","Còn sẵn sàng"]];
+    allBooks.forEach(b=>{
+      const cs=allCopies.filter(c=>c.bookId===b.id);
+      rows.push([b.title,b.author,b.ddc,b.category,b.shelf,cs.length,cs.filter(c=>c.status==="Sẵn sàng").length]);
+    });
+    taiFileCSV("TVK-Danh-Muc-Sach.csv",rows);
+  }
+
+  // --- MODAL ---
+  function moModalQR(bookId){
+    currentBookId=bookId;
+    const b=allBooks.find(x=>x.id===bookId); if(!b) return;
+    document.getElementById('modal-book-title').innerText=`${b.title} (DDC: ${b.ddc})`;
+    doiCheDoModal('table'); veChiTietBanSaoTrongModal();
+    document.getElementById('qr-modal').classList.add('open');
+  }
+  function doiCheDoModal(mode){
+    const isTable=mode==='table';
+    document.getElementById('modal-table-view').style.display=isTable?'block':'none';
+    document.getElementById('print-area').style.display=isTable?'none':'block';
+    document.getElementById('btn-print-qr').style.display=isTable?'none':'inline-flex';
+    document.getElementById('btn-mode-table').className=isTable?'btn-sm b-edit':'btn-sm b-view';
+    document.getElementById('btn-mode-qr').className=!isTable?'btn-sm b-edit':'btn-sm b-view';
+  }
+  function dongModal(){ document.getElementById('qr-modal').classList.remove('open'); }
+  function veChiTietBanSaoTrongModal(){
+    document.getElementById('modal-table-view').innerHTML=taoHtmlBangBanSao(currentBookId);
+    const copies=allCopies.filter(c=>c.bookId===currentBookId).sort((a,b)=>(a.code||"").localeCompare(b.code||""));
+    const grid=document.getElementById('modal-qr-grid');
+    grid.innerHTML=copies.length?copies.map(c=>`<div class="qr-card">
+      <img src="${qrUrl(c.code)}" alt="${c.code}">
+      <div class="qcode">${c.code}</div>
+      <div class="qtitle">${c.bookTitle||''}</div>
+      <span class="badge ${c.status==='Sẵn sàng'?'bg-ok':'bg-warn'}">${c.status}</span>
+    </div>`).join(''):'<p>Chưa có bản sao nào.</p>';
+  }
+  async function themBanSao(){
+    const b=allBooks.find(x=>x.id===currentBookId); if(!b) return;
+    const qty=Math.max(1,parseInt(document.getElementById('add-copy-qty').value)||1);
+    const sameDdc=allCopies.filter(c=>(c.ddc||"")===b.ddc);
+    let maxStt=0;
+    sameDdc.forEach(c=>{ const m=(c.code||"").match(/-(\d+)$/); if(m) maxStt=Math.max(maxStt,parseInt(m[1])); });
+    const batch=db.batch();
+    for(let i=1;i<=qty;i++){
+      batch.set(db.collection("book_copies").doc(),{bookId:b.id,bookTitle:b.title,ddc:b.ddc,code:sinhMaCaBiet(b.ddc,maxStt+i),status:"Sẵn sàng",time:new Date()});
+    }
+    await batch.commit(); await taiTatCaThuVien();
+  }
+  async function xoaBanSao(copyId){
+    if(!confirm("Xóa bản sao này?")) return;
+    await db.collection("book_copies").doc(copyId).delete();
+    await taiTatCaThuVien();
+  }
+
+  // --- BẠN ĐỌC ---
+  async function luuBanDoc(){
+    const id=document.getElementById('reader-edit-id').value;
+    const name=document.getElementById('r-name').value.trim();
+    if(!name){ alert("Vui lòng nhập họ tên!"); return; }
+    const data={name,type:document.getElementById('r-type').value,className:document.getElementById('r-class').value.trim(),phone:document.getElementById('r-phone').value.trim()};
+    const st=document.getElementById('r-status');
+    try{
+      if(id) await db.collection("readers").doc(id).update(data);
+      else await db.collection("readers").add({...data,code:`TVK-BD-${String(allReaders.length+1).padStart(3,'0')}`,time:new Date()});
+      st.style.color="green"; st.innerText="✅ Đã lưu bạn đọc!";
+      huySuaBanDoc(); taiTatCaThuVien();
+    }catch(e){ st.style.color="red"; st.innerText="❌ "+e.message; }
+  }
+  function suaBanDoc(id){
+    const r=allReaders.find(x=>x.id===id); if(!r) return;
+    document.getElementById('reader-edit-id').value=id;
+    document.getElementById('r-name').value=r.name||"";
+    document.getElementById('r-type').value=r.type||"Học sinh";
+    document.getElementById('r-class').value=r.className||"";
+    document.getElementById('r-phone').value=r.phone||"";
+    document.getElementById('reader-form-title').innerText="✏️ Sửa bạn đọc";
+    document.getElementById('btn-reader-cancel').style.display="block";
+  }
+  function huySuaBanDoc(){
+    ['reader-edit-id','r-name','r-class','r-phone'].forEach(i=>document.getElementById(i).value="");
+    document.getElementById('reader-form-title').innerText="👤 Thêm bạn đọc mới";
+    document.getElementById('btn-reader-cancel').style.display="none";
+  }
+  function veBangBanDoc(){
+    const kw=(document.getElementById('reader-search').value||"").toLowerCase().trim();
+    const ds=allReaders.filter(r=>(r.name||"").toLowerCase().includes(kw)||(r.code||"").toLowerCase().includes(kw)||(r.className||"").toLowerCase().includes(kw));
+    const tb=document.getElementById('list-readers');
+    if(!ds.length){ tb.innerHTML='<tr><td colspan="5">Chưa có bạn đọc.</td></tr>'; return; }
+    tb.innerHTML=ds.map(r=>{
+      const cnt=allLoans.filter(l=>l.readerId===r.id&&l.status==='Đang mượn').length;
+      return `<tr>
+        <td><span class="code-pill">${r.code}</span></td>
+        <td><strong>${r.name}</strong><br><small style="color:#64748b">${r.phone||''}</small></td>
+        <td>${r.type||''} · ${r.className||'—'}</td>
+        <td>${cnt>0?`<span class="badge bg-warn">${cnt} cuốn</span>`:'<span style="color:#94a3b8">0</span>'}</td>
+        <td>
+          <button type="button" class="btn-sm b-edit" onclick="suaBanDoc('${r.id}')">Sửa</button>
+          <button type="button" class="btn-sm b-del" onclick="if(confirm('Xóa bạn đọc?'))db.collection('readers').doc('${r.id}').delete().then(taiTatCaThuVien)">Xóa</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  // --- MƯỢN - TRẢ ---
+  function veSelectMuon(){
+    const due=new Date(); due.setDate(due.getDate()+14);
+    document.getElementById('loan-due').value=due.toISOString().split('T')[0];
+    document.getElementById('loan-reader').innerHTML='<option value="">-- Chọn bạn đọc --</option>'+
+      allReaders.map(r=>`<option value="${r.id}">${r.code} – ${r.name} (${r.className||r.type})</option>`).join('');
+    const avail=allCopies.filter(c=>c.status==="Sẵn sàng").sort((a,b)=>(a.code||"").localeCompare(b.code||""));
+    document.getElementById('loan-copy').innerHTML='<option value="">-- Chọn cuốn sách --</option>'+
+      avail.map(c=>`<option value="${c.id}">${c.code} – ${c.bookTitle}</option>`).join('');
+  }
+  function chonNhanhTheoMa(val){
+    val=(val||"").trim().toUpperCase();
+    const found=allCopies.find(c=>c.status==="Sẵn sàng"&&(c.code||"").toUpperCase()===val);
+    if(found) document.getElementById('loan-copy').value=found.id;
+  }
+  async function taoPhieuMuon(){
+    const rId=document.getElementById('loan-reader').value;
+    const cId=document.getElementById('loan-copy').value;
+    const dueDate=document.getElementById('loan-due').value;
+    const st=document.getElementById('loan-status');
+    if(!rId||!cId||!dueDate){ alert("Vui lòng chọn bạn đọc, cuốn sách và hạn trả!"); return; }
+    const r=allReaders.find(x=>x.id===rId), c=allCopies.find(x=>x.id===cId);
+    const batch=db.batch();
+    batch.set(db.collection("loans").doc(),{
+      readerId:r.id, readerCode:r.code, readerName:r.name,
+      copyId:c.id, copyCode:c.code, bookId:c.bookId, bookTitle:c.bookTitle,
+      borrowDate:new Date(), dueDate, status:"Đang mượn"
+    });
+    batch.update(db.collection("book_copies").doc(c.id),{status:"Đang mượn"});
+    await batch.commit();
+    document.getElementById('loan-scan').value="";
+    st.style.color="green"; st.innerText=`✅ Đã cho mượn ${c.code} cho ${r.name}!`;
+    taiTatCaThuVien();
+  }
+  async function giaHan(loanId, curDue){
+    const d=curDue?new Date(curDue):new Date();
+    d.setDate(d.getDate()+7);
+    const nextDue=d.toISOString().split('T')[0];
+    await db.collection("loans").doc(loanId).update({dueDate:nextDue});
+    taiTatCaThuVien();
+  }
+  async function traSach(loanId, copyId){
+    if(!confirm("Xác nhận đã nhận lại cuốn sách này?")) return;
+    const batch=db.batch();
+    batch.update(db.collection("loans").doc(loanId),{status:"Đã trả",returnDate:new Date()});
+    batch.update(db.collection("book_copies").doc(copyId),{status:"Sẵn sàng"});
+    await batch.commit(); taiTatCaThuVien();
+  }
+  function veBangMuon(){
+    const kw=(document.getElementById('loan-search').value||"").toLowerCase().trim();
+    const fil=document.getElementById('loan-filter').value;
+    const today=new Date().toISOString().split('T')[0];
+    const ds=allLoans.filter(l=>{
+      const overdue=l.status==="Đang mượn"&&l.dueDate&&l.dueDate<today;
+      const mF=fil==="ALL"||(fil==="Quá hạn"?overdue:l.status===fil);
+      const mK=(l.readerName||"").toLowerCase().includes(kw)||(l.copyCode||"").toLowerCase().includes(kw)||(l.bookTitle||"").toLowerCase().includes(kw);
+      return mF&&mK;
+    });
+    const tb=document.getElementById('list-loans');
+    if(!ds.length){ tb.innerHTML='<tr><td colspan="5">Chưa có phiếu mượn nào.</td></tr>'; return; }
+    tb.innerHTML=ds.map(l=>{
+      const overdue=l.status==="Đang mượn"&&l.dueDate&&l.dueDate<today;
+      const badge=l.status==="Đã trả"?'<span class="badge bg-ok">Đã trả</span>':(overdue?'<span class="badge bg-err">Quá hạn</span>':'<span class="badge bg-warn">Đang mượn</span>');
+      return `<tr>
+        <td><strong>${l.readerName}</strong><br><small>${l.readerCode||''}</small></td>
+        <td><span class="code-pill">${l.copyCode}</span><br><small>${l.bookTitle||''}</small></td>
+        <td>${fmtDate(l.borrowDate)} → <strong style="${overdue?'color:#991b1b':''}">${l.dueDate||''}</strong></td>
+        <td>${badge}</td>
+        <td style="white-space:nowrap">${l.status==="Đang mượn"?`<button type="button" class="btn-sm b-edit" onclick="giaHan('${l.id}','${l.dueDate}')">+7 ngày</button> <button type="button" class="btn-sm b-ok" onclick="traSach('${l.id}','${l.copyId}')">Trả sách</button>`:fmtDate(l.returnDate)}</td>
+      </tr>`;
+    }).join('');
+  }
+  function xuatCSVMuon(){
+    const rows=[["Bạn đọc","Mã thẻ","Mã sách","Tên sách","Ngày mượn","Hạn trả","Trạng thái"]];
+    allLoans.forEach(l=>rows.push([l.readerName,l.readerCode,l.copyCode,l.bookTitle,fmtDate(l.borrowDate),l.dueDate,l.status]));
+    taiFileCSV("TVK-Phieu-Muon-Tra.csv",rows);
+  }
+
+  // --- TỦ SÁCH SỐ (PDF) ---
+  async function luuPDF(){
+    const title=document.getElementById('pdf-title').value.trim();
+    const cat=document.getElementById('pdf-cat').value;
+    let url=document.getElementById('pdf-url').value.trim();
+    const note=document.getElementById('pdf-note').value.trim();
+    const fileInp=document.getElementById('pdf-file');
+    const st=document.getElementById('pdf-status');
+    if(!title){ alert("Nhập tên tài liệu!"); return; }
+    st.style.color="#092d4b"; st.innerText="⏳ Đang lưu...";
+    try{
+      if(fileInp.files[0]){
+        const f=fileInp.files[0];
+        if(f.size>20*1024*1024) throw new Error("File PDF vượt quá 20MB!");
+        const ref=storage.ref('digital-library/'+Date.now()+'_'+f.name);
+        const snap=await ref.put(f);
+        url=await snap.ref.getDownloadURL();
+      }
+      if(!url) throw new Error("Vui lòng dán link PDF hoặc chọn file từ máy!");
+      await db.collection("digital_resources").add({title,category:cat,url,note,time:new Date()});
+      document.getElementById('pdf-title').value=""; document.getElementById('pdf-url').value="";
+      document.getElementById('pdf-note').value=""; fileInp.value="";
+      st.style.color="green"; st.innerText="✅ Đã thêm tài liệu PDF!";
+      taiPDF();
+    }catch(e){ st.style.color="red"; st.innerText="❌ "+e.message; }
+  }
+  function taiPDF(){
+    db.collection("digital_resources").orderBy("time","desc").get().then(snap=>{
+      allPdfs=[]; snap.forEach(d=>allPdfs.push({id:d.id,...d.data()}));
+      const tb=document.getElementById('list-pdfs');
+      if(!allPdfs.length){ tb.innerHTML='<tr><td colspan="4">Chưa có tài liệu PDF nào.</td></tr>'; return; }
+      tb.innerHTML=allPdfs.map(p=>`<tr>
+        <td><strong>${p.title}</strong></td>
+        <td><span class="badge bg-ok">${p.category||'Tài liệu'}</span></td>
+        <td style="font-size:12px;color:#64748b">${p.note||'—'}</td>
+        <td style="white-space:nowrap">
+          <a class="btn-sm b-edit" href="${p.url}" target="_blank">Mở PDF ↗</a>
+          <button type="button" class="btn-sm b-del" onclick="if(confirm('Xóa tài liệu?'))db.collection('digital_resources').doc('${p.id}').delete().then(taiPDF)">Xóa</button>
+        </td>
+      </tr>`).join('');
+    });
+  }
+
+  // --- TIN TỨC ---
+  const editor=document.getElementById('editor');
+  function fmt(c,v=null){ editor.focus(); document.execCommand(c,false,v); }
+  function chenLink(){ const u=prompt("Dán đường dẫn URL:"); if(u) fmt('createLink',u); }
+  function chenAnhUrl(){ const u=prompt("Dán link ảnh:"); if(!u) return; editor.focus(); editor.insertAdjacentHTML('beforeend',`<p><img src="${chuyenLinkAnh(u)}" alt="Ảnh"></p>`); }
+  function chenVideoUrl(){
+    const raw=prompt("Dán link video Google Drive hoặc YouTube:"); if(!raw) return; let embed="";
+    if(raw.includes("drive.google.com")){ const id=layDriveId(raw); if(id) embed=`https://drive.google.com/file/d/${id}/preview`; }
+    else { const yt=raw.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/); if(yt) embed=`https://www.youtube.com/embed/${yt[1]}`; }
+    if(!embed){ alert("Link không hợp lệ!"); return; }
+    editor.focus(); editor.insertAdjacentHTML('beforeend',`<p><iframe src="${embed}" allowfullscreen></iframe></p>`);
+  }
+  async function uploadAnhVaoEditor(input){
+    const f=input.files[0]; if(!f) return;
+    const dataUrl=await nenAnhFile(f,1000,0.78);
+    editor.focus(); editor.insertAdjacentHTML('beforeend',`<p><img src="${dataUrl}" alt="${f.name}"></p>`);
+    input.value="";
+  }
+  async function uploadAnhBia(input, targetInp, previewId){
+    const f=input.files[0]; if(!f) return;
+    document.getElementById(targetInp).value=await nenAnhFile(f,800,0.75);
+    previewImg(targetInp,previewId); input.value="";
+  }
+  function luuTin(){
+    const id=document.getElementById('edit-id').value;
+    const title=document.getElementById('title').value.trim();
+    if(!title){ alert("Chưa nhập tiêu đề!"); return; }
+    const data={category:document.getElementById('category').value,title,image:chuyenLinkAnh(document.getElementById('image').value)||FALLBACK_NEWS,desc:document.getElementById('desc').value.trim(),content:editor.innerHTML};
+    const st=document.getElementById('status'); st.style.color="#092d4b"; st.innerText="⏳ Đang lưu...";
+    const p=id?db.collection("news").doc(id).update(data):db.collection("news").add({...data,time:new Date()});
+    p.then(()=>{ st.style.color="green"; st.innerText=id?"✅ Đã cập nhật!":"✅ Đã đăng bài!"; huySuaTin(); taiTin(); })
+     .catch(e=>{ st.style.color="red"; st.innerText="❌ Lỗi: "+e.message; });
+  }
+  function suaTin(id){
+    const t=allNews.find(x=>x.id===id); if(!t) return;
+    document.getElementById('edit-id').value=id;
+    document.getElementById('category').value=t.category||"COMMUNITY";
+    document.getElementById('title').value=t.title||"";
+    document.getElementById('image').value=t.image||"";
+    document.getElementById('desc').value=t.desc||"";
+    editor.innerHTML=t.content||t.desc||"";
+    document.getElementById('form-title').innerText="✏️ Đang sửa bài viết";
+    document.getElementById('btn-submit').innerText="💾 LƯU THAY ĐỔI";
+    document.getElementById('btn-cancel').style.display="block";
+    previewImg('image','img-preview'); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function huySuaTin(){
+    document.getElementById('edit-id').value=""; document.getElementById('title').value="";
+    document.getElementById('image').value=""; document.getElementById('desc').value="";
+    editor.innerHTML="<p></p>";
+    document.getElementById('form-title').innerText="✍️ Soạn bài viết mới";
+    document.getElementById('btn-submit').innerText="🚀 ĐĂNG BÀI VIẾT";
+    document.getElementById('btn-cancel').style.display="none";
+    previewImg('image','img-preview');
+  }
+  function taiTin(){
+    db.collection("news").orderBy("time","desc").get().then(snap=>{
+      allNews=[]; snap.forEach(d=>allNews.push({id:d.id,...d.data()}));
+      const tb=document.getElementById('list-news');
+      if(!allNews.length){ tb.innerHTML='<tr><td colspan="5">Chưa có bài viết.</td></tr>'; return; }
+      tb.innerHTML=allNews.map(t=>`<tr>
+        <td><img class="thumb" src="${t.image||FALLBACK_NEWS}" onerror="this.src='${FALLBACK_NEWS}'"></td>
+        <td><strong>${t.title}</strong></td>
+        <td>${t.category||''}</td>
+        <td>${fmtDate(t.time)}</td>
+        <td>
+          <a class="btn-sm b-view" href="news-detail.html?id=${t.id}" target="_blank">Xem</a>
+          <button type="button" class="btn-sm b-edit" onclick="suaTin('${t.id}')">Sửa</button>
+          <button type="button" class="btn-sm b-del" onclick="if(confirm('Xóa bài?'))db.collection('news').doc('${t.id}').delete().then(taiTin)">Xóa</button>
+        </td>
+      </tr>`).join('');
+    });
+  }
+
+  // Khởi động mặc định vào tab Đầu sách & Bản sao
+  taiTatCaThuVien();
+</script>
+</body>
+</html>
