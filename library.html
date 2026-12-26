@@ -44,10 +44,11 @@
   .eyebrow{font-size:11px;letter-spacing:2px;color:#f4d27c;font-weight:700;text-transform:uppercase;margin:0}
   .hero h1{font:700 clamp(34px,4.8vw,54px) "Playfair Display",serif;margin:8px 0 10px;line-height:1.1}
   .hero p{color:#edf2f5;margin:0;font-size:15px}
-  .search{display:flex;background:#fff;border-radius:9px;padding:5px;max-width:620px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  .search{display:flex;background:#fff;border-radius:9px;padding:5px;max-width:650px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(0,0,0,.22);gap:4px}
   .search input{flex:1;border:0;padding:12px 14px;font:inherit;min-width:0;outline:none;color:var(--ink)}
-  .search button{border:0;background:var(--gold);padding:0 24px;border-radius:7px;font-weight:700;color:#17334b;transition:.2s}
-  .search button:hover{filter:brightness(1.05)}
+  .search button{border:0;background:var(--gold);padding:0 20px;border-radius:7px;font-weight:700;color:#17334b;transition:.2s;white-space:nowrap}
+  .search button.btn-qr{background:var(--navy);color:#fff;padding:0 14px}
+  .search button:hover{filter:brightness(1.06)}
   .quick-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#f1f5f9}
   .quick-links a{text-decoration:underline;text-underline-offset:4px}
   .quick-links a:hover{color:var(--gold)}
@@ -82,9 +83,11 @@
   .mini-stat b{display:block;font-size:18px;color:var(--navy)}
   .mini-stat span{font-size:11px;color:var(--muted)}
 
-  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
   .filter-bar input,.filter-bar select{padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;font-size:13px;background:#fff}
-  .filter-bar input{flex:1;min-width:200px}
+  .filter-bar input{flex:1;min-width:190px}
+  .btn-qr-sm{padding:9px 13px;border:0;border-radius:7px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+  .btn-qr-sm:hover{background:var(--navy2)}
 
   .books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
   .book-card{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer}
@@ -118,7 +121,7 @@
 
   .modal{display:none;position:fixed;inset:0;background:rgba(5,20,40,.65);z-index:100;align-items:center;justify-content:center;padding:16px}
   .modal.open{display:flex}
-  .modal-box{background:#fff;border-radius:12px;max-width:740px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .modal-box{background:#fff;border-radius:12px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
   .modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:16px}
   .modal-head h3{margin:0;font-size:18px;color:var(--navy)}
   .btn-close{background:var(--errbg);color:var(--err);border:0;padding:6px 12px;border-radius:6px;font-weight:700;font-size:12px}
@@ -178,21 +181,23 @@
     <h1>Thư viện TVK</h1>
     <p>Không gian khám phá tri thức, tra cứu sách giấy và nuôi dưỡng văn hóa đọc.</p>
     <form class="search" onsubmit="timKiemHero(event)">
-      <input id="heroSearchInput" placeholder="Tìm tên sách, tác giả, mã DDC, chủ đề...">
+      <input id="heroSearchInput" placeholder="Tìm tên sách, tác giả, ISBN, mã ĐKCB (VD: ENB.0035)...">
+      <button type="button" class="btn-qr" onclick="moQuetQR('heroSearchInput')">📷 QR</button>
       <button type="submit">Tìm kiếm</button>
     </form>
     <div class="quick-links">
       <a href="#catalog" onclick="resetFilter()">Tất cả đầu sách</a>
-      <a href="#catalog" onclick="locNhanhTheLoai('Văn học')">Văn học</a>
-      <a href="#catalog" onclick="locNhanhTheLoai('Khoa học')">Khoa học</a>
-      <a href="#catalog" onclick="locNhanhTheLoai('Kỹ năng sống')">Kỹ năng sống</a>
+      <a href="#catalog" onclick="locNhanhKho('SVH')">Văn học (SVH)</a>
+      <a href="#catalog" onclick="locNhanhKho('SKH')">Khoa học (SKH)</a>
+      <a href="#catalog" onclick="locNhanhKho('ENB')">English Book (ENB)</a>
+      <a href="#catalog" onclick="locNhanhKho('STEM')">STEM</a>
     </div>
   </div>
 </section>
 
 <main class="wrap">
   <section class="shortcuts">
-    <a href="#catalog"><strong>▤</strong><b>Danh mục sách</b><small>Duyệt theo lĩnh vực</small></a>
+    <a href="#catalog"><strong>▤</strong><b>Danh mục sách</b><small>Duyệt theo loại kho</small></a>
     <a href="#new"><strong>◫</strong><b>Sách mới</b><small>Cập nhật từ kho</small></a>
     <a href="#catalog" onclick="locConSach()"><strong>✧</strong><b>Còn sẵn sàng</b><small>Có thể mượn ngay</small></a>
     <a href="#digital"><strong>PDF</strong><b>Tài liệu số</b><small>Phân hệ bổ trợ</small></a>
@@ -231,17 +236,10 @@
           <span id="resultCount" style="font-size:12px;color:var(--muted)"></span>
         </div>
         <div class="filter-bar">
-          <input id="q" placeholder="Nhập tên sách, tác giả hoặc mã DDC..." oninput="veDanhMuc()">
+          <input id="q" placeholder="Nhập tên sách, tác giả, ISBN, mã kho hoặc mã ĐKCB..." oninput="veDanhMuc()">
+          <button type="button" class="btn-qr-sm" onclick="moQuetQR('q')">📷 Quét QR</button>
           <select id="cat" onchange="veDanhMuc()">
-            <option value="ALL">Tất cả thể loại</option>
-            <option value="Sách giáo khoa">Sách giáo khoa</option>
-            <option value="Văn học">Văn học</option>
-            <option value="Khoa học">Khoa học</option>
-            <option value="Kỹ năng sống">Kỹ năng sống</option>
-            <option value="Tham khảo">Sách tham khảo</option>
-            <option value="Ngoại ngữ">Ngoại ngữ</option>
-            <option value="Lịch sử">Lịch sử</option>
-            <option value="Khác">Khác</option>
+            <option value="ALL">Tất cả loại kho sách</option>
           </select>
           <select id="statusFilter" onchange="veDanhMuc()">
             <option value="ALL">Mọi tình trạng</option>
@@ -276,12 +274,13 @@
       <a href="admin.html">Cổng quản trị (Thủ thư) <span>→</span></a>
       <div class="note">
         <b>Lưu ý</b>
-        <p>Bấm vào bất kỳ cuốn sách nào để xem <b>mã DDC, vị trí kệ</b> và <b>tình trạng từng bản sao vật lý</b>.</p>
+        <p>Bấm vào bất kỳ cuốn sách nào để xem <b>mã kho, ISBN, vị trí kệ</b> và <b>tình trạng từng sách cá biệt</b>.</p>
       </div>
     </aside>
   </div>
 </main>
 
+<!-- Modal chi tiết đầu sách -->
 <div class="modal" id="bookModal" onclick="if(event.target===this)dongChiTiet()">
   <div class="modal-box">
     <div class="modal-head">
@@ -292,10 +291,23 @@
   </div>
 </div>
 
+<!-- Modal Quét mã QR -->
+<div class="modal" id="qrScanModal" onclick="if(event.target===this)dongQuetQR()">
+  <div class="modal-box" style="max-width:420px;text-align:center">
+    <div class="modal-head">
+      <h3>📷 Quét mã QR sách</h3>
+      <button type="button" class="btn-close" onclick="dongQuetQR()">Đóng ✕</button>
+    </div>
+    <div id="qr-reader" style="width:100%"></div>
+    <p style="font-size:12px;color:#64748b;margin-top:10px">Đưa nhãn mã QR trên sách vào trước camera để tra cứu nhanh.</p>
+  </div>
+</div>
+
 <footer>
   <div><b>TVK LIBRARY</b><br><small>THƯ VIỆN TRƯỜNG THCS &amp; THPT TRƯƠNG VĨNH KÝ</small></div>
   <small>Đức Lập, Lâm Đồng · Việt Nam | A Lasallian Learning Community</small>
 </footer>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script>
@@ -312,7 +324,38 @@
   const FALLBACK_BOOK = "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80";
   const FALLBACK_NEWS = "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80";
 
+  // Danh mục Loại kho sách chuẩn BieLIB
+  const KHO_LIST = [
+    { code: "SVH", name: "Sách Văn học - truyện" },
+    { code: "STK", name: "Sách Tham khảo" },
+    { code: "SKH", name: "Sách Khoa Học" },
+    { code: "SKN", name: "Sách Kỹ năng - Sống đẹp" },
+    { code: "STA", name: "Sách Tiếng Anh" },
+    { code: "SGV", name: "Sách Giáo viên" },
+    { code: "SNN", name: "Sách Ngoại Ngữ" },
+    { code: "STEM", name: "Sách STEM" },
+    { code: "STG", name: "Sách Tôn Giáo" },
+    { code: "STH", name: "Sách Tiểu học - Thiếu Nhi" },
+    { code: "ENB", name: "English Book" },
+    { code: "IPAD", name: "Ipad" },
+    { code: "LAPTOP", name: "Laptop" }
+  ];
+  (function initKhoFilter(){
+    const sel = document.getElementById('cat');
+    KHO_LIST.forEach(k => sel.insertAdjacentHTML('beforeend', `<option value="${k.code}">${k.code} – ${k.name}</option>`));
+  })();
+
   let allBooks = [], allCopies = [];
+  let html5QrScanner = null, qrTargetInputId = null;
+
+  function fmtDate(val){
+    if(!val) return '';
+    if(typeof val==='string' && /^\d{4}-\d{2}-\d{2}$/.test(val)){
+      const [y,m,d]=val.split('-'); return `${d}/${m}/${y}`;
+    }
+    const d=val.toDate?val.toDate():new Date(val);
+    return isNaN(d)?'':d.toLocaleDateString('vi-VN');
+  }
 
   Promise.all([
     db.collection("books").orderBy("time", "desc").get(),
@@ -370,13 +413,48 @@
     document.getElementById('catalogGrid').innerHTML = "<p style='color:red'>Lỗi tải dữ liệu: " + e.message + "</p>";
   });
 
+  // --- QUÉT MÃ QR BẰNG CAMERA ---
+  function moQuetQR(targetInputId) {
+    qrTargetInputId = targetInputId;
+    document.getElementById('qrScanModal').classList.add('open');
+    if (!html5QrScanner) {
+      html5QrScanner = new Html5Qrcode("qr-reader");
+    }
+    html5QrScanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 220, height: 220 } },
+      (decodedText) => {
+        const code = decodedText.trim().toUpperCase();
+        document.getElementById(qrTargetInputId).value = code;
+        dongQuetQR();
+        if (qrTargetInputId === 'heroSearchInput') {
+          document.getElementById('q').value = code;
+        }
+        veDanhMuc();
+        // Nếu khớp chính xác 1 bản sao, mở thẳng popup chi tiết sách
+        const copy = allCopies.find(c => (c.code || "").toUpperCase() === code);
+        if (copy) moChiTiet(copy.bookId);
+        else document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      },
+      () => {}
+    ).catch(err => alert("Không mở được camera: " + err));
+  }
+
+  function dongQuetQR() {
+    document.getElementById('qrScanModal').classList.remove('open');
+    if (html5QrScanner && html5QrScanner.isScanning) {
+      html5QrScanner.stop().catch(() => {});
+    }
+  }
+
   function taoCardSach(b) {
     const copies = allCopies.filter(c => c.bookId === b.id);
     const avail = copies.filter(c => c.status === "Sẵn sàng").length;
+    const tag = b.khoCode || b.ddc || '—';
     return `<article class="book-card" onclick="moChiTiet('${b.id}')">
       <img src="${b.image || FALLBACK_BOOK}" alt="${b.title}" onerror="this.src='${FALLBACK_BOOK}'">
       <div class="book-body">
-        <div class="book-cat">${b.category || 'Sách'} · <span class="ddc">DDC ${b.ddc || '—'}</span></div>
+        <div class="book-cat"><span class="ddc">${tag}</span> ${b.isTeacherBook ? '· GV' : ''}</div>
         <h3>${b.title}</h3>
         <div class="book-author">${b.author || 'Chưa rõ tác giả'}</div>
         <div class="book-foot">
@@ -387,18 +465,25 @@
     </article>`;
   }
 
+  // --- TÌM KIẾM DANH MỤC (CÓ TÌM THEO MÃ ĐKCB) ---
   function veDanhMuc() {
     const q = (document.getElementById('q').value || "").toLowerCase().trim();
     const cat = document.getElementById('cat').value;
     const sf = document.getElementById('statusFilter').value;
 
     const ds = allBooks.filter(b => {
-      const mC = cat === "ALL" || b.category === cat;
-      const mQ = (b.title || "").toLowerCase().includes(q)
-        || (b.author || "").toLowerCase().includes(q)
-        || (b.ddc || "").toLowerCase().includes(q);
       const copies = allCopies.filter(c => c.bookId === b.id);
       const avail = copies.filter(c => c.status === "Sẵn sàng").length;
+      const matchCopyCode = q && copies.some(c => (c.code || "").toLowerCase().includes(q));
+
+      const mC = cat === "ALL" || b.khoCode === cat || b.category === cat;
+      const mQ = !q
+        || (b.title || "").toLowerCase().includes(q)
+        || (b.author || "").toLowerCase().includes(q)
+        || (b.isbn || "").toLowerCase().includes(q)
+        || (b.khoCode || "").toLowerCase().includes(q)
+        || (b.ddc || "").toLowerCase().includes(q)
+        || matchCopyCode;
       const mS = sf === "ALL" || avail > 0;
       return mC && mQ && mS;
     });
@@ -411,12 +496,16 @@
 
   function timKiemHero(e) {
     e.preventDefault();
-    document.getElementById('q').value = document.getElementById('heroSearchInput').value;
+    const q = document.getElementById('heroSearchInput').value.trim();
+    document.getElementById('q').value = q;
     veDanhMuc();
-    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    // Nếu gõ đúng 1 Mã ĐKCB, mở thẳng popup chi tiết đầu sách đó
+    const copy = q && allCopies.find(c => (c.code || "").toUpperCase() === q.toUpperCase());
+    if (copy) moChiTiet(copy.bookId);
+    else document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
   }
-  function locNhanhTheLoai(catName) {
-    document.getElementById('cat').value = catName;
+  function locNhanhKho(code) {
+    document.getElementById('cat').value = code;
     document.getElementById('statusFilter').value = 'ALL';
     veDanhMuc();
   }
@@ -443,29 +532,34 @@
       ? copies.map((c, i) => `<tr>
           <td>${i + 1}</td>
           <td><span class="ddc">${c.code}</span></td>
-          <td>${b.shelf || 'Kệ chung'}</td>
+          <td>${c.condition || 'Tốt'}</td>
+          <td>${fmtDate(c.entryDate || c.time) || '—'}</td>
+          <td>${c.source || '—'}</td>
           <td><span class="badge ${c.status === 'Sẵn sàng' ? 'bg-ok' : 'bg-warn'}">${c.status}</span></td>
         </tr>`).join('')
-      : '<tr><td colspan="4">Chưa có bản sao vật lý nào.</td></tr>';
+      : '<tr><td colspan="6">Chưa có bản sao vật lý nào.</td></tr>';
 
     document.getElementById('mdBody').innerHTML = `
       <div class="detail-grid">
         <img src="${b.image || FALLBACK_BOOK}" alt="${b.title}" onerror="this.src='${FALLBACK_BOOK}'">
         <div class="detail-meta">
-          <p><b>Tác giả:</b> ${b.author || 'Chưa rõ'}</p>
-          <p><b>Thể loại:</b> ${b.category || 'Khác'}</p>
-          <p><b>Mã phân loại DDC:</b> <span class="ddc">${b.ddc || '—'}</span></p>
-          <p><b>Nhà xuất bản / Năm XB:</b> ${b.publisher || '—'} ${b.year ? '(' + b.year + ')' : ''}</p>
+          <p><b>Tác giả chính:</b> ${b.author || 'Chưa rõ'} ${b.isTeacherBook ? '<span class="badge bg-warn">Sách giáo viên</span>' : ''}</p>
+          <p><b>Loại kho sách:</b> <span class="ddc">${b.khoCode || '—'}</span> ${b.category || ''}</p>
+          ${b.isbn ? `<p><b>ISBN / ISSN:</b> ${b.isbn}</p>` : ''}
+          ${b.ddc ? `<p><b>Mã DDC:</b> <span class="ddc">${b.ddc}</span></p>` : ''}
+          <p><b>Xuất bản:</b> ${b.publisher || '—'}${b.publishPlace ? ', ' + b.publishPlace : ''} ${b.year ? '(' + b.year + ')' : ''}${b.edition ? ' · ' + b.edition : ''}</p>
           <p><b>Vị trí kệ:</b> ${b.shelf || 'Khu A'}</p>
           <p><b>Tình trạng:</b> <span class="badge ${avail > 0 ? 'bg-ok' : 'bg-err'}">Còn ${avail}/${copies.length} cuốn sẵn sàng</span></p>
           ${b.desc ? `<p style="margin-top:10px;color:#475569">${b.desc}</p>` : ''}
         </div>
       </div>
-      <h4 style="margin:0 0 8px;color:var(--navy)">Danh sách từng bản sao vật lý tại thư viện</h4>
-      <table>
-        <thead><tr><th>#</th><th>Mã cá biệt</th><th>Vị trí</th><th>Trạng thái</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
+      <h4 style="margin:0 0 8px;color:var(--navy)">Danh sách từng sách cá biệt tại thư viện</h4>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>#</th><th>Mã cá biệt</th><th>Tình trạng sách</th><th>Ngày vào sổ</th><th>Nguồn cung cấp</th><th>Lưu thông</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
     `;
     document.getElementById('bookModal').classList.add('open');
   }
