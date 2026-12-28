@@ -188,7 +188,7 @@
     <h1>Thư viện TVK</h1>
     <p>Không gian khám phá tri thức, tra cứu sách giấy và nuôi dưỡng văn hóa đọc.</p>
     <form class="search" onsubmit="timKiemHero(event)">
-      <input id="heroSearchInput" placeholder="Tìm tên sách, tác giả, ISBN, mã ĐKCB (VD: ENB.0035)...">
+      <input id="heroSearchInput" placeholder="Tìm tên sách, tác giả, ISBN, mã ĐKCB (VD: SVH.0131)...">
       <button type="button" class="btn-qr" onclick="moQuetQR('heroSearchInput')">📷 QR</button>
       <button type="submit">Tìm kiếm</button>
     </form>
@@ -375,6 +375,12 @@
   let html5QrScanner = null, qrTargetInputId = null;
   let currentReader = null;
 
+  function tachMaDKCB(raw) {
+    const s = (raw || '').trim();
+    const m = s.match(/([A-Za-z]{2,5}\.\d{3,6})/);
+    return m ? m[1].toUpperCase() : s.toUpperCase();
+  }
+
   function fmtDate(val){
     if(!val) return '';
     if(typeof val==='string' && /^\d{4}-\d{2}-\d{2}$/.test(val)){ const [y,m,d]=val.split('-'); return `${d}/${m}/${y}`; }
@@ -476,12 +482,12 @@
       const ov = l.status !== 'Đã trả' && l.dueDate && l.dueDate < new Date().toISOString().split('T')[0];
       const st = ov ? 'Quá hạn' : l.status;
       const cls = st === 'Đã trả' ? 'bg-ok' : (st === 'Quá hạn' ? 'bg-err' : 'bg-warn');
-      return `<tr><td><span class="ddc">${l.copyCode || '—'}</span> ${l.bookTitle}</td><td>${fmtDate(l.borrowDate)} → ${fmtDate(l.dueDate)}</td><td><span class="badge ${cls}">${st}</span></td></tr>`;
+      return `<tr><td><span class="ddc">${l.dkcb || l.copyCode || '—'}</span> ${l.bookTitle}</td><td>${fmtDate(l.borrowDate)} → ${fmtDate(l.dueDate)}</td><td><span class="badge ${cls}">${st}</span></td></tr>`;
     }).join('') || '<tr><td colspan="3" style="color:#64748b">Chưa có lịch sử mượn sách.</td></tr>';
 
     const resRows = myRes.map(r => {
       const cls = r.status === 'Đã duyệt' ? 'bg-ok' : (r.status === 'Đã hủy' ? 'bg-err' : 'bg-warn');
-      return `<tr><td><b>${r.bookTitle}</b></td><td>${r.location || 'TV THCS'}</td><td><span class="badge ${cls}">${r.status}</span>${r.copyCode ? ` (${r.copyCode})` : ''}</td></tr>`;
+      return `<tr><td><b>${r.bookTitle}</b></td><td>${r.location || r.pickupRoom || 'TV THCS'}</td><td><span class="badge ${cls}">${r.status}</span>${r.copyCode ? ` (${r.copyCode})` : ''}</td></tr>`;
     }).join('') || '<tr><td colspan="3" style="color:#64748b">Chưa có yêu cầu đặt mượn nào.</td></tr>';
 
     document.getElementById('accBody').innerHTML = `
@@ -511,8 +517,10 @@
         readerName: currentReader.name,
         readerClass: currentReader.className || currentReader.type || '',
         location: loc,
+        pickupRoom: loc,
         status: 'Chờ duyệt',
-        time: firebase.firestore.FieldValue.serverTimestamp()
+        time: firebase.firestore.FieldValue.serverTimestamp(),
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
       alert(`✅ Đã gửi yêu cầu đặt mượn cuốn "${b.title}" tại ${loc}!\nVui lòng đến quầy thủ thư nhận sách khi được duyệt.`);
       dongChiTiet();
@@ -531,7 +539,7 @@
     allBooks = []; bs.forEach(d => allBooks.push({ id: d.id, ...d.data() }));
     allCopies = []; cs.forEach(d => allCopies.push({ id: d.id, ...d.data() }));
 
-    const availCount = allCopies.filter(c => c.status === "Sẵn sàng").length;
+    const availCount = allCopies.filter(c => c.status === "Sẵn sàng" || !c.status).length;
     document.getElementById('st-titles').innerText = allBooks.length;
     document.getElementById('st-copies').innerText = allCopies.length;
     document.getElementById('st-avail').innerText = availCount;
@@ -576,12 +584,12 @@
       { facingMode: "environment" },
       { fps: 10, qrbox: { width: 220, height: 220 } },
       (decodedText) => {
-        const code = decodedText.trim().toUpperCase();
+        const code = tachMaDKCB(decodedText);
         document.getElementById(qrTargetInputId).value = code;
         dongQuetQR();
         if (qrTargetInputId === 'heroSearchInput') document.getElementById('q').value = code;
         veDanhMuc();
-        const copy = allCopies.find(c => (c.code || "").toUpperCase() === code);
+        const copy = allCopies.find(c => (c.dkcb || c.code || "").toUpperCase() === code);
         if (copy) moChiTiet(copy.bookId);
         else document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
       },
@@ -595,8 +603,8 @@
 
   function taoCardSach(b) {
     const copies = allCopies.filter(c => c.bookId === b.id);
-    const avail = copies.filter(c => c.status === "Sẵn sàng").length;
-    const tag = b.khoCode || b.ddc || '—';
+    const avail = copies.filter(c => c.status === "Sẵn sàng" || !c.status).length;
+    const tag = b.kho || b.khoCode || b.ddc || '—';
     const shelves = [...new Set(copies.map(c => c.shelf).filter(Boolean))].join(', ') || b.shelf || 'Kệ chung';
     return `<article class="book-card" onclick="moChiTiet('${b.id}')">
       <img src="${b.image || FALLBACK_BOOK}" alt="${b.title}" onerror="this.src='${FALLBACK_BOOK}'">
@@ -613,16 +621,18 @@
   }
 
   function veDanhMuc() {
-    const q = (document.getElementById('q').value || "").toLowerCase().trim();
+    const rawQ = (document.getElementById('q').value || "").trim();
+    const q = tachMaDKCB(rawQ).toLowerCase();
     const cat = document.getElementById('cat').value;
     const sf = document.getElementById('statusFilter').value;
     const ds = allBooks.filter(b => {
       const copies = allCopies.filter(c => c.bookId === b.id);
-      const avail = copies.filter(c => c.status === "Sẵn sàng").length;
-      const mC = cat === "ALL" || b.khoCode === cat || b.category === cat;
+      const avail = copies.filter(c => c.status === "Sẵn sàng" || !c.status).length;
+      const mC = cat === "ALL" || b.kho === cat || b.khoCode === cat || b.category === cat;
       const mQ = !q || (b.title||"").toLowerCase().includes(q) || (b.author||"").toLowerCase().includes(q)
-        || (b.isbn||"").toLowerCase().includes(q) || (b.khoCode||"").toLowerCase().includes(q)
-        || (b.ddc||"").toLowerCase().includes(q) || copies.some(c => (c.code||"").toLowerCase().includes(q));
+        || (b.isbn||"").toLowerCase().includes(q) || (b.kho||"").toLowerCase().includes(q)
+        || (b.khoCode||"").toLowerCase().includes(q) || (b.ddc||"").toLowerCase().includes(q)
+        || copies.some(c => (c.dkcb||c.code||"").toLowerCase().includes(q));
       return mC && mQ && (sf === "ALL" || avail > 0);
     });
     document.getElementById('resultCount').innerText = `Hiển thị ${ds.length} đầu sách`;
@@ -633,10 +643,11 @@
 
   function timKiemHero(e) {
     e.preventDefault();
-    const q = document.getElementById('heroSearchInput').value.trim();
+    const rawQ = document.getElementById('heroSearchInput').value.trim();
+    const q = tachMaDKCB(rawQ);
     document.getElementById('q').value = q;
     veDanhMuc();
-    const copy = q && allCopies.find(c => (c.code || "").toUpperCase() === q.toUpperCase());
+    const copy = q && allCopies.find(c => (c.dkcb || c.code || "").toUpperCase() === q);
     if (copy) moChiTiet(copy.bookId);
     else document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
   }
@@ -647,19 +658,19 @@
   function moChiTiet(bookId) {
     const b = allBooks.find(x => x.id === bookId);
     if (!b) return;
-    const copies = allCopies.filter(c => c.bookId === bookId).sort((a, c) => (a.code || "").localeCompare(c.code || ""));
-    const avail = copies.filter(c => c.status === "Sẵn sàng").length;
+    const copies = allCopies.filter(c => c.bookId === bookId).sort((a, c) => (a.dkcb || a.code || "").localeCompare(c.dkcb || c.code || ""));
+    const avail = copies.filter(c => c.status === "Sẵn sàng" || !c.status).length;
     const shelves = [...new Set(copies.map(c => c.shelf).filter(Boolean))].join(', ') || b.shelf || 'Khu A';
 
     document.getElementById('mdTitle').innerText = b.title;
     const rows = copies.length
       ? copies.map((c, i) => `<tr>
           <td>${i + 1}</td>
-          <td><span class="ddc">${c.code}</span></td>
+          <td><span class="ddc">${c.dkcb || c.code || '—'}</span></td>
           <td>${c.shelf || '—'}</td>
           <td>${c.condition || 'Tốt'}</td>
           <td>${fmtDate(c.entryDate || c.time) || '—'}</td>
-          <td><span class="badge ${c.status === 'Sẵn sàng' ? 'bg-ok' : 'bg-warn'}">${c.status}</span></td>
+          <td><span class="badge ${(c.status === 'Sẵn sàng' || !c.status) ? 'bg-ok' : 'bg-warn'}">${c.status || 'Sẵn sàng'}</span></td>
         </tr>`).join('')
       : '<tr><td colspan="6">Chưa có bản sao vật lý nào.</td></tr>';
 
@@ -680,7 +691,7 @@
         <img src="${b.image || FALLBACK_BOOK}" alt="${b.title}" onerror="this.src='${FALLBACK_BOOK}'">
         <div class="detail-meta">
           <p><b>Tác giả chính:</b> ${b.author || 'Chưa rõ'} ${b.isTeacherBook ? '<span class="badge bg-warn">Sách giáo viên</span>' : ''}</p>
-          <p><b>Loại kho sách:</b> <span class="ddc">${b.khoCode || '—'}</span> ${b.category || ''}</p>
+          <p><b>Loại kho sách:</b> <span class="ddc">${b.kho || b.khoCode || '—'}</span> ${b.category || ''}</p>
           ${b.isbn ? `<p><b>ISBN / ISSN:</b> ${b.isbn}</p>` : ''}
           ${b.ddc ? `<p><b>Mã DDC:</b> <span class="ddc">${b.ddc}</span></p>` : ''}
           <p><b>Xuất bản:</b> ${b.publisher || '—'}${b.publishPlace ? ', ' + b.publishPlace : ''} ${b.year ? '(' + b.year + ')' : ''}${b.edition ? ' · ' + b.edition : ''}</p>

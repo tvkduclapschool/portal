@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài Tập &amp; Kiểm Tra | TVK School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#092d4b;--blue:#1559a6;--gold:#efc65c;--bg:#f1f5f9;--line:#cbd5e1;
+    --muted:#64748b;--ink:#102b4e;--ok:#166534;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--err:#991b1b;--errbg:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:14px}
+  header{background:var(--navy);color:#fff;padding:12px 20px;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .topbar{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .topbar strong{font-size:15px}
+  .topbar a{color:#f6d77f;text-decoration:none;font-size:13px;font-weight:700;margin-left:14px}
+  .container{max-width:1100px;margin:20px auto;padding:0 16px}
+  .card{background:#fff;padding:22px;border-radius:10px;box-shadow:0 2px 10px rgba(9,45,75,.06);margin-bottom:18px;border:1px solid #e2e8f0}
+  h2{margin:0 0 14px;font-size:17px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  label{display:block;font-size:11px;font-weight:700;color:#475569;margin:11px 0 5px;text-transform:uppercase}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px}
+  input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,89,166,.12)}
+  .btn{padding:11px 18px;border:0;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn-main{background:var(--navy);color:#fff;width:100%;margin-top:12px}
+  .btn-main:hover{background:var(--blue)}
+  .btn-gold{background:var(--gold);color:#142d43}
+  .btn-sm{padding:6px 12px;font-size:12px;border-radius:5px;border:0;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .b-view{background:#f1f5f9;color:#334155}
+  .b-edit{background:#e0f2fe;color:#0369a1}
+  .b-ok{background:var(--okbg);color:var(--ok)}
+  .b-del{background:var(--errbg);color:var(--err)}
+  .badge{display:inline-block;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+  .bg-ok{background:var(--okbg);color:var(--ok)}
+  .bg-warn{background:var(--warnbg);color:var(--warn)}
+  .bg-err{background:var(--errbg);color:var(--err)}
+  .mcq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:10px}
+  .mcq-item{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .mcq-item b{font-size:13px;color:var(--navy);min-width:26px}
+  .opt-btn{width:30px;height:30px;border-radius:50%;border:1px solid #94a3b8;background:#fff;color:#334155;font-weight:700;font-size:12px;cursor:pointer}
+  .opt-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .file-preview-box{border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;margin:12px 0}
+  .file-preview-box iframe{width:100%;height:500px;border:0;display:block}
+  .file-preview-box img{max-width:100%;display:block;margin:auto}
+  .img-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .thumb-wrap{position:relative}
+  .thumb-wrap img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1}
+  .thumb-wrap button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+  .as-item{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:10px;background:#fff}
+  .as-item:hover{border-color:var(--blue)}
+  @media(max-width:640px){.mcq-grid{grid-template-columns:1fr 1fr}.file-preview-box iframe{height:380px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <strong>🎒 TVK STUDENT — BÀI TẬP &amp; KIỂM TRA</strong>
+    <div>
+      <span id="stu-pill" style="font-size:12px;opacity:.9;display:none"></span>
+      <a href="library.html">Thư viện ↗</a>
+      <a href="index.html">Trang chủ ↗</a>
+      <a href="javascript:void(0)" id="btn-logout-stu" style="display:none;color:#fca5a5" onclick="dangXuatHS()">Đăng xuất ⏻</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- ĐĂNG NHẬP HỌC SINH -->
+  <div id="stu-login-card" class="card" style="max-width:440px;margin:40px auto">
+    <h2>🔐 Đăng nhập tài khoản Học sinh</h2>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 12px">Dùng chung tài khoản Thư viện (Mã học sinh + Ngày sinh viết liền <b>ddmmyyyy</b>).</p>
+    <label>Mã học sinh (*)</label>
+    <input id="stu-code" placeholder="VD: 2201818578">
+    <label>Mật khẩu (Ngày sinh ddmmyyyy) (*)</label>
+    <input id="stu-pin" type="password" placeholder="VD: 15082010" onkeydown="if(event.key==='Enter')dangNhapHS()">
+    <button type="button" class="btn btn-main" onclick="dangNhapHS()">ĐĂNG NHẬP &amp; XEM BÀI TẬP</button>
+    <p id="stu-login-err" style="color:#991b1b;font-size:12px;font-weight:700;margin-top:10px;text-align:center"></p>
+  </div>
+
+  <!-- DANH SÁCH BÀI TẬP ĐƯỢC GIAO -->
+  <div id="stu-list-card" class="card" style="display:none">
+    <h2>
+      <span>📚 Bài tập của lớp <span id="stu-class-label"></span></span>
+      <button type="button" class="btn-sm b-view" onclick="taiDanhSachBai()">↻ Làm mới</button>
+    </h2>
+    <div id="stu-assignments-list"><p style="color:#64748b">Đang tải danh sách bài tập...</p></div>
+  </div>
+
+  <!-- MÀN HÌNH LÀM BÀI -->
+  <div id="stu-do-card" class="card" style="display:none">
+    <h2>
+      <span id="do-title">Đang tải đề...</span>
+      <button type="button" class="btn-sm b-view" onclick="quayLaiDanhSach()">← Quay lại danh sách</button>
+    </h2>
+    <div id="do-meta" style="font-size:13px;color:#475569;margin-bottom:10px"></div>
+    <div id="do-note" style="display:none;background:#fef3c7;border-left:4px solid #d97706;padding:10px 12px;border-radius:6px;font-size:13px;margin-bottom:12px"></div>
+
+    <div style="margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a id="do-file-dl" href="#" target="_blank" class="btn-sm b-edit">📎 Mở / Tải file đề gốc ↗</a>
+    </div>
+    <div id="do-file-preview" class="file-preview-box"></div>
+
+    <!-- KẾT QUẢ NẾU ĐÃ NỘP -->
+    <div id="do-result-box" style="display:none;padding:14px;border-radius:8px;background:#dcfce7;border:1px solid #86efac;margin:14px 0"></div>
+
+    <!-- PHIẾU TRẢ LỜI TRẮC NGHIỆM -->
+    <div id="do-mcq-section" style="display:none;margin-top:18px">
+      <h3 style="margin:0 0 6px;font-size:15px;color:var(--navy)">1️⃣ Phiếu trả lời Trắc nghiệm (Máy tự chấm)</h3>
+      <div id="do-mcq-grid" class="mcq-grid"></div>
+    </div>
+
+    <!-- TỰ LUẬN & CHỤP ẢNH VỞ -->
+    <div style="margin-top:20px">
+      <h3 style="margin:0 0 6px;font-size:15px;color:var(--navy)">2️⃣ Phần Tự luận / Vẽ hình</h3>
+      <textarea id="do-essay" rows="4" placeholder="Gõ câu trả lời tự luận tại đây (nếu cần)..."></textarea>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn btn-gold" onclick="document.getElementById('do-photo-inp').click()">📷 Chụp ảnh vở / Chọn ảnh bài làm</button>
+        <input type="file" id="do-photo-inp" accept="image/*" capture="environment" multiple style="display:none" onchange="xuLyAnhBaiLam(this)">
+        <small style="color:#64748b">Hệ thống tự động nén nhẹ ảnh để nộp nhanh và không tốn dung lượng.</small>
+      </div>
+      <div id="do-img-thumbs" class="img-thumbs"></div>
+    </div>
+
+    <button type="button" class="btn btn-main" id="btn-submit-work" onclick="nopBai()">✅ NỘP BÀI</button>
+    <p id="do-status" style="margin-top:10px;font-weight:700;font-size:13px"></p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBNRiWgN1YEJZNuiBoSMKtzfDnVHQOFVKU",
+    authDomain: "tvk-school.firebaseapp.com",
+    projectId: "tvk-school",
+    storageBucket: "tvk-school.firebasestorage.app",
+    messagingSenderId: "1096999416660",
+    appId: "1:1096999416660:web:9055d2e6e66818ebd80ec1",
+    measurementId: "G-PHKZLBQDT2"
+  });
+  const db = firebase.firestore();
+  const storage = firebase.storage();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const directAssignmentId = urlParams.get('id');
+
+  let currentStu = null;
+  let allAssignments = [], mySubs = [];
+  let activeAssignment = null;
+  let mcqChoices = [];
+  let pendingImageBlobs = [];
+  let existingSub = null;
+
+  function fmtDateTime(val){
+    if(!val) return '—';
+    const d = val.toDate ? val.toDate() : new Date(val);
+    return isNaN(d) ? val : d.toLocaleString('vi-VN', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('tvk_student_user');
+    if (saved) {
+      try {
+        currentStu = JSON.parse(saved);
+        sauKhiDangNhapHS();
+      } catch(e) {}
+    }
+  });
+
+  async function dangNhapHS() {
+    const code = document.getElementById('stu-code').value.trim().toUpperCase();
+    const pin = document.getElementById('stu-pin').value.trim();
+    const err = document.getElementById('stu-login-err');
+    err.innerText = '';
+    if (!code || !pin) { err.innerText = '⚠️ Nhập đầy đủ Mã học sinh và Mật khẩu!'; return; }
+    try {
+      const snap = await db.collection('readers').where('code', '==', code).get();
+      let found = null;
+      snap.forEach(d => {
+        const r = d.data();
+        const rPin = (r.pin || '').toString().trim() || '123456';
+        if (rPin === pin) found = { id: d.id, ...r };
+      });
+      if (!found) { err.innerText = '❌ Sai Mã học sinh hoặc mật khẩu ngày sinh (ddmmyyyy)!'; return; }
+      currentStu = found;
+      localStorage.setItem('tvk_student_user', JSON.stringify(currentStu));
+      sauKhiDangNhapHS();
+    } catch (e) { err.innerText = '❌ Lỗi kết nối: ' + e.message; }
+  }
+
+  function dangXuatHS() {
+    localStorage.removeItem('tvk_student_user');
+    location.reload();
+  }
+
+  async function sauKhiDangNhapHS() {
+    document.getElementById('stu-login-card').style.display = 'none';
+    const pill = document.getElementById('stu-pill');
+    pill.style.display = 'inline';
+    pill.innerText = `👤 ${currentStu.name} (${currentStu.className || currentStu.code})`;
+    document.getElementById('btn-logout-stu').style.display = 'inline';
+    document.getElementById('stu-class-label').innerText = currentStu.className || 'của bạn';
+    await taiDanhSachBai();
+    if (directAssignmentId) moBaiLam(directAssignmentId);
+  }
+
+  async function taiDanhSachBai() {
+    const [asSnap, subSnap] = await Promise.all([
+      db.collection('assignments').orderBy('time', 'desc').get().catch(() => db.collection('assignments').get()),
+      db.collection('assignment_submissions').where('studentCode', '==', currentStu.code).get().catch(() => ({ forEach: () => {} }))
+    ]);
+    allAssignments = []; asSnap.forEach(d => allAssignments.push({ id: d.id, ...d.data() }));
+    mySubs = []; subSnap.forEach(d => mySubs.push({ id: d.id, ...d.data() }));
+
+    const myClass = (currentStu.className || '').trim().toUpperCase();
+    const list = allAssignments.filter(a => {
+      if (a.id === directAssignmentId) return true;
+      const arr = (a.targetClasses || []).map(x => x.toUpperCase());
+      return !myClass || arr.includes(myClass) || (a.targetClass || '').toUpperCase().includes(myClass);
+    });
+
+    const box = document.getElementById('stu-assignments-list');
+    if (!list.length) {
+      box.innerHTML = '<p style="color:#64748b">Hiện chưa có bài tập nào được giao cho lớp của bạn.</p>';
+    } else {
+      box.innerHTML = list.map(a => {
+        const sub = mySubs.find(s => s.assignmentId === a.id);
+        let badge = '<span class="badge bg-warn">Chưa nộp</span>';
+        if (sub) {
+          if (sub.status === 'Đã xác nhận') badge = `<span class="badge bg-ok">✅ Đã chấm: ${sub.finalScore}/${a.maxScore || 10}</span>`;
+          else badge = `<span class="badge bg-ok">Đã nộp · Chờ GV xác nhận</span>`;
+        }
+        return `<div class="as-item">
+          <div>
+            <b>${a.title}</b> ${badge}<br>
+            <small style="color:#64748b">${a.subject} · Lớp ${a.targetClass} · ${a.dueDate ? 'Hạn: ' + fmtDateTime(a.dueDate) : 'Không giới hạn'}</small>
+          </div>
+          <button type="button" class="btn-sm b-edit" onclick="moBaiLam('${a.id}')">${sub ? '👁️ Xem / Nộp lại' : '✍️ Làm bài'}</button>
+        </div>`;
+      }).join('');
+    }
+    if (!activeAssignment) document.getElementById('stu-list-card').style.display = 'block';
+  }
+
+  function quayLaiDanhSach() {
+    activeAssignment = null;
+    document.getElementById('stu-do-card').style.display = 'none';
+    document.getElementById('stu-list-card').style.display = 'block';
+  }
+
+  function moBaiLam(id) {
+    const a = allAssignments.find(x => x.id === id);
+    if (!a) { alert('Không tìm thấy bài tập này!'); return; }
+    activeAssignment = a;
+    existingSub = mySubs.find(s => s.assignmentId === id) || null;
+    pendingImageBlobs = [];
+    document.getElementById('do-img-thumbs').innerHTML = '';
+    document.getElementById('do-status').innerText = '';
+
+    document.getElementById('stu-list-card').style.display = 'none';
+    document.getElementById('stu-do-card').style.display = 'block';
+    document.getElementById('do-title').innerText = a.title;
+    document.getElementById('do-meta').innerHTML = `Môn: <b>${a.subject}</b> · Giáo viên: <b>${a.teacherName || '—'}</b> · Hạn nộp: <b>${a.dueDate ? fmtDateTime(a.dueDate) : 'Không giới hạn'}</b>`;
+    const noteEl = document.getElementById('do-note');
+    if (a.note) { noteEl.style.display = 'block'; noteEl.innerText = '📌 Dặn dò: ' + a.note; } else noteEl.style.display = 'none';
+
+    document.getElementById('do-file-dl').href = a.fileUrl;
+    const prev = document.getElementById('do-file-preview');
+    const urlLow = (a.fileName || a.fileUrl || '').toLowerCase();
+    if (/\.(png|jpg|jpeg|webp)$/i.test(urlLow)) {
+      prev.innerHTML = `<img src="${a.fileUrl}" alt="Đề bài">`;
+    } else if (/\.pdf$/i.test(urlLow)) {
+      prev.innerHTML = `<iframe src="${a.fileUrl}"></iframe>`;
+    } else {
+      prev.innerHTML = `<div style="padding:20px;text-align:center">📄 File đề <b>${a.fileName || 'Word/Excel'}</b>. Bấm nút <b>Mở / Tải file đề gốc</b> ở trên để xem rõ trên thiết bị!</div>`;
+    }
+
+    const resBox = document.getElementById('do-result-box');
+    if (existingSub) {
+      resBox.style.display = 'block';
+      if (existingSub.status === 'Đã xác nhận') {
+        resBox.innerHTML = `<b>✅ Điểm chính thức: ${existingSub.finalScore}/${a.maxScore || 10}</b><br><small>Nhận xét GV: ${existingSub.teacherFeedback || 'Không có'}</small>`;
+      } else {
+        resBox.innerHTML = `<b>📨 Bạn đã nộp bài lúc ${fmtDateTime(existingSub.submittedAt)}.</b> ${a.mcqCount ? `Điểm trắc nghiệm máy chấm tạm: <b>${existingSub.autoScore}/${a.maxScore || 10}</b>.` : ''} Đang chờ giáo viên xác nhận!`;
+      }
+      document.getElementById('do-essay').value = existingSub.essayText || '';
+    } else {
+      resBox.style.display = 'none';
+      document.getElementById('do-essay').value = '';
+    }
+
+    const mcqSec = document.getElementById('do-mcq-section');
+    const key = a.answerKey || [];
+    if (key.length) {
+      mcqSec.style.display = 'block';
+      mcqChoices = existingSub && existingSub.mcqAnswers ? [...existingSub.mcqAnswers] : Array(key.length).fill('');
+      vePhieuTracNghiem();
+    } else {
+      mcqSec.style.display = 'none';
+      mcqChoices = [];
+    }
+  }
+
+  function vePhieuTracNghiem() {
+    document.getElementById('do-mcq-grid').innerHTML = mcqChoices.map((val, idx) => `
+      <div class="mcq-item">
+        <b>C${idx + 1}</b>
+        <div style="display:flex;gap:4px">
+          ${['A','B','C','D'].map(opt => `<button type="button" class="opt-btn ${val===opt?'active':''}" onclick="chonDapAn(${idx},'${opt}')">${opt}</button>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+  function chonDapAn(idx, opt) {
+    mcqChoices[idx] = opt;
+    vePhieuTracNghiem();
+  }
+
+  // Nén ảnh tự động trên trình duyệt trước khi upload
+  function nenAnh(file, maxW = 1400, quality = 0.72) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          cv.toBlob(blob => resolve(blob || file), 'image/jpeg', quality);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function xuLyAnhBaiLam(inp) {
+    const files = Array.from(inp.files || []);
+    for (const f of files) {
+      const blob = await nenAnh(f);
+      pendingImageBlobs.push({ blob, name: f.name, url: URL.createObjectURL(blob) });
+    }
+    inp.value = '';
+    veThumbAnh();
+  }
+  function veThumbAnh() {
+    document.getElementById('do-img-thumbs').innerHTML = pendingImageBlobs.map((item, idx) => `
+      <div class="thumb-wrap">
+        <img src="${item.url}" alt="Ảnh bài làm">
+        <button type="button" onclick="pendingImageBlobs.splice(${idx},1);veThumbAnh()">✕</button>
+      </div>`).join('');
+  }
+
+  async function nopBai() {
+    if (!activeAssignment || !currentStu) return;
+    const btn = document.getElementById('btn-submit-work');
+    const st = document.getElementById('do-status');
+    btn.disabled = true;
+    st.style.color = '#092d4b';
+    st.innerText = '⏳ Đang nộp bài và tải ảnh lên...';
+
+    try {
+      const uploadedUrls = existingSub && existingSub.attachmentUrls ? [...existingSub.attachmentUrls] : [];
+      for (let i = 0; i < pendingImageBlobs.length; i++) {
+        const item = pendingImageBlobs[i];
+        const ref = storage.ref(`submissions/${activeAssignment.id}/${currentStu.code}_${Date.now()}_${i}.jpg`);
+        await ref.put(item.blob);
+        uploadedUrls.push(await ref.getDownloadURL());
+      }
+
+      const key = activeAssignment.answerKey || [];
+      let mcqCorrect = 0, autoScore = null;
+      if (key.length) {
+        key.forEach((ans, i) => { if (mcqChoices[i] === ans) mcqCorrect++; });
+        autoScore = Math.round((mcqCorrect / key.length) * (activeAssignment.maxScore || 10) * 100) / 100;
+      }
+
+      const payload = {
+        assignmentId: activeAssignment.id,
+        assignmentTitle: activeAssignment.title,
+        studentCode: currentStu.code,
+        studentName: currentStu.name,
+        studentClass: currentStu.className || '',
+        mcqAnswers: mcqChoices,
+        mcqCorrect,
+        autoScore,
+        essayText: document.getElementById('do-essay').value.trim(),
+        attachmentUrls: uploadedUrls,
+        status: 'Chờ xác nhận',
+        submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      if (existingSub) {
+        await db.collection('assignment_submissions').doc(existingSub.id).update(payload);
+      } else {
+        await db.collection('assignment_submissions').add(payload);
+      }
+      pendingImageBlobs = [];
+      st.style.color = '#166534';
+      st.innerText = `✅ Nộp bài thành công!${autoScore !== null ? ` Điểm trắc nghiệm máy chấm tạm: ${autoScore}/${activeAssignment.maxScore || 10}.` : ''}`;
+      await taiDanhSachBai();
+      moBaiLam(activeAssignment.id);
+    } catch (e) {
+      st.style.color = '#991b1b';
+      st.innerText = '❌ Lỗi nộp bài: ' + e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
