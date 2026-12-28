@@ -733,6 +733,16 @@
     return m ? m[1].toUpperCase() : s.toUpperCase();
   }
 
+  // ========== TÁCH MÃ BẠN ĐỌC TỪ QR CŨ (BLibUser-...-2026078-Dinh My Hiep) ==========
+  function tachMaBanDoc(raw) {
+    const s = (raw || '').trim();
+    if (s.startsWith('BLibUser-')) {
+      const parts = s.split('-');
+      if (parts.length >= 3) return parts[2].trim();
+    }
+    return s;
+  }
+
   // ========== PROGRESS BAR ==========
   function moProgress(title, detail, pct = 0) {
     document.getElementById('prog-title').innerText = title || '⏳ Đang xử lý...';
@@ -1023,7 +1033,7 @@
     else expandedBooks.add(id);
     veBangSach();
   }
- function moModalSach(bookId, tabNum = 1) {
+  function moModalSach(bookId, tabNum = 1) {
     document.getElementById('book-status').innerText = '';
     if (bookId) {
       const b = allBooks.find(x => x.id === bookId);
@@ -1206,7 +1216,12 @@
     adminQrInstance = new Html5Qrcode("admin-qr-reader");
     adminQrInstance.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, (text) => {
       const inp = document.getElementById(adminQrTargetId);
-      if (inp) { inp.value = tachMaDKCB(text); inp.dispatchEvent(new Event('input')); }
+      if (inp) {
+        inp.value = adminQrTargetId === 'loan-reader-scan'
+          ? tachMaBanDoc(text)
+          : tachMaDKCB(text);
+        inp.dispatchEvent(new Event('input'));
+      }
       dongQuetQRAdmin();
     }).catch(() => {});
   }
@@ -1343,7 +1358,7 @@
     }).join('');
   }
   function timNhanhBanDocMuon(val) {
-    const q = (val || '').trim().toLowerCase();
+    const q = tachMaBanDoc(val).toLowerCase();
     const hit = document.getElementById('loan-reader-hit');
     if (!q) { hit.innerText = ''; return; }
     const found = allReaders.find(r => (r.code || '').toLowerCase() === q || (r.name || '').toLowerCase().includes(q));
@@ -1438,7 +1453,7 @@
     document.getElementById('cnt-hs').innerText = hsCount;
     document.getElementById('cnt-gv').innerText = gvCount;
 
-    const q = (document.getElementById('reader-search').value || '').trim().toLowerCase();
+    const q = tachMaBanDoc(document.getElementById('reader-search').value).toLowerCase();
     const list = allReaders.filter(r => {
       if ((r.type || 'Học sinh') !== currentReaderGroup) return false;
       if (!q) return true;
@@ -1470,7 +1485,7 @@
     capNhatNutChonBanDoc();
   }
   function toggleChonTatCaBanDoc(checked) {
-    const q = (document.getElementById('reader-search').value || '').trim().toLowerCase();
+    const q = tachMaBanDoc(document.getElementById('reader-search').value).toLowerCase();
     allReaders.filter(r => (r.type || 'Học sinh') === currentReaderGroup && (!q || (r.name||'').toLowerCase().includes(q) || (r.code||'').toLowerCase().includes(q) || (r.className||'').toLowerCase().includes(q)))
       .forEach(r => { if (checked) selectedReaderIds.add(r.id); else selectedReaderIds.delete(r.id); });
     veBangBanDoc();
@@ -1753,4 +1768,4 @@
   }
 </script>
 </body>
-</html>   
+</html>  
