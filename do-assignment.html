@@ -293,7 +293,7 @@
     }
 
     const mcqSec = document.getElementById('do-mcq-section');
-    const key = a.answerKey || [];
+    const key = Array.isArray(a.answerKey) ? a.answerKey : String(a.answerKey || '').toUpperCase().replace(/[^A-D]/g, '').split('');
     if (key.length) {
       mcqSec.style.display = 'block';
       mcqChoices = existingSub && existingSub.mcqAnswers ? [...existingSub.mcqAnswers] : Array(key.length).fill('');
@@ -372,7 +372,7 @@
         uploadedUrls.push(await ref.getDownloadURL());
       }
 
-      const key = activeAssignment.answerKey || [];
+      const key = Array.isArray(activeAssignment.answerKey) ? activeAssignment.answerKey : String(activeAssignment.answerKey || '').toUpperCase().replace(/[^A-D]/g, '').split('');
       let mcqCorrect = 0, autoScore = null;
       if (key.length) {
         key.forEach((ans, i) => { if (mcqChoices[i] === ans) mcqCorrect++; });

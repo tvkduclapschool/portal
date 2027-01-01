@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TVK EduHub | Góc Học sinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#006937;
+    --green-dark:#004d28;
+    --green-light:#e9f4ee;
+    --gold:#efc65c;
+    --gold-dark:#9a762e;
+    --cream:#f6f7f3;
+    --bg:#f2f5f3;
+    --ink:#102b1f;
+    --muted:#5c6b63;
+    --line:#d5dfd9;
+    --white:#fff;
+    --ok:#166534;--okbg:#dcfce7;
+    --warn:#92400e;--warnbg:#fef3c7;
+    --err:#991b1b;--errbg:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:14px}
+  a{text-decoration:none;color:inherit}
+  button{font:inherit;cursor:pointer}
+
+  /* Header */
+  header{background:var(--green-dark);color:#fff;padding:10px 18px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .topbar{max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;overflow:hidden;flex-shrink:0;color:var(--green-dark);font-weight:800;font-size:13px}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand-text b{display:block;font-family:"Lora",Georgia,serif;font-size:16px;color:#fff;line-height:1.15}
+  .brand-text small{display:block;font-size:10px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:2px}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .user-pill{background:rgba(255,255,255,.14);padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600;color:#fff;display:none}
+  .top-link{color:#e1eee7;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:6px;transition:.2s}
+  .top-link:hover{background:rgba(255,255,255,.12);color:var(--gold)}
+  .btn-lang{background:rgba(239,198,92,.18);border:1px solid var(--gold);color:var(--gold);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700}
+  .btn-logout{color:#fecaca;font-size:12.5px;font-weight:700;background:none;border:0;padding:6px 8px;display:none}
+
+  /* 7-Tab Navigation */
+  .tabs-wrap{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:60px;z-index:40;box-shadow:0 2px 6px rgba(0,52,27,.04)}
+  .tabs{max-width:1280px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{padding:13px 15px;background:none;border:0;border-bottom:3px solid transparent;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+  .tab-btn:hover{color:var(--green)}
+  .tab-btn.active{color:var(--green-dark);border-bottom-color:var(--gold);background:var(--cream)}
+
+  /* Layout */
+  .container{max-width:1280px;margin:20px auto 40px;padding:0 16px}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,52,27,.04)}
+  .card h2{margin:0 0 14px;font-family:"Lora",Georgia,serif;font-size:18px;color:var(--green-dark);border-bottom:2px solid var(--gold);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+
+  /* Stats strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .stat-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:15px 16px;cursor:pointer;transition:.2s}
+  .stat-card:hover{transform:translateY(-2px);border-left-color:var(--gold);box-shadow:0 6px 18px rgba(0,77,40,.08)}
+  .stat-card b{display:block;font-size:22px;color:var(--green-dark);margin-bottom:3px}
+  .stat-card span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+
+  /* Dashboard 2-column grid */
+  .dash-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+
+  /* Forms & Buttons */
+  label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+  input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,105,55,.12)}
+  .btn-main{width:100%;padding:12px 16px;background:var(--green);color:#fff;border:0;border-radius:7px;font-size:13.5px;font-weight:700;margin-top:14px;transition:.2s}
+  .btn-main:hover{background:var(--green-dark)}
+  .btn-sm{padding:6px 12px;border:0;border-radius:6px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .b-green{background:var(--green-light);color:var(--green-dark)}
+  .b-gold{background:var(--gold);color:#142d1f}
+  .b-gray{background:#edf2ef;color:#334e41}
+  .b-gray.active,.b-green.active{background:var(--green);color:#fff}
+
+  /* Badges & Lists */
+  .badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;white-space:nowrap}
+  .bg-ok{background:var(--okbg);color:var(--ok)}
+  .bg-warn{background:var(--warnbg);color:var(--warn)}
+  .bg-err{background:var(--errbg);color:var(--err)}
+  .bg-info{background:var(--green-light);color:var(--green-dark)}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 8px;border-bottom:1px solid #e6ece8;text-align:left;vertical-align:middle}
+  th{font-size:11px;text-transform:uppercase;color:var(--muted);background:var(--cream)}
+  .list-item{padding:12px 14px;border:1px solid #e4ebe6;border-radius:8px;margin-bottom:10px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .list-item:hover{border-color:var(--green)}
+  .empty{color:var(--muted);font-size:13px;padding:12px 0;margin:0}
+
+  /* Timetable specific */
+  .tkb-session-title{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:10px 0 6px}
+  .tkb-row{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #edf2ef;font-size:13px}
+  .tkb-row:last-child{border-bottom:0}
+  .tkb-period{font-weight:800;color:var(--green-dark);background:var(--green-light);border-radius:6px;padding:4px 8px;text-align:center;font-size:12px}
+
+  /* Modal */
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,38,19,.62);z-index:100;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:12px;max-width:960px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+
+  @media(max-width:900px){
+    .stats{grid-template-columns:1fr 1fr}
+    .dash-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .stats{gap:10px}
+    .stat-card b{font-size:19px}
+    .topbar{padding:2px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="index.html">
+      <span class="logo-mark"><img src="logotvk.jpg" alt="TVK" onerror="this.style.display='none';this.parentElement.innerText='TVK'"></span>
+      <span class="brand-text">
+        <b id="hdr-title">TVK EduHub | Góc Học sinh</b>
+        <small id="hdr-sub">Báo bài • Thông báo • Điểm số • Nề nếp • Thư viện • Học phí</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="user-pill" id="user-pill"></span>
+      <a class="top-link" href="index.html" data-k="homeLink">Trang chủ</a>
+      <a class="top-link" href="library.html" data-k="libLink">Thư viện</a>
+      <button type="button" class="btn-lang" id="btn-lang" onclick="toggleLang()">🇻🇳 VI</button>
+      <button type="button" class="btn-logout" id="btn-logout" onclick="dangXuat()">Đăng xuất ⏻</button>
+    </div>
+  </div>
+</header>
+
+<!-- THANH 7 TAB -->
+<div class="tabs-wrap" id="tabs-wrap" style="display:none">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="dashboard" onclick="chuyenTab('dashboard', this)">🏠 <span data-k="tDash">Tổng quan</span></button>
+    <button type="button" class="tab-btn" data-tab="assignments" onclick="chuyenTab('assignments', this)">📝 <span data-k="tAssign">Báo bài</span></button>
+    <button type="button" class="tab-btn" data-tab="notices" onclick="chuyenTab('notices', this)">🔔 <span data-k="tNotices">Thông báo</span></button>
+    <button type="button" class="tab-btn" data-tab="grades" onclick="chuyenTab('grades', this)">📊 <span data-k="tGrades">Điểm số</span></button>
+    <button type="button" class="tab-btn" data-tab="conduct" onclick="chuyenTab('conduct', this)">🛡️ <span data-k="tConduct">Nề nếp</span></button>
+    <button type="button" class="tab-btn" data-tab="library" onclick="chuyenTab('library', this)">📚 <span data-k="tLibrary">Thư viện</span></button>
+    <button type="button" class="tab-btn" data-tab="tuition" onclick="chuyenTab('tuition', this)">💳 <span data-k="tTuition">Học phí</span></button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- ĐĂNG NHẬP -->
+  <div id="login-card" class="card" style="max-width:430px;margin:48px auto;border-top:4px solid var(--gold)">
+    <h2 style="justify-content:center" data-k="loginTitle">🔐 Đăng nhập Góc Học sinh</h2>
+    <p style="font-size:12.5px;color:var(--muted);text-align:center;margin:0 0 14px" data-k="loginDesc">Dành cho Học sinh &amp; Phụ huynh. Dùng chung tài khoản Thư viện (Mã HS + Ngày sinh viết liền <b>ddmmyyyy</b>).</p>
+    <label data-k="lblCode">Mã học sinh (*)</label>
+    <input id="inp-code" placeholder="VD: 2201818578">
+    <label data-k="lblPin">Mật khẩu (Ngày sinh ddmmyyyy) (*)</label>
+    <input id="inp-pin" type="password" placeholder="VD: 15082010" onkeydown="if(event.key==='Enter')dangNhap()">
+    <button type="button" class="btn-main" id="btn-login" onclick="dangNhap()" data-k="btnLogin">ĐĂNG NHẬP EDUHUB</button>
+    <p id="login-err" style="color:var(--err);font-size:12.5px;font-weight:700;text-align:center;margin:10px 0 0"></p>
+  </div>
+
+  <!-- KHU VỰC SAU KHI ĐĂNG NHẬP -->
+  <div id="app-area" style="display:none">
+
+    <!-- TAB 1: TỔNG QUAN (TKB + THÔNG BÁO + THƯ VIỆN) -->
+    <section id="panel-dashboard" class="tab-panel active">
+      <div class="stats">
+        <div class="stat-card" onclick="chuyenTabByKey('assignments')"><b id="st-assign">0</b><span data-k="sAssign">Bài tập chưa nộp</span></div>
+        <div class="stat-card" onclick="chuyenTabByKey('conduct')"><b id="st-attend">—</b><span data-k="sAttend">Điểm danh hôm nay</span></div>
+        <div class="stat-card" onclick="chuyenTabByKey('library')"><b id="st-loans">0</b><span data-k="sLoans">Sách đang mượn</span></div>
+        <div class="stat-card" onclick="chuyenTabByKey('tuition')"><b id="st-tuition">0 đ</b><span data-k="sTuition">Học phí cần đóng</span></div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Cột trái: Thời khóa biểu hôm nay -->
+        <div class="card">
+          <h2>
+            <span>📅 <span id="tkb-today-title">Thời khóa biểu hôm nay</span></span>
+            <button type="button" class="btn-sm b-green" onclick="moModalTKB()" data-k="viewWeek">Xem cả tuần →</button>
+          </h2>
+          <div id="dash-tkb"><p class="empty">Đang tải thời khóa biểu...</p></div>
+        </div>
+
+        <!-- Cột phải: Thông báo mới + Thư viện -->
+        <div>
+          <div class="card">
+            <h2>
+              <span>🔔 <span data-k="latestNotices">Thông báo mới từ GVCN</span></span>
+              <button type="button" class="btn-sm b-gray" onclick="chuyenTabByKey('notices')" data-k="seeAll">Xem tất cả →</button>
+            </h2>
+            <div id="dash-notices"><p class="empty">Chưa có thông báo mới.</p></div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>📚 <span data-k="libHistory">Lịch sử thư viện</span></span>
+              <button type="button" class="btn-sm b-gray" onclick="chuyenTabByKey('library')" data-k="seeAll">Xem tất cả →</button>
+            </h2>
+            <div id="dash-library"><p class="empty">Chưa có lịch sử mượn sách.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BÁO BÀI -->
+    <section id="panel-assignments" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>📝 <span data-k="tAssign">Báo bài &amp; Bài tập</span></span>
+          <a href="do-assignment.html" class="btn-sm b-gold">↗ <span data-k="openDoAssign">Mở trang làm bài</span></a>
+        </h2>
+        <div id="list-assignments"><p class="empty">Đang tải...</p></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: THÔNG BÁO -->
+    <section id="panel-notices" class="tab-panel">
+      <div class="card">
+        <h2>🔔 <span data-k="tNotices">Thông báo từ GVCN &amp; Nhà trường</span></h2>
+        <div id="list-notices"><p class="empty">Đang tải...</p></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ĐIỂM SỐ -->
+    <section id="panel-grades" class="tab-panel">
+      <div class="card">
+        <h2>📊 <span data-k="gradesTitle">Bảng điểm 4 đợt (GK1 · CK1 · GK2 · Cuối năm)</span></h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th data-k="colSubj">Môn học</th>
+                <th>GK1</th><th>CK1</th><th>GK2</th>
+                <th data-k="colCN">Cuối năm</th>
+                <th data-k="colNote">Nhận xét</th>
+              </tr>
+            </thead>
+            <tbody id="list-grades"><tr><td colspan="6" class="empty">Chưa có dữ liệu điểm số.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: NỀ NẾP -->
+    <section id="panel-conduct" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>🛡️ <span data-k="tConduct">Nề nếp</span></span>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn-sm b-green active" id="csub-btn-att" onclick="chuyenNềNếp('att')" data-k="subAtt">Điểm danh học tập</button>
+            <button type="button" class="btn-sm b-gray" id="csub-btn-log" onclick="chuyenNềNếp('log')" data-k="subLog">Nhật ký giám thị</button>
+          </div>
+        </h2>
+        <div id="conduct-att-box" style="overflow-x:auto">
+          <table>
+            <thead><tr><th data-k="colDate">Ngày</th><th data-k="colPeriod">Buổi</th><th data-k="colStatus">Trạng thái</th><th data-k="colNote">Ghi chú</th></tr></thead>
+            <tbody id="list-attendance"><tr><td colspan="4" class="empty">Chưa có dữ liệu điểm danh.</td></tr></tbody>
+          </table>
+        </div>
+        <div id="conduct-log-box" style="display:none;overflow-x:auto">
+          <table>
+            <thead><tr><th data-k="colDate">Ngày</th><th data-k="colType">Loại</th><th data-k="colContent">Nội dung</th><th data-k="colPts">Điểm</th></tr></thead>
+            <tbody id="list-conduct-logs"><tr><td colspan="4" class="empty">Chưa có ghi nhận từ giám thị.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: THƯ VIỆN -->
+    <section id="panel-library" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>📚 <span data-k="tLibrary">Thư viện cá nhân</span></span>
+          <a href="library.html" class="btn-sm b-gold">🔎 <span data-k="browseBooks">Tra cứu sách</span></a>
+        </h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th data-k="colBook">Tên sách / Mã ĐKCB</th><th data-k="colBorrow">Ngày mượn → Hạn trả</th><th data-k="colStatus">Trạng thái</th></tr></thead>
+            <tbody id="list-loans"><tr><td colspan="3" class="empty">Chưa có lịch sử mượn sách.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: HỌC PHÍ -->
+    <section id="panel-tuition" class="tab-panel">
+      <div class="card">
+        <h2>💳 <span data-k="tuitionTitle">Chi tiết đóng tiền &amp; Học phí</span></h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th data-k="colItem">Khoản thu</th>
+                <th data-k="colTerm">Đợt</th>
+                <th data-k="colAmount">Phải đóng</th>
+                <th data-k="colPaid">Đã đóng</th>
+                <th data-k="colStatus">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="list-tuition"><tr><td colspan="5" class="empty">Chưa có dữ liệu học phí.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- MODAL XEM THỜI KHÓA BIỂU CẢ TUẦN -->
+<div class="modal" id="tkbModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <h2 style="margin:0 0 12px;font-family:'Lora',serif;color:var(--green-dark);display:flex;justify-content:space-between;align-items:center">
+      <span>📅 <span id="tkb-modal-title">Thời khóa biểu cả tuần</span></span>
+      <button type="button" class="btn-sm b-gray" onclick="document.getElementById('tkbModal').classList.remove('open')">Đóng ✕</button>
+    </h2>
+    <div id="tkb-week-body" style="overflow-x:auto"></div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBNRiWgN1YEJZNuiBoSMKtzfDnVHQOFVKU",
+    authDomain: "tvk-school.firebaseapp.com",
+    projectId: "tvk-school",
+    storageBucket: "tvk-school.firebasestorage.app",
+    messagingSenderId: "1096999416660",
+    appId: "1:1096999416660:web:9055d2e6e66818ebd80ec1",
+    measurementId: "G-PHKZLBQDT2"
+  });
+  const db = firebase.firestore();
+
+  const I18N = {
+    vi: {
+      hdrTitle: "TVK EduHub | Góc Học sinh",
+      hdrSub: "Báo bài • Thông báo • Điểm số • Nề nếp • Thư viện • Học phí",
+      homeLink: "Trang chủ", libLink: "Thư viện",
+      tDash: "Tổng quan", tAssign: "Báo bài", tNotices: "Thông báo",
+      tGrades: "Điểm số", tConduct: "Nề nếp", tLibrary: "Thư viện", tTuition: "Học phí",
+      loginTitle: "🔐 Đăng nhập Góc Học sinh",
+      loginDesc: "Dành cho Học sinh & Phụ huynh. Dùng chung tài khoản Thư viện (Mã HS + Ngày sinh viết liền <b>ddmmyyyy</b>).",
+      lblCode: "Mã học sinh (*)", lblPin: "Mật khẩu (Ngày sinh ddmmyyyy) (*)", btnLogin: "ĐĂNG NHẬP EDUHUB",
+      sAssign: "Bài tập chưa nộp", sAttend: "Điểm danh hôm nay", sLoans: "Sách đang mượn", sTuition: "Học phí cần đóng",
+      viewWeek: "Xem cả tuần →", seeAll: "Xem tất cả →",
+      latestNotices: "Thông báo mới từ GVCN", libHistory: "Lịch sử thư viện",
+      openDoAssign: "Mở trang làm bài", browseBooks: "Tra cứu sách",
+      gradesTitle: "Bảng điểm 4 đợt (GK1 · CK1 · GK2 · Cuối năm)",
+      tuitionTitle: "Chi tiết đóng tiền & Học phí",
+      subAtt: "Điểm danh học tập", subLog: "Nhật ký giám thị",
+      colSubj: "Môn học", colCN: "Cuối năm", colNote: "Nhận xét",
+      colDate: "Ngày", colPeriod: "Buổi", colStatus: "Trạng thái",
+      colType: "Loại", colContent: "Nội dung", colPts: "Điểm",
+      colBook: "Tên sách / Mã ĐKCB", colBorrow: "Ngày mượn → Hạn trả",
+      colItem: "Khoản thu", colTerm: "Đợt", colAmount: "Phải đóng", colPaid: "Đã đóng",
+      tkbToday: "Thời khóa biểu hôm nay", tkbWeek: "Thời khóa biểu cả tuần"
+    },
+    en: {
+      hdrTitle: "TVK EduHub | Student Hub",
+      hdrSub: "Assignments • Notices • Grades • Conduct • Library • Tuition",
+      homeLink: "Home", libLink: "Library",
+      tDash: "Dashboard", tAssign: "Assignments", tNotices: "Notices",
+      tGrades: "Grades", tConduct: "Conduct", tLibrary: "Library", tTuition: "Tuition",
+      loginTitle: "🔐 EduHub Sign In",
+      loginDesc: "For Students & Parents. Use your Library account (Student ID + DOB as <b>ddmmyyyy</b>).",
+      lblCode: "Student ID (*)", lblPin: "Password (DOB ddmmyyyy) (*)", btnLogin: "SIGN IN TO EDUHUB",
+      sAssign: "Pending Assignments", sAttend: "Today's Attendance", sLoans: "Books Borrowed", sTuition: "Tuition Due",
+      viewWeek: "View Full Week →", seeAll: "See all →",
+      latestNotices: "Latest Notices", libHistory: "Library History",
+      openDoAssign: "Open Assignment Page", browseBooks: "Browse Books",
+      gradesTitle: "Grades (Mid-term 1 · Final 1 · Mid-term 2 · Year-end)",
+      tuitionTitle: "Tuition & Fee Details",
+      subAtt: "Attendance", subLog: "Conduct Log",
+      colSubj: "Subject", colCN: "Year-end", colNote: "Remark",
+      colDate: "Date", colPeriod: "Session", colStatus: "Status",
+      colType: "Type", colContent: "Details", colPts: "Points",
+      colBook: "Book Title / Code", colBorrow: "Borrowed → Due",
+      colItem: "Fee Item", colTerm: "Term", colAmount: "Amount", colPaid: "Paid",
+      tkbToday: "Today's Timetable", tkbWeek: "Weekly Timetable"
+    }
+  };
+
+  let lang = localStorage.getItem('tvk_lang') || 'vi';
+  let stu = null;
+  let timetableDoc = null;
+  const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const DAY_LABELS = {
+    vi: { mon: 'Thứ 2', tue: 'Thứ 3', wed: 'Thứ 4', thu: 'Thứ 5', fri: 'Thứ 6', sat: 'Thứ 7', sun: 'Chủ nhật' },
+    en: { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' }
+  };
+
+  function applyLang() {
+    const t = I18N[lang] || I18N.vi;
+    document.documentElement.lang = lang;
+    document.getElementById('hdr-title').innerText = t.hdrTitle;
+    document.getElementById('hdr-sub').innerText = t.hdrSub;
+    document.getElementById('btn-lang').innerText = lang === 'en' ? '🇬🇧 EN' : '🇻🇳 VI';
+    document.querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k;
+      if (t[k]) el.innerHTML = t[k];
+    });
+    const dk = DAY_KEYS[new Date().getDay()];
+    document.getElementById('tkb-today-title').innerText = `${t.tkbToday} (${DAY_LABELS[lang][dk]})`;
+    document.getElementById('tkb-modal-title').innerText = `${t.tkbWeek}${stu && stu.className ? ' - ' + stu.className : ''}`;
+    if (timetableDoc) veTKBHomNay();
+  }
+  function toggleLang() {
+    lang = lang === 'vi' ? 'en' : 'vi';
+    localStorage.setItem('tvk_lang', lang);
+    applyLang();
+  }
+
+  function chuyenTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+  function chuyenTabByKey(name) {
+    const btn = document.querySelector(`.tab-btn[data-tab="${name}"]`);
+    chuyenTab(name, btn);
+  }
+  function chuyenNềNếp(mode) {
+    document.getElementById('conduct-att-box').style.display = mode === 'att' ? 'block' : 'none';
+    document.getElementById('conduct-log-box').style.display = mode === 'log' ? 'block' : 'none';
+    document.getElementById('csub-btn-att').className = 'btn-sm ' + (mode === 'att' ? 'b-green active' : 'b-gray');
+    document.getElementById('csub-btn-log').className = 'btn-sm ' + (mode === 'log' ? 'b-green active' : 'b-gray');
+  }
+
+  function fmtDate(val) {
+    if (!val) return '—';
+    const d = val.toDate ? val.toDate() : new Date(val);
+    return isNaN(d) ? val : d.toLocaleDateString('vi-VN');
+  }
+  function fmtMoney(n) {
+    return (Number(n) || 0).toLocaleString('vi-VN') + ' đ';
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    applyLang();
+    const saved = localStorage.getItem('tvk_student_user') || localStorage.getItem('tvk_reader');
+    if (saved) {
+      try { stu = JSON.parse(saved); sauKhiDangNhap(); } catch (e) {}
+    }
+  });
+
+  async function dangNhap() {
+    const code = document.getElementById('inp-code').value.trim().toUpperCase();
+    const pin = document.getElementById('inp-pin').value.trim();
+    const err = document.getElementById('login-err');
+    err.innerText = '';
+    if (!code || !pin) { err.innerText = 'Vui lòng nhập Mã HS và mật khẩu!'; return; }
+    try {
+      const snap = await db.collection('readers').where('code', '==', code).get();
+      let found = null;
+      snap.forEach(d => {
+        const r = d.data();
+        const rPin = (r.pin || (r.dob || '').replace(/\D/g, '') || '123456').toString().trim();
+        if (rPin === pin) found = { id: d.id, ...r };
+      });
+      if (!found) { err.innerText = 'Sai Mã học sinh hoặc mật khẩu ngày sinh (ddmmyyyy)!'; return; }
+      stu = found;
+      localStorage.setItem('tvk_student_user', JSON.stringify(stu));
+      sauKhiDangNhap();
+    } catch (e) { err.innerText = 'Lỗi kết nối: ' + e.message; }
+  }
+
+  function dangXuat() {
+    localStorage.removeItem('tvk_student_user');
+    location.reload();
+  }
+
+  async function sauKhiDangNhap() {
+    document.getElementById('login-card').style.display = 'none';
+    document.getElementById('tabs-wrap').style.display = 'block';
+    document.getElementById('app-area').style.display = 'block';
+    const pill = document.getElementById('user-pill');
+    pill.style.display = 'inline-block';
+    pill.innerText = `${stu.name} (${stu.className || stu.code})`;
+    document.getElementById('btn-logout').style.display = 'inline-block';
+    applyLang();
+    await taiTatCaDuLieu();
+  }
+
+  async function taiTatCaDuLieu() {
+    const myCode = (stu.code || '').trim().toUpperCase();
+    const myClass = (stu.className || '').trim().toUpperCase();
+    const todayIso = new Date().toISOString().split('T')[0];
+
+    const [asSnap, subSnap, ntSnap, grSnap, atSnap, clSnap, lnSnap, tuSnap, tkbSnap] = await Promise.all([
+      db.collection('assignments').orderBy('time', 'desc').get().catch(() => ({ forEach: () => {} })),
+      db.collection('assignment_submissions').where('studentCode', '==', myCode).get().catch(() => ({ forEach: () => {} })),
+      db.collection('notices').orderBy('createdAt', 'desc').limit(30).get().catch(() => ({ forEach: () => {} })),
+      db.collection('grades').where('studentCode', '==', myCode).get().catch(() => ({ forEach: () => {} })),
+      db.collection('attendance').where('studentCode', '==', myCode).get().catch(() => ({ forEach: () => {} })),
+      db.collection('conduct_logs').where('studentCode', '==', myCode).get().catch(() => ({ forEach: () => {} })),
+      db.collection('loans').where('readerCode', '==', myCode).get().catch(() => ({ forEach: () => {} })),
+      db.collection('tuition').where('studentCode', '==', myCode).get().catch(() => ({ forEach: () => {} })),
+      myClass ? db.collection('timetables').where('className', '==', myClass).limit(1).get().catch(() => ({ empty: true, docs: [] })) : Promise.resolve({ empty: true, docs: [] })
+    ]);
+
+    // 1. Thời khóa biểu
+    timetableDoc = (!tkbSnap.empty && tkbSnap.docs.length) ? tkbSnap.docs[0].data() : null;
+    veTKBHomNay();
+
+    // 2. Báo bài
+    const assigns = [], subs = [];
+    asSnap.forEach(d => assigns.push({ id: d.id, ...d.data() }));
+    subSnap.forEach(d => subs.push({ id: d.id, ...d.data() }));
+    const myAssigns = assigns.filter(a => {
+      const arr = (a.targetClasses || []).map(x => String(x).toUpperCase());
+      return !myClass || arr.includes(myClass) || String(a.targetClass || '').toUpperCase().includes(myClass);
+    });
+    const pendingCnt = myAssigns.filter(a => !subs.some(s => s.assignmentId === a.id)).length;
+    document.getElementById('st-assign').innerText = pendingCnt;
+    document.getElementById('list-assignments').innerHTML = myAssigns.map(a => {
+      const sub = subs.find(s => s.assignmentId === a.id);
+      const badge = sub
+        ? (sub.status === 'Đã xác nhận' ? `<span class="badge bg-ok">✅ ${sub.finalScore}/${a.maxScore || 10}</span>` : `<span class="badge bg-info">Đã nộp</span>`)
+        : `<span class="badge bg-warn">Chưa nộp</span>`;
+      return `<div class="list-item">
+        <div><b>${a.title}</b> ${badge}<br><small style="color:var(--muted)">${a.subject || ''} · Hạn: ${a.dueDate ? fmtDate(a.dueDate) : '—'}</small></div>
+        <a href="do-assignment.html?id=${a.id}" class="btn-sm b-green">${sub ? 'Xem lại' : 'Làm bài →'}</a>
+      </div>`;
+    }).join('') || '<p class="empty">Hiện chưa có bài tập nào.</p>';
+
+    // 3. Thông báo
+    const notices = [];
+    ntSnap.forEach(d => {
+      const n = d.data();
+      const targets = (n.targetClasses || ['ALL']).map(x => String(x).toUpperCase());
+      if (targets.includes('ALL') || (myClass && targets.includes(myClass))) notices.push({ id: d.id, ...n });
+    });
+    document.getElementById('dash-notices').innerHTML = notices.slice(0, 3).map(n => `
+      <div style="padding:9px 0;border-bottom:1px solid #edf2ef">
+        <b style="color:var(--green-dark)">${n.priority === 'urgent' ? '📌 ' : ''}${n.title}</b><br>
+        <small style="color:var(--muted)">${n.senderName || 'GVCN'} · ${fmtDate(n.createdAt)}</small>
+      </div>`).join('') || '<p class="empty">Chưa có thông báo mới.</p>';
+    document.getElementById('list-notices').innerHTML = notices.map(n => `
+      <div class="list-item" style="display:block">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <b style="color:var(--green-dark);font-size:15px">${n.priority === 'urgent' ? '📌 ' : ''}${n.title}</b>
+          <small style="color:var(--muted)">${n.senderName || 'GVCN'} · ${fmtDate(n.createdAt)}</small>
+        </div>
+        <p style="margin:6px 0 0;line-height:1.65;color:#334e41">${n.content || ''}</p>
+      </div>`).join('') || '<p class="empty">Chưa có thông báo nào.</p>';
+
+    // 4. Điểm số 4 đợt
+    const grades = []; grSnap.forEach(d => grades.push(d.data()));
+    document.getElementById('list-grades').innerHTML = grades.map(g => {
+      const s = g.scores || {};
+      return `<tr>
+        <td><b>${g.subject || '—'}</b></td>
+        <td>${s.gk1 ?? '—'}</td><td>${s.ck1 ?? '—'}</td><td>${s.gk2 ?? '—'}</td><td><b>${s.cn ?? '—'}</b></td>
+        <td>${g.note || '—'}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="6" class="empty">Chưa có dữ liệu điểm số.</td></tr>';
+
+    // 5. Nề nếp (Điểm danh & Giám thị)
+    const atts = []; atSnap.forEach(d => atts.push(d.data()));
+    const todayAtt = atts.find(a => a.date === todayIso);
+    document.getElementById('st-attend').innerText = todayAtt ? todayAtt.status : '—';
+    document.getElementById('list-attendance').innerHTML = atts.map(a => `<tr>
+      <td>${a.date || '—'}</td><td>${a.period || 'Cả ngày'}</td>
+      <td><span class="badge ${a.status === 'Có mặt' ? 'bg-ok' : (a.status === 'Đi trễ' ? 'bg-warn' : 'bg-err')}">${a.status || '—'}</span></td>
+      <td>${a.note || '—'}</td>
+    </tr>`).join('') || '<tr><td colspan="4" class="empty">Chưa có dữ liệu điểm danh.</td></tr>';
+
+    const logs = []; clSnap.forEach(d => logs.push(d.data()));
+    document.getElementById('list-conduct-logs').innerHTML = logs.map(l => `<tr>
+      <td>${l.date || '—'}</td>
+      <td><span class="badge ${l.type === 'Khen thưởng' ? 'bg-ok' : (l.type === 'Nhắc nhở' ? 'bg-warn' : 'bg-err')}">${l.type || '—'}</span></td>
+      <td>${l.description || '—'}</td>
+      <td><b>${l.points ?? 0}</b></td>
+    </tr>`).join('') || '<tr><td colspan="4" class="empty">Chưa có ghi nhận từ giám thị.</td></tr>';
+
+    // 6. Thư viện
+    const loans = []; lnSnap.forEach(d => loans.push(d.data()));
+    const activeLoans = loans.filter(l => l.status !== 'Đã trả');
+    document.getElementById('st-loans').innerText = activeLoans.length;
+    document.getElementById('dash-library').innerHTML = loans.slice(0, 3).map(l => `
+      <div style="padding:9px 0;border-bottom:1px solid #edf2ef;display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <div><b>${l.bookTitle || 'Sách'}</b><br><small style="color:var(--muted)">Hạn: ${l.dueDate || '—'}</small></div>
+        <span class="badge ${l.status === 'Đã trả' ? 'bg-ok' : 'bg-warn'}">${l.status || 'Đang mượn'}</span>
+      </div>`).join('') || '<p class="empty">Chưa có lịch sử mượn sách.</p>';
+    document.getElementById('list-loans').innerHTML = loans.map(l => `<tr>
+      <td><b>${l.bookTitle || 'Sách'}</b><br><small>${l.dkcb || l.copyCode || ''}</small></td>
+      <td>${l.borrowDate || '—'} → ${l.dueDate || '—'}</td>
+      <td><span class="badge ${l.status === 'Đã trả' ? 'bg-ok' : 'bg-warn'}">${l.status || 'Đang mượn'}</span></td>
+    </tr>`).join('') || '<tr><td colspan="3" class="empty">Chưa có lịch sử mượn sách.</td></tr>';
+
+    // 7. Học phí
+    const fees = []; tuSnap.forEach(d => fees.push(d.data()));
+    const totalDue = fees.reduce((sum, f) => sum + Math.max(0, (Number(f.amount) || 0) - (Number(f.paidAmount) || 0)), 0);
+    document.getElementById('st-tuition').innerText = fmtMoney(totalDue);
+    document.getElementById('list-tuition').innerHTML = fees.map(f => `<tr>
+      <td><b>${f.title || 'Khoản thu'}</b></td><td>${f.term || '—'}</td>
+      <td>${fmtMoney(f.amount)}</td><td>${fmtMoney(f.paidAmount)}</td>
+      <td><span class="badge ${f.status === 'Đã đóng' ? 'bg-ok' : (f.status === 'Đóng một phần' ? 'bg-warn' : 'bg-err')}">${f.status || 'Chưa đóng'}</span></td>
+    </tr>`).join('') || '<tr><td colspan="5" class="empty">Chưa có dữ liệu học phí.</td></tr>';
+  }
+
+  function veTKBHomNay() {
+    const el = document.getElementById('dash-tkb');
+    if (!timetableDoc || !timetableDoc.sessions) {
+      el.innerHTML = `<p class="empty">${lang === 'en' ? 'No timetable uploaded for your class yet.' : 'Chưa có thời khóa biểu cho lớp của bạn.'}</p>`;
+      return;
+    }
+    const dk = DAY_KEYS[new Date().getDay()];
+    const sang = (timetableDoc.sessions.sang && timetableDoc.sessions.sang[dk]) || [];
+    const chieu = (timetableDoc.sessions.chieu && timetableDoc.sessions.chieu[dk]) || [];
+    if (!sang.length && !chieu.length) {
+      el.innerHTML = `<p class="empty">${lang === 'en' ? 'No classes scheduled today.' : 'Hôm nay không có tiết học.'}</p>`;
+      return;
+    }
+    const renderRows = (arr) => arr.map(p => `
+      <div class="tkb-row">
+        <span class="tkb-period">${lang === 'en' ? 'P' : 'Tiết'} ${p.period}</span>
+        <div><b>${p.subject}</b>${p.teacher ? ` <small style="color:var(--muted)">· ${p.teacher}</small>` : ''}</div>
+        <small style="color:var(--muted)">${p.room || ''}</small>
+      </div>`).join('');
+    el.innerHTML = (sang.length ? `<div class="tkb-session-title">${lang === 'en' ? 'Morning' : 'Buổi sáng'}</div>${renderRows(sang)}` : '')
+      + (chieu.length ? `<div class="tkb-session-title">${lang === 'en' ? 'Afternoon' : 'Buổi chiều'}</div>${renderRows(chieu)}` : '');
+  }
+
+  function moModalTKB() {
+    const body = document.getElementById('tkb-week-body');
+    if (!timetableDoc || !timetableDoc.sessions) {
+      body.innerHTML = `<p class="empty">${lang === 'en' ? 'No timetable uploaded yet.' : 'Chưa có thời khóa biểu.'}</p>`;
+    } else {
+      const days = ['mon','tue','wed','thu','fri','sat'];
+      const buildTable = (sessionKey, label) => {
+        const sObj = timetableDoc.sessions[sessionKey] || {};
+        const maxP = Math.max(0, ...days.map(d => (sObj[d] || []).length));
+        if (!maxP) return '';
+        let html = `<h3 style="margin:12px 0 6px;color:var(--green-dark);font-size:14px">${label}</h3><table><thead><tr><th>Tiết</th>${days.map(d => `<th>${DAY_LABELS[lang][d]}</th>`).join('')}</tr></thead><tbody>`;
+        for (let i = 1; i <= maxP; i++) {
+          html += `<tr><td><b>${i}</b></td>${days.map(d => {
+            const cell = (sObj[d] || []).find(x => Number(x.period) === i);
+            return `<td>${cell ? `<b>${cell.subject}</b>${cell.teacher ? `<br><small>${cell.teacher}</small>` : ''}` : '—'}</td>`;
+          }).join('')}</tr>`;
+        }
+        return html + '</tbody></table>';
+      };
+      body.innerHTML = buildTable('sang', lang === 'en' ? 'Morning' : 'Buổi sáng') + buildTable('chieu', lang === 'en' ? 'Afternoon' : 'Buổi chiều');
+    }
+    document.getElementById('tkbModal').classList.add('open');
+  }
+</script>
+</body>
+</html>

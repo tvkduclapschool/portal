@@ -238,7 +238,7 @@ footer{background:#00331a;color:#dbe9e1;padding:60px 0 22px}
       <a href="#programs" data-key="programs">Chương trình</a>
       <a href="#news" data-key="news">Tin tức</a>
       <a href="library.html" data-key="library">Thư viện</a>
-      <a href="do-assignment.html" data-key="assignments">Bài tập</a>
+      <a href="eduhub.html" data-key="assignments">Góc Học sinh</a>
       <a href="#admissions" data-key="admissions">Tuyển sinh</a>
       <a href="#contact" data-key="contact">Liên hệ</a>
       <a class="portal" href="admin.html">ADMIN ↗</a>
@@ -423,7 +423,7 @@ footer{background:#00331a;color:#dbe9e1;padding:60px 0 22px}
           <li><a href="#programs" data-key="programs">Chương trình</a></li>
           <li><a href="news.html" data-key="news">Tin tức</a></li>
           <li><a href="library.html" data-key="library">Thư viện</a></li>
-          <li><a href="do-assignment.html" data-key="assignments">Bài tập</a></li>
+          <li><a href="eduhub.html" data-key="assignments">Góc Học sinh</a></li>
           <li><a href="#admissions" data-key="admissions">Tuyển sinh</a></li>
         </ul>
       </div>
@@ -444,7 +444,6 @@ footer{background:#00331a;color:#dbe9e1;padding:60px 0 22px}
     </div>
   </div>
 </footer>
-
 <script>
 // ========== DỮ LIỆU 10 GIÁ TRỊ CỐT LÕI (SONG NGỮ VIỆT – ANH) ==========
 const CORE_VALUES = {
@@ -479,7 +478,7 @@ let activeCvIdx = 0;
 const dict = {
   vi: {
     home:"Trang chủ", about:"Giới thiệu", programs:"Chương trình", news:"Tin tức",
-    library:"Thư viện", assignments:"Bài tập", admissions:"Tuyển sinh", contact:"Liên hệ",
+    library:"Thư viện", assignments:"Góc Học sinh", admissions:"Tuyển sinh", contact:"Liên hệ",
     eyebrow:"CỘNG ĐỒNG HỌC TẬP · VĂN HÓA QUAN TÂM",
     hero:"Nuôi dưỡng trí tuệ.<br>Hình thành nhân cách.<br>Phục vụ cuộc đời.",
     intro:"Tại Trường Trương Vĩnh Ký, mỗi học sinh được quan tâm, trân trọng và khích lệ phát triển — trong tri thức, nhân cách và cam kết đóng góp cho lợi ích chung.",
@@ -525,7 +524,7 @@ const dict = {
   },
   en: {
     home:"Home", about:"About", programs:"Programmes", news:"News",
-    library:"Library", assignments:"Assignments", admissions:"Admissions", contact:"Contact",
+    library:"Library", assignments:"Student Hub", admissions:"Admissions", contact:"Contact",
     eyebrow:"A COMMUNITY OF LEARNING, A CULTURE OF CARE",
     hero:"Nurturing minds.<br>Forming hearts.<br>Serving the world.",
     intro:"At Truong Vinh Ky School, every learner is known, valued and encouraged to grow — in knowledge, character and a commitment to the common good.",
@@ -570,8 +569,7 @@ const dict = {
     quick:"EXPLORE", connect:"CONNECT"
   }
 };
-
-let lang = localStorage.getItem('tvk_lang') || 'vi';
+ let lang = localStorage.getItem('tvk_lang') || 'vi';
 
 function ve10GiaTriCotLoi() {
   const grid = document.getElementById('cv-grid');
@@ -747,4 +745,4 @@ applyLang(lang);
   }).catch(() => {});
 </script>
 </body>
-</html>
+</html>   

@@ -23,7 +23,7 @@
   .user-pill{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;color:#fff}
 
   .tabs-bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:48px;z-index:35;box-shadow:0 2px 6px rgba(9,45,75,.04)}
-  .tabs{max-width:1320px;margin:auto;display:flex;align-items:center;gap:6px;padding:0 16px}
+  .tabs{max-width:1320px;margin:auto;display:flex;align-items:center;gap:6px;padding:0 16px;overflow-x:auto}
   .tab-btn{padding:13px 16px;background:none;border:0;border-bottom:3px solid transparent;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
   .tab-btn:hover{color:var(--navy)}
   .tab-btn.active{color:var(--navy);border-bottom-color:var(--gold)}
@@ -141,6 +141,7 @@
     <strong>🛡️ TVK ADMIN &amp; LIBRARY MANAGER</strong>
     <div class="links">
       <span id="current-user-badge" class="user-pill" style="display:none"></span>
+      <a href="eduhub.html" target="_blank">Góc Học sinh ↗</a>
       <a href="assignments.html" target="_blank">Giao bài ↗</a>
       <a href="do-assignment.html" target="_blank">Bài tập HS ↗</a>
       <a href="library.html" target="_blank">Thư viện ↗</a>
@@ -171,10 +172,10 @@
       </div>
     </div>
 
+    <button type="button" class="tab-btn" id="nav-btn-eduhub" data-tab="eduhub" onclick="chuyenTab('eduhub', this); taiGiamSatEduHub()">🎓 Giám sát EduHub</button>
     <button type="button" class="tab-btn" id="nav-btn-users" data-tab="users" onclick="chuyenTab('users', this)">🔐 Quản trị tài khoản</button>
   </div>
 </div>
-
 <!-- ==================== TAB 1: ĐẦU SÁCH & BẢN SAO ==================== -->
 <div id="tab-books" class="tab-panel active">
   <div class="container">
@@ -216,6 +217,7 @@
     </div>
   </div>
 </div>
+
 <!-- ==================== TAB 2: MƯỢN - TRẢ & ĐẶT MƯỢN ==================== -->
 <div id="tab-loans" class="tab-panel">
   <div class="container">
@@ -387,7 +389,6 @@
     </div>
   </div>
 </div>
-
 <!-- ==================== TAB 5: TIN TỨC ==================== -->
 <div id="tab-news" class="tab-panel">
   <div class="container">
@@ -454,6 +455,96 @@
   </div>
 </div>
 
+<!-- ==================== TAB MỚI: GIÁM SÁT EDUHUB ==================== -->
+<div id="tab-eduhub" class="tab-panel">
+  <div class="container">
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><b id="adm-eh-assign-cnt">0</b><span>Tổng bài tập đã giao</span></div>
+      <div class="stat warn"><b id="adm-eh-sub-cnt">0</b><span>Tổng bài học sinh đã nộp</span></div>
+      <div class="stat"><b id="adm-eh-notice-cnt">0</b><span>Tổng thông báo GVCN</span></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>📋 Giám sát bài tập toàn trường</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a href="assignments.html" target="_blank" class="btn-sm b-gold">↗ Mở Cổng Giáo viên</a>
+          <button type="button" class="btn-sm b-edit" onclick="taiGiamSatEduHub()">🔄 Làm mới</button>
+        </div>
+      </h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Tiêu đề &amp; Môn</th><th>Giáo viên</th><th>Lớp</th><th>Hạn nộp</th><th>Đã nộp</th><th>Thao tác</th></tr>
+          </thead>
+          <tbody id="adm-eh-assign-body"><tr><td colspan="6" style="color:#64748b">Đang tải dữ liệu...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔔 Giám sát thông báo GVCN &amp; Nhà trường</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Tiêu đề &amp; Nội dung</th><th>Người gửi</th><th>Lớp nhận</th><th>Ngày gửi</th><th>Thao tác</th></tr>
+          </thead>
+          <tbody id="adm-eh-notice-body"><tr><td colspan="5" style="color:#64748b">Chưa có dữ liệu.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 7: QUẢN TRỊ TÀI KHOẢN (ĐÃ THÊM GVBM & GVCN) ==================== -->
+<div id="tab-users" class="tab-panel">
+  <div class="container">
+    <div class="grid-even">
+      <div class="card">
+        <h2 id="user-form-title">🔐 Thêm tài khoản quản trị &amp; giáo viên</h2>
+        <input type="hidden" id="u-edit-id">
+        <label>Họ và tên (*)</label>
+        <input id="u-name" placeholder="VD: Nguyễn Thị Lan">
+        <label>Email đăng nhập (*)</label>
+        <input id="u-email" type="email" placeholder="gv@tvk.edu.vn">
+        <label>Mật khẩu (*)</label>
+        <input id="u-pass" type="password" placeholder="Nhập mật khẩu...">
+        <div class="row2">
+          <div>
+            <label>Vai trò (*)</label>
+            <select id="u-role">
+              <option value="admin">Admin (Toàn quyền)</option>
+              <option value="librarian">Thủ thư (Quản lý thư viện)</option>
+              <option value="editor">Đăng bài viết (Tin tức)</option>
+              <option value="teacher">Giáo viên bộ môn (GVBM)</option>
+              <option value="homeroom">Giáo viên chủ nhiệm (GVCN)</option>
+            </select>
+          </div>
+          <div>
+            <label>Trạng thái</label>
+            <select id="u-active">
+              <option value="true">Hoạt động</option>
+              <option value="false">Đã khóa</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn-main" onclick="luuTaiKhoan()">💾 LƯU TÀI KHOẢN</button>
+        <button type="button" class="btn-sec" id="btn-user-cancel" style="display:none" onclick="huySuaTaiKhoan()">Hủy sửa</button>
+        <p id="u-status" class="status-msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>👥 Danh sách tài khoản đăng nhập</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody id="list-users"><tr><td colspan="5">Đang tải...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ (TÁCH 3 TAB VI / EN / MEDIA) ==================== -->
 <div id="tab-home" class="tab-panel">
   <div class="container">
@@ -780,53 +871,6 @@
     </div>
   </div>
 </div>
-<!-- ==================== TAB 7: QUẢN TRỊ TÀI KHOẢN (CHỈ ADMIN) ==================== -->
-<div id="tab-users" class="tab-panel">
-  <div class="container">
-    <div class="grid-even">
-      <div class="card">
-        <h2 id="user-form-title">🔐 Thêm tài khoản quản trị</h2>
-        <input type="hidden" id="u-edit-id">
-        <label>Họ và tên (*)</label>
-        <input id="u-name" placeholder="VD: Nguyễn Thị Lan">
-        <label>Email đăng nhập (*)</label>
-        <input id="u-email" type="email" placeholder="thuthu@tvk.edu.vn">
-        <label>Mật khẩu (*)</label>
-        <input id="u-pass" type="password" placeholder="Nhập mật khẩu...">
-        <div class="row2">
-          <div>
-            <label>Vai trò (*)</label>
-            <select id="u-role">
-              <option value="admin">Admin (Toàn quyền)</option>
-              <option value="librarian">Thủ thư (Quản lý thư viện)</option>
-              <option value="editor">Đăng bài viết (Tin tức)</option>
-            </select>
-          </div>
-          <div>
-            <label>Trạng thái</label>
-            <select id="u-active">
-              <option value="true">Hoạt động</option>
-              <option value="false">Đã khóa</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" class="btn-main" onclick="luuTaiKhoan()">💾 LƯU TÀI KHOẢN</button>
-        <button type="button" class="btn-sec" id="btn-user-cancel" style="display:none" onclick="huySuaTaiKhoan()">Hủy sửa</button>
-        <p id="u-status" class="status-msg"></p>
-      </div>
-
-      <div class="card">
-        <h2>👥 Danh sách tài khoản đăng nhập</h2>
-        <div style="overflow-x:auto">
-          <table>
-            <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-            <tbody id="list-users"><tr><td colspan="5">Đang tải...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ==================== CÁC MODAL ==================== -->
 <div class="modal" id="book-editor-modal" onclick="if(event.target===this)dongModalSach()">
@@ -938,7 +982,6 @@
     <p style="font-size:12px;color:#64748b;margin-top:10px">Đưa mã QR trên sách hoặc thẻ thư viện vào trước camera.</p>
   </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -976,7 +1019,9 @@
   const ROLE_LABELS = {
     admin: "👑 Admin",
     librarian: "📚 Thủ thư",
-    editor: "📰 Đăng bài viết"
+    editor: "📰 Đăng bài viết",
+    teacher: "🧑‍🏫 GVBM",
+    homeroom: "🎓 GVCN"
   };
 
   let currentUser = null;
@@ -1122,6 +1167,7 @@
     const role = currentUser.role || 'admin';
     document.getElementById('group-library').style.display = (role === 'admin' || role === 'librarian') ? '' : 'none';
     document.getElementById('group-website').style.display = (role === 'admin' || role === 'editor') ? '' : 'none';
+    document.getElementById('nav-btn-eduhub').style.display = (role === 'admin') ? '' : 'none';
     document.getElementById('nav-btn-users').style.display = (role === 'admin') ? '' : 'none';
 
     if (role === 'editor') chuyenTab('news', document.getElementById('dd-news'));
@@ -1145,6 +1191,7 @@
     if (btnEl) btnEl.classList.add('active');
     if (['books','loans','readers','pdfs'].includes(tabName)) document.getElementById('nav-btn-library').classList.add('active');
     else if (['news','home'].includes(tabName)) document.getElementById('nav-btn-website').classList.add('active');
+    else if (tabName === 'eduhub') document.getElementById('nav-btn-eduhub').classList.add('active');
     else if (tabName === 'users') document.getElementById('nav-btn-users').classList.add('active');
     document.querySelectorAll('.nav-group.open').forEach(g => g.classList.remove('open'));
   }
@@ -1331,7 +1378,7 @@
     document.getElementById('btab-need-save').style.display = (n === 2 && !hasId) ? 'block' : 'none';
     document.getElementById('btab-copy-tools').style.display = (n === 2 && hasId) ? 'block' : 'none';
   }
- async function luuDauSachPopup() {
+  async function luuDauSachPopup() {
     const id = document.getElementById('book-edit-id').value;
     const title = document.getElementById('book-title').value.trim();
     const st = document.getElementById('book-status');
@@ -1446,7 +1493,6 @@
     alert(`✅ Đã xóa ${dups.length} bản sao trùng!`);
   }
 
-  // ========== QR MODAL & QUÉT QR ==========
   function moModalQRSach(bookId) {
     const b = allBooks.find(x => x.id === bookId);
     const copies = allCopies.filter(c => c.bookId === bookId);
@@ -1486,7 +1532,6 @@
     }
   }
 
-  // ========== UPLOAD BÌA & EXCEL SÁCH ==========
   async function nhapExcelSach(inp) {
     const file = inp.files[0]; if (!file) return;
     moProgress('⬆️ Đang nhập sách từ Excel...', 'Đang đọc file...', 5);
@@ -1577,7 +1622,6 @@
     finally { dongProgress(); inp.value = ''; }
   }
 
-  // ========== ĐẶT MƯỢN & MƯỢN – TRẢ ==========
   function veBangDatMuon() {
     const pending = allReservations.filter(r => r.status !== 'Đã duyệt' && r.status !== 'Đã hủy');
     document.getElementById('res-count').innerText = pending.length;
@@ -1685,7 +1729,6 @@
     XLSX.writeFile(wb, 'TVK_PhieuMuon.xlsx');
   }
 
-  // ========== BẠN ĐỌC ==========
   function chonNhomBanDoc(grp) {
     currentReaderGroup = grp;
     selectedReaderIds.clear();
@@ -1832,7 +1875,6 @@
     XLSX.writeFile(wb, `TVK_BanDoc_${currentReaderGroup === 'Học sinh' ? 'HS' : 'GV'}.xlsx`);
   }
 
-  // ========== TỦ SÁCH SỐ (PDF) ==========
   async function luuPDF() {
     const title = document.getElementById('pdf-title').value.trim();
     const file = document.getElementById('pdf-file').files[0];
@@ -1864,7 +1906,6 @@
     await taiTatCaThuVien();
   }
 
-  // ========== TIN TỨC ==========
   function fmt(cmd, val = null) { document.execCommand(cmd, false, val); }
   function chenLink() { const u = prompt('Nhập URL:'); if (u) document.execCommand('createLink', false, u); }
   function chenAnhUrl() { const u = prompt('Nhập link ảnh:'); if (u) document.execCommand('insertHTML', false, `<img src="${chuanHoaAnh(u)}" alt="Ảnh">`); }
@@ -1949,7 +1990,6 @@
     await taiTatCaThuVien();
   }
 
-  // ========== GIAO DIỆN TRANG CHỦ (ĐẦY ĐỦ 3 TAB + NỘI DUNG MẶC ĐỊNH) ==========
   const HM_TEXT_KEYS = [
     "eyebrow","hero","intro","discover","apply",
     "v1","v1d","v2","v2d","v3","v3d","v4","v4d",
@@ -2020,7 +2060,6 @@
     galleryH: "Khoảnh khắc học tập. Kỷ niệm suốt đời.",
     quote: "“Cùng nhau xây dựng cộng đồng nơi mỗi người được trân trọng, mỗi tài năng được nuôi dưỡng và mỗi hành động phục vụ đều trao đi hy vọng.”",
     footerDesc: "Giáo dục để phát triển con người toàn diện và phục vụ cộng đồng.",
-
     eyebrow_en: "A COMMUNITY OF LEARNING, A CULTURE OF CARE",
     hero_en: "Nurturing minds.<br>Forming hearts.<br>Serving the world.",
     intro_en: "At Truong Vinh Ky School, every learner is known, valued and encouraged to grow — in knowledge, character and a commitment to the common good.",
@@ -2036,11 +2075,9 @@
     aboutP_en: "Truong Vinh Ky Secondary & High School was founded through the dedication of educators committed to supporting underprivileged students and nurturing the holistic development of every learner.",
     socrates_en: "“Education is not the filling of a pail, but the lighting of a fire.” — Socrates",
     aboutP2_en: "Here, every student is accompanied daily to grow in knowledge, compassion for those in hardship, and responsibility toward family and society.",
-    visionK_en: "VISION",
-    visionH_en: "Our Vision",
+    visionK_en: "VISION", visionH_en: "Our Vision",
     visionP_en: "A learner-centered school forming holistic individuals who communicate effectively through language and technology, and serve society—especially the poor and marginalized.",
-    missionK_en: "MISSION",
-    missionH_en: "Our Mission",
+    missionK_en: "MISSION", missionH_en: "Our Mission",
     missionP_en: "To form students who are confident in their own abilities and deeply compassionate toward those facing misfortune.",
     p1_en: "A welcoming community", p1d_en: "Belonging, respect and inclusion.",
     p2_en: "Learning with purpose", p2d_en: "Knowledge connected to real life.",
@@ -2060,7 +2097,6 @@
     galleryH_en: "Moments of learning. Memories for life.",
     quote_en: "“Together, we build a community where every person is valued, every talent is nurtured, and every act of service gives hope.”",
     footerDesc_en: "Educating for fuller human development and for the service of the community.",
-
     logoUrl: "",
     heroImg: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2200&q=90",
     aboutImg: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1100&q=85",
@@ -2076,8 +2112,7 @@
     phone: "085.710.1048",
     email: "tvkduclap@gmail.com",
     address: "Thôn Xuân Phong, xã Đức Lập, tỉnh Lâm Đồng",
-    fb: "#",
-    maps: "#"
+    fb: "#", maps: "#"
   };
 
   function chuyenLangHome(mode) {
@@ -2123,7 +2158,53 @@
     }
   }
 
-  // ========== QUẢN TRỊ TÀI KHOẢN ==========
+  async function taiGiamSatEduHub() {
+    const [asSnap, subSnap, ntSnap] = await Promise.all([
+      db.collection('assignments').orderBy('time', 'desc').get().catch(() => ({ forEach: () => {} })),
+      db.collection('assignment_submissions').get().catch(() => ({ forEach: () => {} })),
+      db.collection('notices').orderBy('createdAt', 'desc').limit(50).get().catch(() => ({ forEach: () => {} }))
+    ]);
+    const assigns = [], subs = [], notices = [];
+    asSnap.forEach(d => assigns.push({ id: d.id, ...d.data() }));
+    subSnap.forEach(d => subs.push({ id: d.id, ...d.data() }));
+    ntSnap.forEach(d => notices.push({ id: d.id, ...d.data() }));
+
+    document.getElementById('adm-eh-assign-cnt').innerText = assigns.length;
+    document.getElementById('adm-eh-sub-cnt').innerText = subs.length;
+    document.getElementById('adm-eh-notice-cnt').innerText = notices.length;
+
+    document.getElementById('adm-eh-assign-body').innerHTML = assigns.map(a => {
+      const cnt = subs.filter(s => s.assignmentId === a.id).length;
+      return `<tr>
+        <td><b>${a.title || ''}</b><br><small style="color:#64748b">${a.subject || ''}</small></td>
+        <td>${a.teacherName || '—'}</td>
+        <td><span class="badge bg-ok">${a.targetClass || '—'}</span></td>
+        <td>${a.dueDate ? fmtDate(a.dueDate) : '—'}</td>
+        <td><b>${cnt}</b> bài</td>
+        <td><button type="button" class="btn-sm b-del" onclick="admXoaBaiTap('${a.id}')">Xóa</button></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="6" style="color:#64748b">Chưa có bài tập nào.</td></tr>';
+
+    document.getElementById('adm-eh-notice-body').innerHTML = notices.map(n => `
+      <tr>
+        <td><b>${n.priority === 'urgent' ? '📌 ' : ''}${n.title || ''}</b><br><small style="color:#64748b">${(n.content || '').slice(0, 90)}</small></td>
+        <td>${n.senderName || '—'}</td>
+        <td>${(n.targetClasses || []).join(', ') || 'ALL'}</td>
+        <td>${fmtDate(n.createdAt)}</td>
+        <td><button type="button" class="btn-sm b-del" onclick="admXoaThongBao('${n.id}')">Xóa</button></td>
+      </tr>`).join('') || '<tr><td colspan="5" style="color:#64748b">Chưa có thông báo nào.</td></tr>';
+  }
+  async function admXoaBaiTap(id) {
+    if (!confirm('Admin xác nhận xóa bài tập này?')) return;
+    await db.collection('assignments').doc(id).delete();
+    taiGiamSatEduHub();
+  }
+  async function admXoaThongBao(id) {
+    if (!confirm('Admin xác nhận xóa thông báo này?')) return;
+    await db.collection('notices').doc(id).delete();
+    taiGiamSatEduHub();
+  }
+
   async function luuTaiKhoan() {
     const id = document.getElementById('u-edit-id').value;
     const name = document.getElementById('u-name').value.trim();
@@ -2160,7 +2241,7 @@
     document.getElementById('u-edit-id').value = '';
     ['u-name','u-email','u-pass'].forEach(i => document.getElementById(i).value = '');
     document.getElementById('btn-user-cancel').style.display = 'none';
-    document.getElementById('user-form-title').innerText = '🔐 Thêm tài khoản quản trị';
+    document.getElementById('user-form-title').innerText = '🔐 Thêm tài khoản quản trị & giáo viên';
   }
   async function xoaTaiKhoan(id) {
     if (!confirm('Xóa tài khoản này?')) return;
@@ -2169,4 +2250,4 @@
   }
 </script>
 </body>
-</html>   
+</html>

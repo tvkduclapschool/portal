@@ -359,13 +359,17 @@
   const FALLBACK_NEWS = "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80";
 
   const KHO_LIST = [
-    { code: "SVH", name: "Sách Văn học - truyện" }, { code: "STK", name: "Sách Tham khảo" },
-    { code: "SKH", name: "Sách Khoa Học" }, { code: "SKN", name: "Sách Kỹ năng - Sống đẹp" },
-    { code: "STA", name: "Sách Tiếng Anh" }, { code: "SGV", name: "Sách Giáo viên" },
-    { code: "SNN", name: "Sách Ngoại Ngữ" }, { code: "STEM", name: "Sách STEM" },
-    { code: "STG", name: "Sách Tôn Giáo" }, { code: "STH", name: "Sách Tiểu học - Thiếu Nhi" },
-    { code: "ENB", name: "English Book" }, { code: "IPAD", name: "Ipad" }, { code: "LAPTOP", name: "Laptop" }
-  ];
+  { code: "VN", name: "Văn học Việt Nam" },
+  { code: "NN", name: "Văn học nước ngoài" },
+  { code: "KT", name: "Kinh tế – Kỹ năng" },
+  { code: "KH", name: "Khoa học – Công nghệ" },
+  { code: "TN", name: "Thiếu nhi" },
+  { code: "TK", name: "Tham khảo" },
+  { code: "SGK", name: "Sách giáo khoa" },
+  { code: "SGV", name: "Sách giáo viên" },
+  { code: "ENB", name: "Sách ngoại văn" },
+  { code: "TC", name: "Tạp chí" }
+];
   (function initKhoFilter(){
     const sel = document.getElementById('cat');
     KHO_LIST.forEach(k => sel.insertAdjacentHTML('beforeend', `<option value="${k.code}">${k.code} – ${k.name}</option>`));
@@ -534,7 +538,7 @@
     db.collection("books").orderBy("time", "desc").get(),
     db.collection("book_copies").get(),
     db.collection("news").orderBy("time", "desc").limit(3).get(),
-    db.collection("digital_resources").orderBy("time", "desc").limit(5).get().catch(() => ({ empty: true, forEach: () => {} }))
+    db.collection("pdfs").orderBy("time", "desc").limit(5).get().catch(() => ({ empty: true, forEach: () => {} }))
   ]).then(([bs, cs, ns, ps]) => {
     allBooks = []; bs.forEach(d => allBooks.push({ id: d.id, ...d.data() }));
     allCopies = []; cs.forEach(d => allCopies.push({ id: d.id, ...d.data() }));
