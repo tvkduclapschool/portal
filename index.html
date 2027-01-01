@@ -53,7 +53,27 @@ function toggleLang(){
   });
   document.getElementById("lang").textContent=lang==="en"?"TIẾNG VIỆT":"ENGLISH";
   if(typeof veTinTrangChu==="function") veTinTrangChu();
+  // Tự đóng menu mobile khi đổi ngôn ngữ
+  const navlinks=document.querySelector('.navlinks');
+  if(navlinks) navlinks.classList.remove('open');
 }
+
+// Tự động đóng menu mobile khi bấm chọn mục bất kỳ
+document.querySelectorAll('.navlinks a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const navlinks=document.querySelector('.navlinks');
+    if(navlinks) navlinks.classList.remove('open');
+  });
+});
+
+// Tự động đóng menu mobile khi chạm ra ngoài vùng menu
+document.addEventListener('click',(e)=>{
+  const nav=document.querySelector('.nav');
+  const navlinks=document.querySelector('.navlinks');
+  if(nav && navlinks && !nav.contains(e.target)){
+    navlinks.classList.remove('open');
+  }
+});
 </script>
 
 <!-- Kết nối Firebase cho trang chủ -->

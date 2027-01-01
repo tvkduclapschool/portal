@@ -58,7 +58,10 @@
   .tb-accent{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
   #editor{min-height:320px;max-height:600px;overflow-y:auto;padding:14px;border:1px solid var(--line);border-radius:0 0 6px 6px;background:#fff;font-size:15px;line-height:1.7;outline:none}
   #editor img{max-width:100%;height:auto;border-radius:6px;margin:10px 0;display:block}
-  #editor iframe,#editor video{width:100%;max-height:380px;border:0;border-radius:6px;margin:12px 0;background:#000}
+  #editor iframe,#editor video{width:100%;max-height:650px;border:0;border-radius:6px;margin:12px 0;background:#000}
+  #editor iframe[src*="embeddedfolderview"]{background:#fff;border:1px solid #cbd5e1;min-height:500px}
+  #html-source{display:none;width:100%;min-height:320px;max-height:600px;padding:14px;border:1px solid var(--line);border-radius:0 0 6px 6px;background:#1e293b;color:#e2e8f0;font-family:monospace;font-size:13px;line-height:1.5;outline:none;resize:vertical}
+  .tb-html-active{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
   #editor blockquote{border-left:4px solid var(--gold);margin:12px 0;padding:8px 14px;background:#f8fafc;font-style:italic}
 
   .preview-img{width:100%;height:160px;object-fit:cover;border-radius:6px;margin-top:8px;display:none;border:1px solid #e2e8f0;background:#f8fafc}
@@ -413,9 +416,11 @@
           <button type="button" class="tb-btn tb-accent" onclick="document.getElementById('up-img-editor').click()">⬆️ Upload ảnh</button>
           <button type="button" class="tb-btn tb-accent" onclick="chenAnhUrl()">🖼️ Ảnh URL</button>
           <button type="button" class="tb-btn tb-accent" onclick="chenVideoUrl()">🎬 Video Drive/YT</button>
+          <button type="button" class="tb-btn" id="btn-toggle-html" onclick="toggleHtmlMode()" title="Bật/tắt chế độ mã HTML">&lt;/&gt; HTML</button>
         </div>
         <input type="file" id="up-img-editor" accept="image/*" style="display:none" onchange="uploadAnhVaoEditor(this)">
         <div id="editor" contenteditable="true"><p>Nhập nội dung bài viết tại đây...</p></div>
+        <textarea id="html-source" placeholder="Dán mã HTML vào đây (VD: iframe album ảnh, bảng biểu, khung trang trí...)"></textarea>
       </div>
 
       <div class="card">
@@ -452,9 +457,7 @@
       </div>
     </div>
   </div>
-</div>
-
-<!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ ==================== -->
+</div><!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ ==================== -->
 <div id="tab-home" class="tab-panel">
   <div class="container">
     <div class="grid-2">
@@ -1616,18 +1619,60 @@
   }
 
   // ========== TIN TỨC ==========
+  let isHtmlMode = false;
+
+  function toggleHtmlMode() {
+    const editor = document.getElementById('editor');
+    const htmlBox = document.getElementById('html-source');
+    const btn = document.getElementById('btn-toggle-html');
+
+    if (!isHtmlMode) {
+      htmlBox.value = editor.innerHTML;
+      editor.style.display = 'none';
+      htmlBox.style.display = 'block';
+      btn.classList.add('tb-html-active');
+      isHtmlMode = true;
+    } else {
+      editor.innerHTML = htmlBox.value;
+      htmlBox.style.display = 'none';
+      editor.style.display = 'block';
+      btn.classList.remove('tb-html-active');
+      isHtmlMode = false;
+    }
+  }
+
   function fmt(cmd, val = null) { document.execCommand(cmd, false, val); }
   function chenLink() { const u = prompt('Nhập URL:'); if (u) document.execCommand('createLink', false, u); }
   function chenAnhUrl() { const u = prompt('Nhập link ảnh:'); if (u) document.execCommand('insertHTML', false, `<img src="${chuanHoaAnh(u)}" alt="Ảnh">`); }
+
   function chenVideoUrl() {
-    const u = prompt('Nhập link YouTube hoặc Google Drive:'); if (!u) return;
-    let embed = u;
-    const yt = u.match(/(?:v=|youtu\.be\/)([^&?]+)/);
-    const gd = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-    if (yt) embed = `https://www.youtube.com/embed/${yt[1]}`;
-    else if (gd) embed = `https://drive.google.com/file/d/${gd[1]}/preview`;
-    document.execCommand('insertHTML', false, `<iframe src="${embed}" allowfullscreen height="360"></iframe>`);
+    const u = prompt('Nhập link YouTube, Video Drive hoặc Thư mục Album Google Drive:');
+    if (!u) return;
+    const url = u.trim();
+    const yt = url.match(/(?:v=|youtu\.be\/)([^&?]+)/);
+    const gdFile = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    const gdFolder = url.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([^/?#]+)/);
+
+    let html = '';
+    if (yt) {
+      html = `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen height="360"></iframe>`;
+    } else if (gdFile) {
+      html = `<iframe src="https://drive.google.com/file/d/${gdFile[1]}/preview" allowfullscreen height="360"></iframe>`;
+    } else if (gdFolder) {
+      html = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin:16px 0;"><iframe src="https://drive.google.com/embeddedfolderview?id=${gdFolder[1]}#grid" style="width:100%;height:600px;border:0;background:#ffffff;" allowfullscreen></iframe></div>`;
+    } else if (url.includes('embeddedfolderview')) {
+      html = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin:16px 0;"><iframe src="${url}" style="width:100%;height:600px;border:0;background:#ffffff;" allowfullscreen></iframe></div>`;
+    } else {
+      html = `<iframe src="${url}" allowfullscreen height="360"></iframe>`;
+    }
+
+    if (isHtmlMode) {
+      document.getElementById('html-source').value += '\n' + html;
+    } else {
+      document.execCommand('insertHTML', false, html);
+    }
   }
+
   async function uploadAnhVaoEditor(inp) {
     const f = inp.files[0]; if (!f) return;
     const ref = storage.ref(`news/${Date.now()}_${f.name}`);
@@ -1645,15 +1690,21 @@
     previewImg(targetInpId, prevImgId);
     inp.value = '';
   }
+
   async function luuTin() {
     const id = document.getElementById('edit-id').value;
     const title = document.getElementById('title').value.trim();
     const st = document.getElementById('status');
     if (!title) { st.style.color = '#991b1b'; st.innerText = '⚠️ Nhập tiêu đề bài viết!'; return; }
+
+    const content = isHtmlMode
+      ? document.getElementById('html-source').value
+      : document.getElementById('editor').innerHTML;
+
     const data = {
       title,
       desc: document.getElementById('desc').value.trim(),
-      content: document.getElementById('editor').innerHTML,
+      content,
       lang: document.getElementById('news-lang').value,
       category: document.getElementById('category').value,
       image: chuanHoaAnh(document.getElementById('image').value),
@@ -1665,6 +1716,7 @@
     st.style.color = '#166534'; st.innerText = '✅ Đã lưu bài viết!';
     await taiTatCaThuVien();
   }
+
   function veBangTin() {
     document.getElementById('list-news').innerHTML = allNews.map(n => `<tr>
       <td><img src="${chuanHoaAnh(n.image) || FALLBACK_NEWS}" class="thumb" onerror="this.src='${FALLBACK_NEWS}'"></td>
@@ -1672,8 +1724,10 @@
       <td><button type="button" class="btn-sm b-edit" onclick="suaTin('${n.id}')">Sửa</button> <button type="button" class="btn-sm b-del" onclick="xoaTin('${n.id}')">Xóa</button></td>
     </tr>`).join('') || '<tr><td colspan="6">Chưa có bài viết.</td></tr>';
   }
+
   function suaTin(id) {
     const n = allNews.find(x => x.id === id); if (!n) return;
+    if (isHtmlMode) toggleHtmlMode();
     document.getElementById('edit-id').value = n.id;
     document.getElementById('title').value = n.title || '';
     document.getElementById('desc').value = n.desc || '';
@@ -1686,14 +1740,18 @@
     document.getElementById('form-title').innerText = '✏️ Sửa bài viết';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
   function huySuaTin() {
+    if (isHtmlMode) toggleHtmlMode();
     document.getElementById('edit-id').value = '';
     ['title','desc','image'].forEach(i => document.getElementById(i).value = '');
     document.getElementById('editor').innerHTML = '<p>Nhập nội dung bài viết tại đây...</p>';
+    document.getElementById('html-source').value = '';
     document.getElementById('img-preview').style.display = 'none';
     document.getElementById('btn-cancel').style.display = 'none';
     document.getElementById('form-title').innerText = '✍️ Soạn bài viết mới';
   }
+
   async function xoaTin(id) {
     if (!confirm('Xóa bài viết này?')) return;
     await db.collection('news').doc(id).delete();
