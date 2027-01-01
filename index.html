@@ -1,86 +1,654 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Trường THCS & THPT Trương Vĩnh Ký – Đức Lập">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trường THCS & THPT Trương Vĩnh Ký – Đức Lập, Lâm Đồng">
 <title>TVK | Learning for Life, Leading with Compassion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#102b4e;--navy:#092b52;--blue:#1559a6;--gold:#e9b82e;--cream:#f7f6f1;--muted:#68788c;--line:#e4e9ef;--white:#fff;--green:#4b795d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}.container{width:min(1220px,calc(100% - 56px));margin:auto}
-.announcement{background:var(--navy);color:#dce8f5;font-size:11px;letter-spacing:.08em}.announcement .container{display:flex;justify-content:space-between;padding:10px 0;gap:14px}.announcement a{color:#fff}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid #edf0f4}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;border:3px solid var(--gold);font-weight:900;font-size:17px;letter-spacing:-2px}.brandtext strong{display:block;font-size:12px;letter-spacing:.055em;line-height:1.35}.brandtext small{display:block;font-size:9px;letter-spacing:.17em;color:#718095;margin-top:4px}.navlinks{display:flex;align-items:center;gap:22px;font-size:12px;font-weight:700;color:#344b67}.navlinks a{transition:.2s}.navlinks a:hover{color:var(--blue)}.navlinks .portal{padding:11px 17px;background:var(--navy);color:#fff;border-radius:3px;letter-spacing:.04em}.lang{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 11px;font-size:11px;font-weight:800}.hamb{display:none;background:none;border:0;font-size:24px;color:var(--navy)}
-.hero{min-height:650px;position:relative;display:flex;align-items:center;background:#163d68 url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2200&q=90') center 43%/cover no-repeat}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,28,55,.91) 0%,rgba(7,39,73,.72) 42%,rgba(7,39,73,.08) 100%)}.hero-content{position:relative;color:#fff;padding:92px 0 115px;max-width:690px}.overline{font-size:10px;letter-spacing:.25em;font-weight:800;color:#f2ca58;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(43px,5.4vw,72px);line-height:1.04;letter-spacing:-.035em;margin:24px 0 20px}.hero p{font-size:16px;line-height:1.8;color:#e1eaf3;max-width:555px}.hero-actions{display:flex;gap:13px;align-items:center;margin-top:30px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;gap:12px;padding:15px 21px;background:var(--gold);color:#152b43;font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold);transition:.2s}.button:hover{transform:translateY(-2px);filter:brightness(1.04)}.button.outline{background:transparent;color:#fff;border-color:#ffffff80}.hero-note{position:absolute;right:0;bottom:32px;color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-rl}
-.introstrip{background:var(--cream);border-bottom:1px solid #e9e5da}.stripgrid{display:grid;grid-template-columns:repeat(4,1fr)}.stripitem{padding:25px 23px;border-right:1px solid #e4e0d7;display:flex;gap:13px;align-items:flex-start}.stripitem:first-child{border-left:1px solid #e4e0d7}.stripitem .num{font-family:Georgia,serif;font-size:24px;color:var(--gold)}.stripitem b{display:block;font-family:Georgia,serif;font-size:17px;font-weight:500}.stripitem small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:4px}
-section{padding:105px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:42px}.eyebrow{color:#9a7720;font-size:10px;font-weight:850;letter-spacing:.22em;text-transform:uppercase}.section-title{font-family:Georgia,serif;font-size:clamp(34px,4vw,49px);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:12px 0 0;color:var(--navy)}.section-intro{max-width:400px;color:var(--muted);font-size:13px;line-height:1.8}.textlink{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);border-bottom:1px solid var(--gold);padding-bottom:7px;white-space:nowrap}
-.story{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}.story-image{position:relative}.story-image img{display:block;width:100%;height:490px;object-fit:cover}.image-caption{position:absolute;bottom:-20px;right:-20px;background:var(--gold);padding:22px 25px;max-width:220px;color:var(--navy);font-family:Georgia,serif;font-size:19px;line-height:1.25}.story-copy h2{font-family:Georgia,serif;font-weight:500;font-size:43px;line-height:1.12;letter-spacing:-.03em;margin:14px 0 20px}.story-copy p{font-size:14px;line-height:1.9;color:var(--muted)}.principles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}.principle{border-top:1px solid var(--line);padding-top:13px}.principle b{font-family:Georgia,serif;font-size:17px;font-weight:500}.principle small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.programs{background:var(--navy);color:#fff}.programs .section-title{color:#fff}.programs .section-intro{color:#c3d0df}.program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.program{position:relative;min-height:350px;overflow:hidden;background:#183f69}.program img{width:100%;height:350px;object-fit:cover;opacity:.76;transition:.5s}.program:hover img{transform:scale(1.05);opacity:.9}.program:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(2,19,39,.9))}.program-copy{position:absolute;z-index:2;left:25px;right:25px;bottom:25px}.program-copy small{font-size:9px;letter-spacing:.2em;color:#f2ca58;font-weight:800}.program-copy h3{font-family:Georgia,serif;font-size:27px;font-weight:500;margin:8px 0}.program-copy p{font-size:12px;line-height:1.65;color:#d9e3ed;margin:0}
-.news-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}.news-card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}.news-card img{width:100%;height:190px;object-fit:cover;display:block;background:#edf2f7}.news-card:first-child img{height:245px}.news-content{padding:20px;display:flex;flex-direction:column;flex:1}.news-content small{font-size:9px;letter-spacing:.15em;color:#9a7720;font-weight:850;text-transform:uppercase}.news-content h3{font-family:Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:10px 0}.news-content p{font-size:12px;line-height:1.7;color:var(--muted);flex:1;margin:0 0 14px}.news-content .textlink{align-self:flex-start}
-.admissions{background:#f1f4f7}.admission-box{display:grid;grid-template-columns:1fr 1fr;background:#fff}.admission-photo{min-height:400px;background:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1100&q=85') center/cover}.admission-copy{padding:60px}.admission-copy h2{font-family:Georgia,serif;font-size:42px;font-weight:500;line-height:1.12;margin:12px 0 18px}.admission-copy p{color:var(--muted);font-size:13px;line-height:1.8}.admission-copy ul{padding:0;list-style:none;margin:23px 0}.admission-copy li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.admission-copy li:before{content:"—";color:var(--gold);font-weight:900;margin-right:10px}
-.gallery-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:200px 200px;gap:13px}.gallery-grid img{width:100%;height:100%;object-fit:cover}.gallery-grid img:first-child{grid-row:span 2}
-.quote{padding:75px 0;background:#e8edf2;text-align:center}.quote blockquote{max-width:850px;margin:0 auto;font-family:Georgia,serif;font-size:clamp(27px,3.4vw,42px);line-height:1.25;color:var(--navy)}.quote small{display:block;margin-top:22px;color:#7a8795;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-footer{background:#061f3d;color:#dbe5ef;padding:60px 0 22px}.footergrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}.footerbrand{font-family:Georgia,serif;font-size:23px;color:#fff;line-height:1.25}.footergrid p,.footergrid a{font-size:12px;color:#b6c6d7;line-height:1.9}.footergrid h4{font-size:10px;letter-spacing:.18em;color:#f0c64e;text-transform:uppercase}.footergrid ul{padding:0;list-style:none}.footergrid li{margin:8px 0}.copyright{border-top:1px solid #ffffff20;margin-top:40px;padding-top:18px;color:#91a6bb;font-size:10px;display:flex;justify-content:space-between;gap:10px}
-@media(max-width:900px){.navlinks{gap:13px;font-size:10px}.brand{min-width:210px}.story{gap:35px}.story-copy h2{font-size:35px}.admission-copy{padding:40px}.stripitem{padding:20px 13px}}
-@media(max-width:700px){.container{width:calc(100% - 34px)}.announcement .container{justify-content:center;font-size:10px}.announcement .right{display:none}.nav{height:70px}.brandtext strong{font-size:10px}.brandtext small{font-size:8px}.mark{width:42px;height:42px;font-size:15px}.hamb{display:block}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:20px 25px 25px;box-shadow:0 15px 22px #071e3b20;flex-direction:column;align-items:stretch;font-size:13px}.navlinks.open{display:flex}.navlinks .portal{display:inline-block;text-align:center}.lang{align-self:flex-start}.hero{min-height:620px;background-position:57% center}.hero-content{padding:75px 0 95px}.hero h1{font-size:45px}.hero p{font-size:14px}.hero-note{display:none}.stripgrid{grid-template-columns:1fr 1fr}.stripitem{padding:17px 12px;border-bottom:1px solid #e4e0d7}.stripitem b{font-size:15px}.stripitem small{font-size:10px}section{padding:70px 0}.section-top{display:block;margin-bottom:28px}.section-intro{margin-top:14px}.story{grid-template-columns:1fr;gap:45px}.story-image img{height:330px}.image-caption{right:0;bottom:-22px;font-size:16px;padding:16px}.story-copy h2{font-size:36px}.program-grid{grid-template-columns:1fr}.program,.program img{height:300px;min-height:300px}.news-grid{grid-template-columns:1fr}.news-card:first-child img,.news-card img{height:210px}.admission-box{grid-template-columns:1fr}.admission-photo{min-height:260px}.admission-copy{padding:30px 24px}.admission-copy h2{font-size:35px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:150px 130px 130px}.gallery-grid img:first-child{grid-row:span 2}.footergrid{grid-template-columns:1fr;gap:20px}.copyright{display:block;line-height:1.8}}
+:root{
+  --ink:#102b1f;
+  --navy:#006937;       /* Xanh chủ đạo De La Salle */
+  --navy-dark:#004d28;  /* Xanh đậm Lasallian */
+  --blue:#008c4a;       /* Xanh nhấn */
+  --gold:#efc65c;       /* Vàng kim sang trọng */
+  --cream:#f6f7f3;      /* Nền kem dịu mắt */
+  --muted:#5c6b63;
+  --line:#dce3df;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Be Vietnam Pro",Inter,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1220px,calc(100% - 56px));margin:auto}
+
+.announcement{background:var(--navy-dark);color:#e1eee7;font-size:11px;letter-spacing:.06em}
+.announcement .container{display:flex;justify-content:space-between;align-items:center;padding:9px 0;gap:14px}
+.announcement a{color:var(--gold);font-weight:700}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;border:3px solid var(--gold);font-weight:900;font-size:16px;letter-spacing:-1px;overflow:hidden;flex-shrink:0}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
+.brandtext strong{display:block;font-size:12px;letter-spacing:.05em;line-height:1.35;color:var(--navy-dark)}
+.brandtext small{display:block;font-size:9px;letter-spacing:.17em;color:var(--muted);margin-top:3px}
+.navlinks{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:700;color:#274435}
+.navlinks a{transition:.2s}
+.navlinks a:hover{color:var(--navy)}
+.navlinks .portal{padding:10px 15px;background:var(--navy);color:#fff;border-radius:4px;letter-spacing:.04em}
+.navlinks .portal:hover{background:var(--navy-dark)}
+.hamb{display:none;background:none;border:0;font-size:24px;color:var(--navy)}
+
+/* Dropdown chọn ngôn ngữ */
+.lang-dd{position:relative;display:inline-block}
+.lang-dd-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:var(--cream);color:var(--navy-dark);border:1px solid var(--line);border-radius:5px;font-size:12px;font-weight:700;transition:.2s}
+.lang-dd-btn:hover{border-color:var(--navy);background:#fff}
+.lang-dd-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:150px;background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:6px;box-shadow:0 12px 28px rgba(0,77,40,.14);z-index:99;padding:5px 0}
+.lang-dd.open .lang-dd-menu{display:block}
+.lang-dd-item{width:100%;display:flex;align-items:center;gap:8px;padding:9px 14px;background:none;border:0;color:var(--ink);font-size:12.5px;font-weight:600;text-align:left}
+.lang-dd-item:hover{background:var(--cream);color:var(--navy)}
+.lang-dd-item.active{background:#e9f4ee;color:var(--navy-dark);font-weight:700}
+
+/* Hero */
+.hero{min-height:640px;position:relative;display:flex;align-items:center;background:var(--navy-dark) url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2200&q=90') center 43%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,52,27,.92) 0%,rgba(0,77,40,.72) 45%,rgba(0,77,40,.15) 100%)}
+.hero-content{position:relative;color:#fff;padding:92px 0 112px;max-width:700px}
+.overline{font-size:10px;letter-spacing:.25em;font-weight:800;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:"Lora",Georgia,serif;font-weight:500;font-size:clamp(42px,5.3vw,70px);line-height:1.06;letter-spacing:-.03em;margin:22px 0 20px}
+.hero p{font-size:16px;line-height:1.8;color:#e3efe8;max-width:560px}
+.hero-actions{display:flex;gap:13px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;background:var(--gold);color:#142d1f;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold);border-radius:3px;transition:.2s}
+.button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.button.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.hero-note{position:absolute;right:24px;bottom:32px;color:rgba(255,255,255,.75);font-size:10px;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl}
+
+/* Intro strip */
+.introstrip{background:var(--cream);border-bottom:1px solid var(--line)}
+.stripgrid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stripitem{padding:24px 22px;border-right:1px solid var(--line);display:flex;gap:13px;align-items:flex-start}
+.stripitem:first-child{border-left:1px solid var(--line)}
+.stripitem .num{font-family:"Lora",Georgia,serif;font-size:24px;color:var(--navy)}
+.stripitem b{display:block;font-family:"Lora",Georgia,serif;font-size:17px;font-weight:500;color:var(--navy-dark)}
+.stripitem small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:4px}
+
+section{padding:96px 0}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.eyebrow{color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.section-title{font-family:"Lora",Georgia,serif;font-size:clamp(32px,3.8vw,46px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:12px 0 0;color:var(--navy-dark)}
+.section-intro{max-width:410px;color:var(--muted);font-size:13.5px;line-height:1.8}
+.textlink{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:6px;white-space:nowrap}
+
+/* About + Vision + Mission + 10 Core Values */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.story-image{position:relative}
+.story-image img{display:block;width:100%;height:480px;object-fit:cover;border-radius:4px}
+.image-caption{position:absolute;bottom:-18px;right:-18px;background:var(--gold);padding:20px 24px;max-width:225px;color:var(--navy-dark);font-family:"Lora",Georgia,serif;font-size:18px;line-height:1.3;border-radius:3px;box-shadow:0 12px 28px rgba(0,52,27,.16)}
+.story-copy h2{font-family:"Lora",Georgia,serif;font-weight:500;font-size:40px;line-height:1.15;letter-spacing:-.025em;margin:12px 0 18px;color:var(--navy-dark)}
+.story-copy p{font-size:14.5px;line-height:1.85;color:var(--muted);margin:0 0 14px}
+.story-quote{margin:18px 0 22px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--cream);font-family:"Lora",Georgia,serif;font-style:italic;font-size:15px;color:var(--navy-dark);border-radius:0 4px 4px 0}
+
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px}
+.vm-card{background:var(--cream);padding:38px 34px;border-top:4px solid var(--navy);border-radius:4px;transition:.25s ease}
+.vm-card.mission{border-top-color:var(--gold);background:var(--navy);color:#fff}
+.vm-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,77,40,.12)}
+.vm-label{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vm-card.mission .vm-label{color:var(--gold)}
+.vm-card h3{font-family:"Lora",Georgia,serif;font-size:28px;font-weight:500;margin:0 0 12px;color:var(--navy-dark)}
+.vm-card.mission h3{color:#fff}
+.vm-card p{font-size:14.5px;line-height:1.85;color:var(--muted);margin:0}
+.vm-card.mission p{color:#e2efe8}
+
+/* 10 Core Values */
+.cv-section{margin-top:60px;padding-top:48px;border-top:1px solid var(--line)}
+.cv-head{text-align:center;max-width:660px;margin:0 auto 32px}
+.cv-head h3{font-family:"Lora",Georgia,serif;font-size:34px;font-weight:500;color:var(--navy-dark);margin:10px 0 8px}
+.cv-head p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.7}
+.cv-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cv-card{background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--gold);padding:20px 16px;border-radius:4px;cursor:pointer;transition:.2s ease;text-align:left}
+.cv-card:hover,.cv-card.active{background:#f2f8f4;border-color:var(--navy);border-bottom-color:var(--navy);transform:translateY(-2px)}
+.cv-num{font-family:"Lora",Georgia,serif;font-size:22px;color:var(--gold);display:block;margin-bottom:6px;font-weight:700}
+.cv-card h4{font-family:"Lora",Georgia,serif;font-size:15.5px;font-weight:600;color:var(--navy-dark);margin:0 0 4px;line-height:1.3}
+.cv-sub{font-size:11px;color:var(--muted);font-style:italic}
+.cv-detail-box{margin-top:18px;padding:20px 24px;background:var(--cream);border-left:4px solid var(--navy);border-radius:4px;font-size:14px;line-height:1.8;color:var(--ink)}
+.cv-detail-box b{color:var(--navy-dark);font-family:"Lora",Georgia,serif;font-size:17px}
+
+/* Programs */
+.programs{background:var(--navy-dark);color:#fff}
+.programs .eyebrow{color:var(--gold)}
+.programs .section-title{color:#fff}
+.programs .section-intro{color:#cfe0d7}
+.program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.program{position:relative;min-height:350px;overflow:hidden;background:#0a3b22;border-radius:4px}
+.program img{width:100%;height:350px;object-fit:cover;opacity:.76;transition:.5s}
+.program:hover img{transform:scale(1.05);opacity:.92}
+.program:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,38,19,.92))}
+.program-copy{position:absolute;z-index:2;left:24px;right:24px;bottom:24px}
+.program-copy small{font-size:9px;letter-spacing:.2em;color:var(--gold);font-weight:800}
+.program-copy h3{font-family:"Lora",Georgia,serif;font-size:26px;font-weight:500;margin:8px 0}
+.program-copy p{font-size:12.5px;line-height:1.65;color:#dbe9e1;margin:0}
+
+/* News */
+.news-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.news-card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;border-radius:4px;overflow:hidden}
+.news-card img{width:100%;height:195px;object-fit:cover;display:block;background:#eef2ef}
+.news-card:first-child img{height:245px}
+.news-content{padding:20px;display:flex;flex-direction:column;flex:1}
+.news-content small{font-size:9px;letter-spacing:.15em;color:var(--navy);font-weight:800;text-transform:uppercase}
+.news-content h3{font-family:"Lora",Georgia,serif;font-weight:500;font-size:21px;line-height:1.3;margin:10px 0;color:var(--navy-dark)}
+.news-content p{font-size:12.5px;line-height:1.7;color:var(--muted);flex:1;margin:0 0 14px}
+.news-content .textlink{align-self:flex-start}
+
+/* Admissions */
+.admissions{background:var(--cream)}
+.admission-box{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 12px 30px rgba(0,77,40,.06)}
+.admission-photo{min-height:400px;background:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1100&q=85') center/cover}
+.admission-copy{padding:56px}
+.admission-copy h2{font-family:"Lora",Georgia,serif;font-size:40px;font-weight:500;line-height:1.15;margin:12px 0 16px;color:var(--navy-dark)}
+.admission-copy p{color:var(--muted);font-size:13.5px;line-height:1.8}
+.admission-copy ul{padding:0;list-style:none;margin:22px 0}
+.admission-copy li{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.admission-copy li:before{content:"—";color:var(--gold);font-weight:900;margin-right:10px}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:200px 200px;gap:13px}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.gallery-grid img:first-child{grid-row:span 2}
+
+/* Quote & Footer */
+.quote{padding:76px 0;background:#e9f1ec;text-align:center}
+.quote blockquote{max-width:860px;margin:0 auto;font-family:"Lora",Georgia,serif;font-size:clamp(26px,3.2vw,40px);line-height:1.3;color:var(--navy-dark)}
+.quote small{display:block;margin-top:20px;color:var(--navy);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+
+footer{background:#00331a;color:#dbe9e1;padding:60px 0 22px}
+.footergrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}
+.footerbrand{font-family:"Lora",Georgia,serif;font-size:23px;color:#fff;line-height:1.3}
+.footergrid p,.footergrid a{font-size:12.5px;color:#bed2c6;line-height:1.9}
+.footergrid a:hover{color:var(--gold)}
+.footergrid h4{font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.footergrid ul{padding:0;list-style:none}
+.footergrid li{margin:8px 0}
+.copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:18px;color:#93b0a0;font-size:10.5px;display:flex;justify-content:space-between;gap:10px}
+
+@media(max-width:1024px){
+  .cv-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .navlinks{gap:12px;font-size:11px}
+  .story{gap:36px}
+  .story-copy h2{font-size:34px}
+  .vm-grid{grid-template-columns:1fr}
+  .admission-copy{padding:38px}
+}
+@media(max-width:720px){
+  .container{width:calc(100% - 34px)}
+  .announcement .container{justify-content:center;font-size:10px}
+  .announcement .right{display:none}
+  .nav{height:70px}
+  .mark{width:42px;height:42px;font-size:14px}
+  .hamb{display:block}
+  .navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:20px 24px 24px;box-shadow:0 15px 25px rgba(0,51,26,.16);flex-direction:column;align-items:stretch;font-size:13.5px}
+  .navlinks.open{display:flex}
+  .navlinks .portal{display:inline-block;text-align:center}
+  .lang-dd{align-self:flex-start}
+  .hero{min-height:600px}
+  .hero-content{padding:72px 0 90px}
+  .hero h1{font-size:42px}
+  .hero-note{display:none}
+  .stripgrid{grid-template-columns:1fr 1fr}
+  section{padding:68px 0}
+  .section-top{display:block;margin-bottom:26px}
+  .section-intro{margin-top:12px}
+  .story{grid-template-columns:1fr;gap:42px}
+  .story-image img{height:320px}
+  .image-caption{right:0;bottom:-18px;font-size:15px;padding:14px 16px}
+  .program-grid,.news-grid,.admission-box,.footergrid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:150px 130px 130px}
+  .copyright{display:block;line-height:1.8}
+}
 </style>
 </head>
 <body>
-<div class="announcement"><div class="container"><span>TRƯỜNG THCS &amp; THPT TRƯƠNG VĨNH KÝ · ĐỨC LẬP</span><span class="right">✉ info@tvkduclap.edu.vn  ☎ 0261 3 620 999  <a href="admin.html">QUẢN TRỊ ↗</a></span></div></div>
-<header><nav class="container nav"><a class="brand" href="#"><span class="mark">TVK</span><span class="brandtext"><strong>TRƯỜNG THCS &amp; THPT<br>TRƯƠNG VĨNH KÝ – ĐỨC LẬP</strong><small>KNOWLEDGE · DIGNITY · SERVICE</small></span></a><button class="hamb" onclick="document.querySelector('.navlinks').classList.toggle('open')" aria-label="Open navigation">☰</button><div class="navlinks"><a href="#home" data-key="home">Trang chủ</a><a href="#about" data-key="about">Giới thiệu</a><a href="#programs" data-key="programs">Chương trình</a><a href="#news" data-key="news">Tin tức</a><a href="library.html" data-key="library">Thư viện</a><a href="do-assignment.html" data-key="assignments">Bài tập</a><a href="#admissions" data-key="admissions">Tuyển sinh</a><a href="#contact" data-key="contact">Liên hệ</a><a class="portal" href="admin.html">ADMIN ↗</a><button class="lang" onclick="toggleLang()" id="lang">ENGLISH</button></div></nav></header>
+
+<div class="announcement">
+  <div class="container">
+    <span>TRƯỜNG THCS &amp; THPT TRƯƠNG VĨNH KÝ · ĐỨC LẬP, LÂM ĐỒNG</span>
+    <span class="right">✉ tvkduclap@gmail.com &nbsp; ☎ 085.710.1048 &nbsp; <a href="admin.html">QUẢN TRỊ ↗</a></span>
+  </div>
+</div>
+
+<header>
+  <nav class="container nav">
+    <a class="brand" href="#">
+      <span class="mark" id="site-logo">TVK</span>
+      <span class="brandtext">
+        <strong>TRƯỜNG THCS &amp; THPT<br>TRƯƠNG VĨNH KÝ – ĐỨC LẬP</strong>
+        <small>KNOWLEDGE · DIGNITY · SERVICE</small>
+      </span>
+    </a>
+    <button class="hamb" onclick="document.querySelector('.navlinks').classList.toggle('open')" aria-label="Open navigation">☰</button>
+    <div class="navlinks">
+      <a href="#home" data-key="home">Trang chủ</a>
+      <a href="#about" data-key="about">Giới thiệu</a>
+      <a href="#programs" data-key="programs">Chương trình</a>
+      <a href="#news" data-key="news">Tin tức</a>
+      <a href="library.html" data-key="library">Thư viện</a>
+      <a href="do-assignment.html" data-key="assignments">Bài tập</a>
+      <a href="#admissions" data-key="admissions">Tuyển sinh</a>
+      <a href="#contact" data-key="contact">Liên hệ</a>
+      <a class="portal" href="admin.html">ADMIN ↗</a>
+      <div class="lang-dd" id="lang-dd">
+        <button type="button" class="lang-dd-btn" onclick="toggleLangMenu(event)">
+          <span id="lang-current">🇻🇳 VI</span> ▾
+        </button>
+        <div class="lang-dd-menu">
+          <button type="button" class="lang-dd-item active" id="lang-opt-vi" onclick="chonNgonNgu('vi')">🇻🇳 Tiếng Việt</button>
+          <button type="button" class="lang-dd-item" id="lang-opt-en" onclick="chonNgonNgu('en')">🇬🇧 English</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
 <main>
-<section class="hero" id="home"><div class="container"><div class="hero-content"><div class="overline" data-key="eyebrow">A COMMUNITY OF LEARNING, A CULTURE OF CARE</div><h1 data-key="hero">Nurturing minds.<br>Forming hearts.<br>Serving the world.</h1><p data-key="intro">At Truong Vinh Ky School, every learner is known, valued and encouraged to grow — in knowledge, character and a commitment to the common good.</p><div class="hero-actions"><a class="button" href="#about" data-key="discover">DISCOVER TVK →</a><a class="button outline" href="#admissions" data-key="apply">ADMISSIONS 2027–2028 ↗</a></div></div></div><div class="hero-note">EDUCATION · COMMUNITY · HOPE</div></section>
-<div class="introstrip"><div class="container stripgrid"><div class="stripitem"><span class="num">01</span><div><b data-key="v1">Human dignity</b><small data-key="v1d">Every person matters. Every voice is valued.</small></div></div><div class="stripitem"><span class="num">02</span><div><b data-key="v2">Academic excellence</b><small data-key="v2d">Curiosity, creativity and lifelong learning.</small></div></div><div class="stripitem"><span class="num">03</span><div><b data-key="v3">Faith in action</b><small data-key="v3d">Values lived through everyday choices.</small></div></div><div class="stripitem"><span class="num">04</span><div><b data-key="v4">Service to others</b><small data-key="v4d">Learning to make a meaningful difference.</small></div></div></div></div>
-<section id="about"><div class="container story"><div class="story-image"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1100&q=85" alt="Students learning together"><div class="image-caption" data-key="caption">A place to belong.<br>A place to become.</div></div><div class="story-copy"><div class="eyebrow" data-key="aboutK">WHO WE ARE</div><h2 data-key="aboutH">Education that sees the whole person.</h2><p data-key="aboutP">Truong Vinh Ky School is committed to an education that develops the whole person. We bring together strong learning, human values, care for each learner and service to the wider community.</p><p data-key="aboutP2">Inspired by the Lasallian educational tradition, we believe that education is built through relationships, presence, encouragement and shared responsibility.</p><div class="principles"><div class="principle"><b data-key="p1">A welcoming community</b><small data-key="p1d">Belonging, respect and inclusion.</small></div><div class="principle"><b data-key="p2">Learning with purpose</b><small data-key="p2d">Knowledge connected to real life.</small></div><div class="principle"><b data-key="p3">Care for each learner</b><small data-key="p3d">Guidance, support and opportunity.</small></div><div class="principle"><b data-key="p4">A spirit of service</b><small data-key="p4d">Growing through giving to others.</small></div></div><a class="textlink" href="#" data-key="moreAbout">OUR STORY &amp; MISSION →</a></div></div></section>
-<section class="programs" id="programs"><div class="container"><div class="section-top"><div><div class="eyebrow" data-key="programK">LEARNING BEYOND THE CLASSROOM</div><h2 class="section-title" data-key="programH">Discover what makes TVK.</h2></div><p class="section-intro" data-key="programP">An education shaped by curiosity, creativity, culture and compassion — preparing young people to contribute with confidence.</p></div><div class="program-grid"><article class="program"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" alt="Classroom learning"><div class="program-copy"><small>01 / ACADEMICS</small><h3 data-key="pr1">Learning &amp; discovery</h3><p data-key="pr1d">Building knowledge, critical thinking and a love of learning.</p></div></article><article class="program"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85" alt="Community service"><div class="program-copy"><small>02 / COMMUNITY</small><h3 data-key="pr2">Service &amp; solidarity</h3><p data-key="pr2d">Learning to stand with others and serve the common good.</p></div></article><article class="program"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85" alt="Student life"><div class="program-copy"><small>03 / STUDENT LIFE</small><h3 data-key="pr3">Culture &amp; wellbeing</h3><p data-key="pr3d">Celebrating identity, friendship, creativity and healthy living.</p></div></article></div></div></section>
-<section id="news"><div class="container"><div class="section-top"><div><div class="eyebrow" data-key="newsK">THE LATEST FROM TVK</div><h2 class="section-title" data-key="newsH">Stories that bring us together.</h2></div><a class="textlink" href="news.html" data-key="allNews">ALL NEWS &amp; EVENTS →</a></div><div class="news-grid" id="home-news-grid"><article class="news-card"><img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=85" alt="School event"><div class="news-content"><small>COMMUNITY · 2026</small><h3 data-key="n1">Learning to care: students in action for their community</h3><p data-key="n1d">Discover how students turn compassion into meaningful action through shared projects and service.</p><a class="textlink" href="news.html" data-key="read">READ STORY →</a></div></article><article class="news-card"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=85" alt="Learning"><div class="news-content"><small>ACADEMICS · 2026</small><h3 data-key="n2">Curiosity, confidence and a love of learning</h3><p data-key="n2d">Inside the classrooms and learning experiences that help students thrive.</p><a class="textlink" href="news.html" data-key="read">READ STORY →</a></div></article><article class="news-card"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=85" alt="School campus"><div class="news-content"><small>SCHOOL LIFE · 2026</small><h3 data-key="n3">A school community where everyone belongs</h3><p data-key="n3d">Meet the people and shared values that make the TVK community special.</p><a class="textlink" href="news.html" data-key="read">READ STORY →</a></div></article></div></div></section>
-<section class="admissions" id="admissions"><div class="container admission-box"><div class="admission-photo"></div><div class="admission-copy"><div class="eyebrow" data-key="admK">ADMISSIONS · 2027–2028</div><h2 data-key="admH">Your journey starts here.</h2><p data-key="admP">Join a caring learning community where young people are encouraged to discover their strengths, build lasting friendships and prepare for the future.</p><ul><li data-key="a1">A supportive environment for every learner</li><li data-key="a2">Learning, character and personal growth</li><li data-key="a3">A partnership between school and family</li></ul><a class="button" href="#" data-key="admBtn">EXPLORE ADMISSIONS →</a></div></div></section>
-<section><div class="container"><div class="section-top"><div><div class="eyebrow" data-key="galleryK">LIFE AT TRUONG VINH KY</div><h2 class="section-title" data-key="galleryH">Moments of learning. Memories for life.</h2></div><a class="textlink" href="library.html" data-key="galleryAll">EXPLORE LIBRARY →</a></div><div class="gallery-grid"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85" alt="Campus"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=85" alt="Classroom"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=85" alt="Community"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=85" alt="Students"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=85" alt="Learning"></div></div></section>
-<div class="quote"><div class="container"><blockquote data-key="quote">“Together, we build a community where every person is valued, every talent is nurtured, and every act of service gives hope.”</blockquote><small>TRUONG VINH KY SCHOOL · EDUCATION FOR THE COMMON GOOD</small></div></div>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="overline" data-key="eyebrow">CỘNG ĐỒNG HỌC TẬP · VĂN HÓA QUAN TÂM</div>
+        <h1 data-key="hero">Nuôi dưỡng trí tuệ.<br>Hình thành nhân cách.<br>Phục vụ cuộc đời.</h1>
+        <p data-key="intro">Tại Trường Trương Vĩnh Ký, mỗi học sinh được quan tâm, trân trọng và khích lệ phát triển — trong tri thức, nhân cách và cam kết đóng góp cho lợi ích chung.</p>
+        <div class="hero-actions">
+          <a class="button" href="#about" data-key="discover">KHÁM PHÁ TVK →</a>
+          <a class="button outline" href="#admissions" data-key="apply">TUYỂN SINH 2027–2028 ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-note">EDUCATION · COMMUNITY · HOPE</div>
+  </section>
+
+  <div class="introstrip">
+    <div class="container stripgrid">
+      <div class="stripitem"><span class="num">01</span><div><b data-key="v1">Lòng hiếu khách</b><small data-key="v1d">Đón tiếp niềm nở, chia sẻ tận tình.</small></div></div>
+      <div class="stripitem"><span class="num">02</span><div><b data-key="v2">Lòng biết ơn</b><small data-key="v2d">Trân trọng giá trị sống và công ơn dưỡng dục.</small></div></div>
+      <div class="stripitem"><span class="num">03</span><div><b data-key="v3">Sự chính trực</b><small data-key="v3d">Trung thực và nhất quán giữa lời nói, hành động.</small></div></div>
+      <div class="stripitem"><span class="num">04</span><div><b data-key="v4">Tinh thần phục vụ</b><small data-key="v4d">Yêu thương và phục vụ lợi ích chung.</small></div></div>
+    </div>
+  </div>
+
+  <!-- GIỚI THIỆU · TẦM NHÌN · SỨ MẠNG · 10 GIÁ TRỊ CỐT LÕI -->
+  <section id="about">
+    <div class="container">
+      <div class="story">
+        <div class="story-image">
+          <img id="about-img" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1100&q=85" alt="Trường THCS-THPT Trương Vĩnh Ký">
+          <div class="image-caption" data-key="caption">Nơi thuộc về.<br>Nơi trưởng thành.</div>
+        </div>
+        <div class="story-copy">
+          <div class="eyebrow" data-key="aboutK">VỀ CHÚNG TÔI · TỪ NĂM 2018</div>
+          <h2 data-key="aboutH">Nền giáo dục nhìn nhận con người toàn diện.</h2>
+          <p data-key="aboutP">Trường THCS – THPT Trương Vĩnh Ký khởi nguồn từ tâm huyết của những người thầy dành trọn cuộc đời cho sự nghiệp giáo dục, đặc biệt là nâng đỡ học sinh nghèo, hướng tới phát triển toàn diện con người.</p>
+          <div class="story-quote" data-key="socrates">“Giáo dục không phải là lấp đầy một chiếc bình, mà là thắp lên một ngọn lửa.” — Socrates</div>
+          <p data-key="aboutP2">Tại đây, mỗi học sinh đều được đồng hành từng ngày để vững vàng về tri thức, giàu lòng nhân ái, biết yêu thương những người có hoàn cảnh khó khăn và sống có trách nhiệm với gia đình, cộng đồng.</p>
+        </div>
+      </div>
+
+      <div class="vm-grid">
+        <article class="vm-card vision">
+          <span class="vm-label">◈ <span data-key="visionK">TẦM NHÌN (VISION)</span></span>
+          <h3 data-key="visionH">Tầm nhìn của chúng tôi</h3>
+          <p data-key="visionP">Nhà trường lấy người học làm trung tâm, giúp học sinh trở nên một con người toàn diện, giao tiếp tốt với mọi người qua ngôn ngữ và công nghệ, trở nên một người phục vụ xã hội đặc biệt là người nghèo và những người bị gạt ra ngoài lề xã hội.</p>
+        </article>
+        <article class="vm-card mission">
+          <span class="vm-label">◈ <span data-key="missionK">SỨ MẠNG (MISSION)</span></span>
+          <h3 data-key="missionH">Sứ mạng của chúng tôi</h3>
+          <p data-key="missionP">Đào tạo học sinh tự tin vào khả năng của bản thân và trở thành người có lòng thương cảm với những người có hoàn cảnh bất hạnh.</p>
+        </article>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-head">
+          <div class="eyebrow" data-key="cvK">NỀN TẢNG ĐỊNH HƯỚNG</div>
+          <h3 data-key="cvH">10 Giá Trị Cốt Lõi</h3>
+          <p data-key="cvSub">Bấm vào từng giá trị để xem mô tả chi tiết.</p>
+        </div>
+        <div class="cv-grid" id="cv-grid"></div>
+        <div class="cv-detail-box" id="cv-detail-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs" id="programs">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow" data-key="programK">HỌC TẬP VƯỢT RA NGOÀI LỚP HỌC</div>
+          <h2 class="section-title" data-key="programH">Khám phá những giá trị làm nên TVK.</h2>
+        </div>
+        <p class="section-intro" data-key="programP">Nền giáo dục được định hình bởi sự tò mò, sáng tạo, văn hóa và lòng trắc ẩn — chuẩn bị cho người trẻ tự tin đóng góp cho xã hội.</p>
+      </div>
+      <div class="program-grid">
+        <article class="program">
+          <img id="prog-img-1" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" alt="Classroom learning">
+          <div class="program-copy"><small>01 / ACADEMICS</small><h3 data-key="pr1">Học tập &amp; khám phá</h3><p data-key="pr1d">Xây dựng tri thức, tư duy phản biện và niềm vui học tập.</p></div>
+        </article>
+        <article class="program">
+          <img id="prog-img-2" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85" alt="Community service">
+          <div class="program-copy"><small>02 / COMMUNITY</small><h3 data-key="pr2">Phục vụ &amp; liên đới</h3><p data-key="pr2d">Học cách đồng hành và phục vụ lợi ích chung.</p></div>
+        </article>
+        <article class="program">
+          <img id="prog-img-3" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85" alt="Student life">
+          <div class="program-copy"><small>03 / STUDENT LIFE</small><h3 data-key="pr3">Văn hóa &amp; sức khỏe</h3><p data-key="pr3d">Trân trọng bản sắc, tình bạn, sáng tạo và lối sống lành mạnh.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow" data-key="newsK">NHỮNG CÂU CHUYỆN MỚI NHẤT TỪ TVK</div>
+          <h2 class="section-title" data-key="newsH">Những câu chuyện kết nối chúng ta.</h2>
+        </div>
+        <a class="textlink" href="news.html" data-key="allNews">TẤT CẢ TIN TỨC &amp; SỰ KIỆN →</a>
+      </div>
+      <div class="news-grid" id="home-news-grid"></div>
+    </div>
+  </section>
+
+  <section class="admissions" id="admissions">
+    <div class="container admission-box">
+      <div class="admission-photo" id="adm-img"></div>
+      <div class="admission-copy">
+        <div class="eyebrow" data-key="admK">TUYỂN SINH · 2027–2028</div>
+        <h2 data-key="admH">Hành trình của bạn bắt đầu từ đây.</h2>
+        <p data-key="admP">Hãy gia nhập cộng đồng học tập đầy quan tâm, nơi người trẻ được khích lệ khám phá thế mạnh, xây dựng tình bạn và chuẩn bị cho tương lai.</p>
+        <ul>
+          <li data-key="a1">Môi trường nâng đỡ mọi học sinh</li>
+          <li data-key="a2">Học tập, nhân cách và phát triển bản thân</li>
+          <li data-key="a3">Sự đồng hành giữa gia đình và nhà trường</li>
+        </ul>
+        <a class="button" href="#contact" data-key="admBtn">TÌM HIỂU TUYỂN SINH →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow" data-key="galleryK">CUỘC SỐNG TẠI TRƯỜNG TRƯƠNG VĨNH KÝ</div>
+          <h2 class="section-title" data-key="galleryH">Khoảnh khắc học tập. Kỷ niệm suốt đời.</h2>
+        </div>
+        <a class="textlink" href="library.html" data-key="galleryAll">KHÁM PHÁ THƯ VIỆN →</a>
+      </div>
+      <div class="gallery-grid">
+        <img id="gal-img-1" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85" alt="Campus">
+        <img id="gal-img-2" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=85" alt="Classroom">
+        <img id="gal-img-3" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=85" alt="Community">
+        <img id="gal-img-4" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=85" alt="Students">
+        <img id="gal-img-5" src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=85" alt="Learning">
+      </div>
+    </div>
+  </section>
+
+  <div class="quote">
+    <div class="container">
+      <blockquote data-key="quote">“Cùng nhau xây dựng cộng đồng nơi mỗi người được trân trọng, mỗi tài năng được nuôi dưỡng và mỗi hành động phục vụ đều trao đi hy vọng.”</blockquote>
+      <small>TRUONG VINH KY SCHOOL · EDUCATION FOR THE COMMON GOOD</small>
+    </div>
+  </div>
 </main>
-<footer id="contact"><div class="container"><div class="footergrid"><div><div class="footerbrand">TRUONG VINH KY<br>SCHOOL · ĐỨC LẬP</div><p data-key="footerDesc">Educating for fuller human development and for the service of the community.</p><p>Đức Lập, Lâm Đồng, Việt Nam<br>info@tvkduclap.edu.vn<br>0261 3 620 999</p></div><div><h4 data-key="quick">EXPLORE</h4><ul><li><a href="#about" data-key="about">About TVK</a></li><li><a href="#programs" data-key="programs">Learning &amp; programmes</a></li><li><a href="news.html" data-key="news">News &amp; events</a></li><li><a href="library.html" data-key="library">Library</a></li><li><a href="do-assignment.html" data-key="assignments">Assignments</a></li><li><a href="#admissions" data-key="admissions">Admissions</a></li></ul></div><div><h4>CONNECT</h4><ul><li><a href="admin.html">TVK Admin Portal ↗</a></li><li><a href="assignments.html">Teacher Assignments ↗</a></li><li><a href="library.html">TVK Digital Library ↗</a></li><li><a href="#">Facebook ↗</a></li><li><a href="#">Get directions ↗</a></li></ul></div></div><div class="copyright"><span>© 2026 TRUONG VINH KY SCHOOL. ALL RIGHTS RESERVED.</span><span>KNOWLEDGE · DIGNITY · SERVICE</span></div></div></footer>
+<footer id="contact">
+  <div class="container">
+    <div class="footergrid">
+      <div>
+        <div class="footerbrand">TRUONG VINH KY<br>SCHOOL · ĐỨC LẬP</div>
+        <p data-key="footerDesc">Giáo dục để phát triển con người toàn diện và phục vụ cộng đồng.</p>
+        <p id="footer-contact-info">
+          Thôn Xuân Phong, xã Đức Lập, tỉnh Lâm Đồng<br>
+          tvkduclap@gmail.com<br>
+          085.710.1048 · 7:00 – 16:30
+        </p>
+      </div>
+      <div>
+        <h4 data-key="quick">KHÁM PHÁ</h4>
+        <ul>
+          <li><a href="#about" data-key="about">Giới thiệu</a></li>
+          <li><a href="#programs" data-key="programs">Chương trình</a></li>
+          <li><a href="news.html" data-key="news">Tin tức</a></li>
+          <li><a href="library.html" data-key="library">Thư viện</a></li>
+          <li><a href="do-assignment.html" data-key="assignments">Bài tập</a></li>
+          <li><a href="#admissions" data-key="admissions">Tuyển sinh</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-key="connect">KẾT NỐI</h4>
+        <ul>
+          <li><a href="admin.html">TVK Admin Portal ↗</a></li>
+          <li><a href="assignments.html">Teacher Assignments ↗</a></li>
+          <li><a href="library.html">TVK Digital Library ↗</a></li>
+          <li><a id="footer-fb" href="#">Facebook ↗</a></li>
+          <li><a id="footer-maps" href="#">Google Maps ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2027 TRUONG VINH KY SCHOOL. ALL RIGHTS RESERVED.</span>
+      <span>KNOWLEDGE · DIGNITY · SERVICE</span>
+    </div>
+  </div>
+</footer>
 
 <script>
-const dict={
-vi:{home:"Trang chủ",about:"Giới thiệu",programs:"Chương trình",news:"Tin tức",library:"Thư viện",assignments:"Bài tập",admissions:"Tuyển sinh",contact:"Liên hệ",eyebrow:"CỘNG ĐỒNG HỌC TẬP · VĂN HÓA QUAN TÂM",hero:"Nuôi dưỡng trí tuệ.<br>Hình thành nhân cách.<br>Phục vụ cuộc đời.",intro:"Tại Trường Trương Vĩnh Ký, mỗi học sinh được quan tâm, trân trọng và khích lệ phát triển — trong tri thức, nhân cách và cam kết đóng góp cho lợi ích chung.",discover:"KHÁM PHÁ TVK →",apply:"TUYỂN SINH 2027–2028 ↗",v1:"Nhân phẩm",v1d:"Mỗi người đều có giá trị và tiếng nói.",v2:"Tri thức",v2d:"Nuôi dưỡng tò mò, sáng tạo và học tập suốt đời.",v3:"Giá trị sống",v3d:"Thể hiện giá trị qua lựa chọn hằng ngày.",v4:"Phục vụ",v4d:"Học cách tạo nên những thay đổi ý nghĩa.",caption:"Nơi thuộc về.<br>Nơi trưởng thành.",aboutK:"CHÚNG TÔI LÀ AI",aboutH:"Nền giáo dục nhìn nhận con người toàn diện.",aboutP:"Trường Trương Vĩnh Ký cam kết xây dựng nền giáo dục phát triển con người toàn diện. Chúng tôi kết hợp chất lượng học tập, các giá trị nhân bản, sự quan tâm đến từng học sinh và tinh thần phục vụ cộng đồng.",aboutP2:"Được truyền cảm hứng từ truyền thống giáo dục Lasallian, chúng tôi tin rằng giáo dục được xây dựng qua các mối tương quan, sự hiện diện, khích lệ và trách nhiệm chung.",p1:"Cộng đồng đón nhận",p1d:"Thuộc về, tôn trọng và hòa nhập.",p2:"Học tập có mục đích",p2d:"Kết nối tri thức với đời sống.",p3:"Quan tâm từng học sinh",p3d:"Định hướng, nâng đỡ và trao cơ hội.",p4:"Tinh thần phục vụ",p4d:"Trưởng thành qua việc trao tặng.",moreAbout:"CÂU CHUYỆN & SỨ MẠNG →",programK:"HỌC TẬP VƯỢT RA NGOÀI LỚP HỌC",programH:"Khám phá những giá trị làm nên TVK.",programP:"Nền giáo dục được định hình bởi sự tò mò, sáng tạo, văn hóa và lòng trắc ẩn — chuẩn bị cho người trẻ tự tin đóng góp cho xã hội.",pr1:"Học tập & khám phá",pr1d:"Xây dựng tri thức, tư duy phản biện và niềm vui học tập.",pr2:"Phục vụ & liên đới",pr2d:"Học cách đồng hành và phục vụ lợi ích chung.",pr3:"Văn hóa & sức khỏe",pr3d:"Trân trọng bản sắc, tình bạn, sáng tạo và lối sống lành mạnh.",newsK:"NHỮNG CÂU CHUYỆN MỚI NHẤT TỪ TVK",newsH:"Những câu chuyện kết nối chúng ta.",allNews:"TẤT CẢ TIN TỨC & SỰ KIỆN →",n1:"Học cách quan tâm: học sinh hành động vì cộng đồng",n1d:"Khám phá cách học sinh biến lòng trắc ẩn thành hành động ý nghĩa qua các dự án chung và hoạt động phục vụ.",n2:"Tò mò, tự tin và niềm vui học tập",n2d:"Khám phá lớp học và những trải nghiệm giúp học sinh phát triển.",n3:"Cộng đồng học đường nơi mọi người đều thuộc về",n3d:"Gặp gỡ những con người và giá trị chung làm nên bản sắc TVK.",read:"ĐỌC CÂU CHUYỆN →",admK:"TUYỂN SINH · 2027–2028",admH:"Hành trình của bạn bắt đầu từ đây.",admP:"Hãy gia nhập cộng đồng học tập đầy quan tâm, nơi người trẻ được khích lệ khám phá thế mạnh, xây dựng tình bạn và chuẩn bị cho tương lai.",a1:"Môi trường nâng đỡ mọi học sinh",a2:"Học tập, nhân cách và phát triển bản thân",a3:"Sự đồng hành giữa gia đình và nhà trường",admBtn:"TÌM HIỂU TUYỂN SINH →",galleryK:"CUỘC SỐNG TẠI TRƯỜNG TRƯƠNG VĨNH KÝ",galleryH:"Khoảnh khắc học tập. Kỷ niệm suốt đời.",galleryAll:"KHÁM PHÁ THƯ VIỆN →",quote:"“Cùng nhau xây dựng cộng đồng nơi mỗi người được trân trọng, mỗi tài năng được nuôi dưỡng và mỗi hành động phục vụ đều trao đi hy vọng.”",footerDesc:"Giáo dục để phát triển con người toàn diện và phục vụ cộng đồng.",quick:"KHÁM PHÁ"},
-en:{home:"Home",about:"About",programs:"Programmes",news:"News",library:"Library",assignments:"Assignments",admissions:"Admissions",contact:"Contact",eyebrow:"A COMMUNITY OF LEARNING, A CULTURE OF CARE",hero:"Nurturing minds.<br>Forming hearts.<br>Serving the world.",intro:"At Truong Vinh Ky School, every learner is known, valued and encouraged to grow — in knowledge, character and a commitment to the common good.",discover:"DISCOVER TVK →",apply:"ADMISSIONS 2027–2028 ↗",v1:"Human dignity",v1d:"Every person matters. Every voice is valued.",v2:"Academic excellence",v2d:"Curiosity, creativity and lifelong learning.",v3:"Values in action",v3d:"Values lived through everyday choices.",v4:"Service to others",v4d:"Learning to make a meaningful difference.",caption:"A place to belong.<br>A place to become.",aboutK:"WHO WE ARE",aboutH:"Education that sees the whole person.",aboutP:"Truong Vinh Ky School is committed to an education that develops the whole person. We bring together strong learning, human values, care for each learner and service to the wider community.",aboutP2:"Inspired by the Lasallian educational tradition, we believe that education is built through relationships, presence, encouragement and shared responsibility.",p1:"A welcoming community",p1d:"Belonging, respect and inclusion.",p2:"Learning with purpose",p2d:"Knowledge connected to real life.",p3:"Care for each learner",p3d:"Guidance, support and opportunity.",p4:"A spirit of service",p4d:"Growing through giving to others.",moreAbout:"OUR STORY & MISSION →",programK:"LEARNING BEYOND THE CLASSROOM",programH:"Discover what makes TVK.",programP:"An education shaped by curiosity, creativity, culture and compassion — preparing young people to contribute with confidence.",pr1:"Learning & discovery",pr1d:"Building knowledge, critical thinking and a love of learning.",pr2:"Service & solidarity",pr2d:"Learning to stand with others and serve the common good.",pr3:"Culture & wellbeing",pr3d:"Celebrating identity, friendship, creativity and healthy living.",newsK:"THE LATEST FROM TVK",newsH:"Stories that bring us together.",allNews:"ALL NEWS & EVENTS →",n1:"Learning to care: students in action for their community",n1d:"Discover how students turn compassion into meaningful action through shared projects and service.",n2:"Curiosity, confidence and a love of learning",n2d:"Inside the classrooms and learning experiences that help students thrive.",n3:"A school community where everyone belongs",n3d:"Meet the people and shared values that make the TVK community special.",read:"READ STORY →",admK:"ADMISSIONS · 2027–2028",admH:"Your journey starts here.",admP:"Join a caring learning community where young people are encouraged to discover their strengths, build lasting friendships and prepare for the future.",a1:"A supportive environment for every learner",a2:"Learning, character and personal growth",a3:"A partnership between school and family",admBtn:"EXPLORE ADMISSIONS →",galleryK:"LIFE AT TRUONG VINH KY",galleryH:"Moments of learning. Memories for life.",galleryAll:"EXPLORE LIBRARY →",quote:"“Together, we build a community where every person is valued, every talent is nurtured, and every act of service gives hope.”",footerDesc:"Educating for fuller human development and for the service of the community.",quick:"EXPLORE"}
+// ========== DỮ LIỆU 10 GIÁ TRỊ CỐT LÕI (SONG NGỮ VIỆT – ANH) ==========
+const CORE_VALUES = {
+  vi: [
+    { num: "01", title: "Lòng hiếu khách", sub: "Hospitality", desc: "Xây dựng lối sống cởi mở, thân thiện và bao dung, trong đó mọi người được đón nhận và đối xử bình đẳng theo phương châm: “Đón tiếp niềm nở – Chia sẻ tận tình – Hạnh phúc ra về.”" },
+    { num: "02", title: "Lòng biết ơn", sub: "Gratitude", desc: "Nuôi dưỡng tâm hồn biết trân trọng những giá trị đã nhận được, ghi nhớ công ơn sinh thành, dưỡng dục và thể hiện lòng biết ơn qua lời nói, thái độ và hành động hằng ngày." },
+    { num: "03", title: "Sự chính trực", sub: "Integrity", desc: "Hình thành và duy trì sự trung thực, ngay thẳng và nhất quán giữa lời nói và hành động; biết chịu trách nhiệm về những gì mình nói, làm và quyết định." },
+    { num: "04", title: "Tinh thần phục vụ", sub: "Service", desc: "Biết quan tâm, nhận ra và đáp ứng những nhu cầu chính đáng của người khác và tập thể, thể hiện tình yêu thương, lòng vị tha và khát vọng xây dựng cộng đồng hòa bình." },
+    { num: "05", title: "Tôn trọng sự đa dạng", sub: "Diversity", desc: "Thấu hiểu và trân trọng sự khác biệt về cá tính, hoàn cảnh, văn hóa, quan điểm và niềm tin tôn giáo; cùng kiến tạo môi trường hòa hợp, an toàn và công bằng." },
+    { num: "06", title: "Khôn ngoan tập thể", sub: "Collective Wisdom", desc: "Phát huy trí tuệ, kinh nghiệm và thế mạnh của mỗi cá nhân thông qua hợp tác, chia sẻ, sáng tạo, biết lắng nghe và khiêm tốn học hỏi lẫn nhau." },
+    { num: "07", title: "Sự đoàn kết", sub: "Fraternity", desc: "Xây dựng tình thân ái, sự gắn kết và tinh thần đồng đội; biết đồng hành, hỗ trợ, nâng đỡ nhau và chung sức vượt qua khó khăn vì mục tiêu chung." },
+    { num: "08", title: "Lòng nhiệt thành", sub: "Zeal", desc: "Thắp sáng ngọn lửa nhiệt huyết, tinh thần trách nhiệm và sự tận tâm trong công việc, đảm bảo “không để học sinh nào bị bỏ lại phía sau.”" },
+    { num: "09", title: "Tinh thần cầu tiến", sub: "Advancement", desc: "Khuyến khích tinh thần học tập suốt đời, chủ động rèn luyện, đổi mới và không ngừng hoàn thiện bản thân để đáp ứng yêu cầu phát triển của thời đại." },
+    { num: "10", title: "Thái độ lạc quan", sub: "Positive Attitude", desc: "Hình thành tư duy tích cực, biết nhìn nhận khó khăn như cơ hội để học hỏi và trưởng thành; lan tỏa niềm vui, hy vọng và năng lượng tích cực." }
+  ],
+  en: [
+    { num: "01", title: "Hospitality", sub: "Lòng hiếu khách", desc: "Cultivating an open, welcoming and inclusive spirit where everyone is received equally: “Warm welcome – Generous sharing – Joyful departure.”" },
+    { num: "02", title: "Gratitude", sub: "Lòng biết ơn", desc: "Nurturing a thankful heart that cherishes gifts received, honors parents and mentors, and expresses gratitude through daily words and actions." },
+    { num: "03", title: "Integrity", sub: "Sự chính trực", desc: "Maintaining honesty, fairness and consistency between words and deeds, taking full responsibility for our choices and decisions." },
+    { num: "04", title: "Service", sub: "Tinh thần phục vụ", desc: "Recognizing and responding to the needs of others and the community with love, altruism and a commitment to building a peaceful society." },
+    { num: "05", title: "Diversity", sub: "Tôn trọng sự đa dạng", desc: "Respecting differences in personality, background, culture, perspective and belief to foster a safe, fair and harmonious school environment." },
+    { num: "06", title: "Collective Wisdom", sub: "Khôn ngoan tập thể", desc: "Leveraging each person’s strengths and experiences through collaboration, active listening, creativity and humble mutual learning." },
+    { num: "07", title: "Fraternity", sub: "Sự đoàn kết", desc: "Building brotherhood, solidarity and teamwork—walking alongside, supporting one another and overcoming challenges together." },
+    { num: "08", title: "Zeal", sub: "Lòng nhiệt thành", desc: "Kindling passion, responsibility and wholehearted dedication so that “no student is left behind.”" },
+    { num: "09", title: "Advancement", sub: "Tinh thần cầu tiến", desc: "Encouraging lifelong learning, continuous self-improvement, innovation and adaptability in a changing world." },
+    { num: "10", title: "Positive Attitude", sub: "Thái độ lạc quan", desc: "Fostering resilience and optimism—viewing challenges as opportunities to grow while spreading joy, hope and encouragement." }
+  ]
 };
-let lang="en";
-function toggleLang(){
-  lang=lang==="en"?"vi":"en";
-  document.documentElement.lang=lang;
-  document.querySelectorAll("[data-key]").forEach(el=>{
-    let k=el.dataset.key;
-    if(dict[lang][k])el.innerHTML=dict[lang][k];
-  });
-  document.getElementById("lang").textContent=lang==="en"?"TIẾNG VIỆT":"ENGLISH";
-  if(typeof veTinTrangChu==="function") veTinTrangChu();
-  // Tự đóng menu mobile khi đổi ngôn ngữ
-  const navlinks=document.querySelector('.navlinks');
-  if(navlinks) navlinks.classList.remove('open');
+
+let activeCvIdx = 0;
+
+const dict = {
+  vi: {
+    home:"Trang chủ", about:"Giới thiệu", programs:"Chương trình", news:"Tin tức",
+    library:"Thư viện", assignments:"Bài tập", admissions:"Tuyển sinh", contact:"Liên hệ",
+    eyebrow:"CỘNG ĐỒNG HỌC TẬP · VĂN HÓA QUAN TÂM",
+    hero:"Nuôi dưỡng trí tuệ.<br>Hình thành nhân cách.<br>Phục vụ cuộc đời.",
+    intro:"Tại Trường Trương Vĩnh Ký, mỗi học sinh được quan tâm, trân trọng và khích lệ phát triển — trong tri thức, nhân cách và cam kết đóng góp cho lợi ích chung.",
+    discover:"KHÁM PHÁ TVK →", apply:"TUYỂN SINH 2027–2028 ↗",
+    v1:"Lòng hiếu khách", v1d:"Đón tiếp niềm nở, chia sẻ tận tình.",
+    v2:"Lòng biết ơn", v2d:"Trân trọng giá trị sống và công ơn dưỡng dục.",
+    v3:"Sự chính trực", v3d:"Trung thực và nhất quán giữa lời nói, hành động.",
+    v4:"Tinh thần phục vụ", v4d:"Yêu thương và phục vụ lợi ích chung.",
+    caption:"Nơi thuộc về.<br>Nơi trưởng thành.",
+    aboutK:"VỀ CHÚNG TÔI · TỪ NĂM 2018",
+    aboutH:"Nền giáo dục nhìn nhận con người toàn diện.",
+    aboutP:"Trường THCS – THPT Trương Vĩnh Ký khởi nguồn từ tâm huyết của những người thầy dành trọn cuộc đời cho sự nghiệp giáo dục, đặc biệt là nâng đỡ học sinh nghèo, hướng tới phát triển toàn diện con người.",
+    socrates:"“Giáo dục không phải là lấp đầy một chiếc bình, mà là thắp lên một ngọn lửa.” — Socrates",
+    aboutP2:"Tại đây, mỗi học sinh đều được đồng hành từng ngày để vững vàng về tri thức, giàu lòng nhân ái, biết yêu thương những người có hoàn cảnh khó khăn và sống có trách nhiệm với gia đình, cộng đồng.",
+    visionK:"TẦM NHÌN (VISION)", visionH:"Tầm nhìn của chúng tôi",
+    visionP:"Nhà trường lấy người học làm trung tâm, giúp học sinh trở nên một con người toàn diện, giao tiếp tốt với mọi người qua ngôn ngữ và công nghệ, trở nên một người phục vụ xã hội đặc biệt là người nghèo và những người bị gạt ra ngoài lề xã hội.",
+    missionK:"SỨ MẠNG (MISSION)", missionH:"Sứ mạng của chúng tôi",
+    missionP:"Đào tạo học sinh tự tin vào khả năng của bản thân và trở thành người có lòng thương cảm với những người có hoàn cảnh bất hạnh.",
+    cvK:"NỀN TẢNG ĐỊNH HƯỚNG", cvH:"10 Giá Trị Cốt Lõi",
+    cvSub:"Bấm vào từng giá trị để xem mô tả chi tiết.",
+    programK:"HỌC TẬP VƯỢT RA NGOÀI LỚP HỌC",
+    programH:"Khám phá những giá trị làm nên TVK.",
+    programP:"Nền giáo dục được định hình bởi sự tò mò, sáng tạo, văn hóa và lòng trắc ẩn — chuẩn bị cho người trẻ tự tin đóng góp cho xã hội.",
+    pr1:"Học tập & khám phá", pr1d:"Xây dựng tri thức, tư duy phản biện và niềm vui học tập.",
+    pr2:"Phục vụ & liên đới", pr2d:"Học cách đồng hành và phục vụ lợi ích chung.",
+    pr3:"Văn hóa & sức khỏe", pr3d:"Trân trọng bản sắc, tình bạn, sáng tạo và lối sống lành mạnh.",
+    newsK:"NHỮNG CÂU CHUYỆN MỚI NHẤT TỪ TVK",
+    newsH:"Những câu chuyện kết nối chúng ta.",
+    allNews:"TẤT CẢ TIN TỨC & SỰ KIỆN →",
+    admK:"TUYỂN SINH · 2027–2028",
+    admH:"Hành trình của bạn bắt đầu từ đây.",
+    admP:"Hãy gia nhập cộng đồng học tập đầy quan tâm, nơi người trẻ được khích lệ khám phá thế mạnh, xây dựng tình bạn và chuẩn bị cho tương lai.",
+    a1:"Môi trường nâng đỡ mọi học sinh",
+    a2:"Học tập, nhân cách và phát triển bản thân",
+    a3:"Sự đồng hành giữa gia đình và nhà trường",
+    admBtn:"TÌM HIỂU TUYỂN SINH →",
+    galleryK:"CUỘC SỐNG TẠI TRƯỜNG TRƯƠNG VĨNH KÝ",
+    galleryH:"Khoảnh khắc học tập. Kỷ niệm suốt đời.",
+    galleryAll:"KHÁM PHÁ THƯ VIỆN →",
+    quote:"“Cùng nhau xây dựng cộng đồng nơi mỗi người được trân trọng, mỗi tài năng được nuôi dưỡng và mỗi hành động phục vụ đều trao đi hy vọng.”",
+    footerDesc:"Giáo dục để phát triển con người toàn diện và phục vụ cộng đồng.",
+    quick:"KHÁM PHÁ", connect:"KẾT NỐI"
+  },
+  en: {
+    home:"Home", about:"About", programs:"Programmes", news:"News",
+    library:"Library", assignments:"Assignments", admissions:"Admissions", contact:"Contact",
+    eyebrow:"A COMMUNITY OF LEARNING, A CULTURE OF CARE",
+    hero:"Nurturing minds.<br>Forming hearts.<br>Serving the world.",
+    intro:"At Truong Vinh Ky School, every learner is known, valued and encouraged to grow — in knowledge, character and a commitment to the common good.",
+    discover:"DISCOVER TVK →", apply:"ADMISSIONS 2027–2028 ↗",
+    v1:"Hospitality", v1d:"Warm welcome and generous sharing.",
+    v2:"Gratitude", v2d:"Cherishing gifts received and those who guide us.",
+    v3:"Integrity", v3d:"Honesty and consistency in word and deed.",
+    v4:"Service", v4d:"Serving others and the common good.",
+    caption:"A place to belong.<br>A place to become.",
+    aboutK:"WHO WE ARE · EST. 2018",
+    aboutH:"Education that sees the whole person.",
+    aboutP:"Truong Vinh Ky Secondary & High School was founded through the dedication of educators committed to supporting underprivileged students and nurturing the holistic development of every learner.",
+    socrates:"“Education is not the filling of a pail, but the lighting of a fire.” — Socrates",
+    aboutP2:"Here, every student is accompanied daily to grow in knowledge, compassion for those in hardship, and responsibility toward family and society.",
+    visionK:"VISION", visionH:"Our Vision",
+    visionP:"A learner-centered school forming holistic individuals who communicate effectively through language and technology, and serve society—especially the poor and marginalized.",
+    missionK:"MISSION", missionH:"Our Mission",
+    missionP:"To form students who are confident in their own abilities and deeply compassionate toward those facing misfortune.",
+    cvK:"WHAT GUIDES US", cvH:"10 Core Values",
+    cvSub:"Click on any value below to explore its meaning.",
+    programK:"LEARNING BEYOND THE CLASSROOM",
+    programH:"Discover what makes TVK.",
+    programP:"An education shaped by curiosity, creativity, culture and compassion — preparing young people to contribute with confidence.",
+    pr1:"Learning & discovery", pr1d:"Building knowledge, critical thinking and a love of learning.",
+    pr2:"Service & solidarity", pr2d:"Learning to stand with others and serve the common good.",
+    pr3:"Culture & wellbeing", pr3d:"Celebrating identity, friendship, creativity and healthy living.",
+    newsK:"THE LATEST FROM TVK",
+    newsH:"Stories that bring us together.",
+    allNews:"ALL NEWS & EVENTS →",
+    admK:"ADMISSIONS · 2027–2028",
+    admH:"Your journey starts here.",
+    admP:"Join a caring learning community where young people are encouraged to discover their strengths, build lasting friendships and prepare for the future.",
+    a1:"A supportive environment for every learner",
+    a2:"Learning, character and personal growth",
+    a3:"A partnership between school and family",
+    admBtn:"EXPLORE ADMISSIONS →",
+    galleryK:"LIFE AT TRUONG VINH KY",
+    galleryH:"Moments of learning. Memories for life.",
+    galleryAll:"EXPLORE LIBRARY →",
+    quote:"“Together, we build a community where every person is valued, every talent is nurtured, and every act of service gives hope.”",
+    footerDesc:"Educating for fuller human development and for the service of the community.",
+    quick:"EXPLORE", connect:"CONNECT"
+  }
+};
+
+let lang = localStorage.getItem('tvk_lang') || 'vi';
+
+function ve10GiaTriCotLoi() {
+  const grid = document.getElementById('cv-grid');
+  const box = document.getElementById('cv-detail-box');
+  if (!grid || !box) return;
+  const list = CORE_VALUES[lang] || CORE_VALUES.vi;
+  grid.innerHTML = list.map((v, i) => `
+    <div class="cv-card ${i === activeCvIdx ? 'active' : ''}" onclick="chonGiaTri(${i})">
+      <span class="cv-num">${v.num}</span>
+      <h4>${v.title}</h4>
+      <span class="cv-sub">${v.sub}</span>
+    </div>
+  `).join('');
+  const cur = list[activeCvIdx] || list[0];
+  box.innerHTML = `<b>${cur.num}. ${cur.title} (${cur.sub}):</b> ${cur.desc}`;
 }
 
-// Tự động đóng menu mobile khi bấm chọn mục bất kỳ
-document.querySelectorAll('.navlinks a').forEach(link=>{
-  link.addEventListener('click',()=>{
-    const navlinks=document.querySelector('.navlinks');
-    if(navlinks) navlinks.classList.remove('open');
+function chonGiaTri(idx) {
+  activeCvIdx = idx;
+  ve10GiaTriCotLoi();
+}
+
+function applyLang(l) {
+  lang = l === 'en' ? 'en' : 'vi';
+  document.documentElement.lang = lang;
+  localStorage.setItem('tvk_lang', lang);
+
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key;
+    if (dict[lang] && dict[lang][k]) el.innerHTML = dict[lang][k];
+  });
+
+  const curEl = document.getElementById('lang-current');
+  const optVi = document.getElementById('lang-opt-vi');
+  const optEn = document.getElementById('lang-opt-en');
+  if (curEl) curEl.innerText = lang === 'en' ? '🇬🇧 EN' : '🇻🇳 VI';
+  if (optVi) optVi.classList.toggle('active', lang === 'vi');
+  if (optEn) optEn.classList.toggle('active', lang === 'en');
+
+  ve10GiaTriCotLoi();
+  if (typeof veTinTrangChu === 'function') veTinTrangChu();
+}
+
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  document.getElementById('lang-dd').classList.toggle('open');
+}
+
+function chonNgonNgu(l) {
+  applyLang(l);
+  document.getElementById('lang-dd').classList.remove('open');
+  const navlinks = document.querySelector('.navlinks');
+  if (navlinks) navlinks.classList.remove('open');
+}
+
+document.addEventListener('click', (e) => {
+  const dd = document.getElementById('lang-dd');
+  if (dd && !e.target.closest('#lang-dd')) dd.classList.remove('open');
+  const nav = document.querySelector('.nav');
+  const navlinks = document.querySelector('.navlinks');
+  if (nav && navlinks && !nav.contains(e.target)) navlinks.classList.remove('open');
+});
+
+document.querySelectorAll('.navlinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    const navlinks = document.querySelector('.navlinks');
+    if (navlinks) navlinks.classList.remove('open');
   });
 });
 
-// Tự động đóng menu mobile khi chạm ra ngoài vùng menu
-document.addEventListener('click',(e)=>{
-  const nav=document.querySelector('.nav');
-  const navlinks=document.querySelector('.navlinks');
-  if(nav && navlinks && !nav.contains(e.target)){
-    navlinks.classList.remove('open');
-  }
-});
+applyLang(lang);
 </script>
 
-<!-- Kết nối Firebase cho trang chủ -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script>
-  const firebaseConfig = {
+  firebase.initializeApp({
     apiKey: "AIzaSyBNRiWgN1YEJZNuiBoSMKtzfDnVHQOFVKU",
     authDomain: "tvk-school.firebaseapp.com",
     projectId: "tvk-school",
@@ -88,9 +656,7 @@ document.addEventListener('click',(e)=>{
     messagingSenderId: "1096999416660",
     appId: "1:1096999416660:web:9055d2e6e66818ebd80ec1",
     measurementId: "G-PHKZLBQDT2"
-  };
-
-  firebase.initializeApp(firebaseConfig);
+  });
   const db = firebase.firestore();
   const FALLBACK_IMG = "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80";
 
@@ -100,14 +666,14 @@ document.addEventListener('click',(e)=>{
     if (!grid) return;
     const ds = homeNewsList.filter(t => (t.lang || "vi") === lang).slice(0, 3);
     if (!ds.length) {
-      grid.innerHTML = `<p style="color:#68788c;grid-column:1/-1">${lang === "en" ? "No English news yet." : "Chưa có tin tức Tiếng Việt."}</p>`;
+      grid.innerHTML = `<p style="color:#5c6b63;grid-column:1/-1">${lang === "en" ? "No English news yet." : "Chưa có tin tức Tiếng Việt."}</p>`;
       return;
     }
     grid.innerHTML = ds.map(tin => `
       <article class="news-card">
         <img src="${tin.image || FALLBACK_IMG}" alt="${tin.title}" onerror="this.src='${FALLBACK_IMG}'">
         <div class="news-content">
-          <small>${tin.category || (lang === "en" ? 'NEWS' : 'TIN TỨC')} · 2026</small>
+          <small>${tin.category || (lang === "en" ? 'NEWS' : 'TIN TỨC')} · 2027</small>
           <h3>${tin.title}</h3>
           <p>${tin.desc || ''}</p>
           <a class="textlink" href="news-detail.html?id=${tin.id}">${lang === "en" ? "READ STORY →" : "XEM CHI TIẾT →"}</a>
@@ -120,45 +686,65 @@ document.addEventListener('click',(e)=>{
     homeNewsList = [];
     snapshot.forEach(doc => homeNewsList.push({ id: doc.id, ...doc.data() }));
     veTinTrangChu();
-  });
+  }).catch(() => {});
 
-  // Đồng bộ nội dung song ngữ VI/EN & ảnh trang chủ từ Firebase (site_settings/homepage)
   db.collection("site_settings").doc("homepage").get().then((doc) => {
     if (!doc.exists) return;
     const d = doc.data();
-    const keys = ["hero", "intro", "aboutH", "aboutP", "admH", "quote"];
+    const keys = [
+      "eyebrow","hero","intro","discover","apply",
+      "v1","v1d","v2","v2d","v3","v3d","v4","v4d",
+      "aboutK","caption","aboutH","aboutP","aboutP2","socrates",
+      "visionK","visionH","visionP","missionK","missionH","missionP",
+      "programH","programP","pr1","pr1d","pr2","pr2d","pr3","pr3d",
+      "admH","admP","a1","a2","a3","admBtn","galleryH","quote","footerDesc"
+    ];
     keys.forEach(k => {
       if (d[k]) dict.vi[k] = d[k];
       if (d[k + "_en"]) dict.en[k] = d[k + "_en"];
     });
-    document.querySelectorAll("[data-key]").forEach(el => {
-      const k = el.dataset.key;
-      if (dict[lang] && dict[lang][k]) el.innerHTML = dict[lang][k];
-    });
+    applyLang(lang);
 
+    if (d.logoUrl) {
+      const logoEl = document.getElementById("site-logo");
+      if (logoEl) {
+        logoEl.style.background = "#fff";
+        logoEl.innerHTML = `<img src="${d.logoUrl}" alt="TVK Logo">`;
+      }
+    }
     if (d.heroImg) {
       const hero = document.querySelector(".hero");
       if (hero) hero.style.backgroundImage = `url('${d.heroImg}')`;
     }
     if (d.aboutImg) {
-      const img = document.querySelector(".story-image img");
+      const img = document.getElementById("about-img");
       if (img) img.src = d.aboutImg;
     }
     if (d.admImg) {
-      const adm = document.querySelector(".admission-photo");
+      const adm = document.getElementById("adm-img");
       if (adm) adm.style.backgroundImage = `url('${d.admImg}')`;
     }
-    if (d.fb) {
-      document.querySelectorAll('footer a').forEach(a => {
-        if (a.textContent.toLowerCase().includes('facebook')) a.href = d.fb;
-      });
-    }
-    if (d.phone || d.email) {
-      const right = document.querySelector('.announcement .right');
-      if (right) {
-        right.innerHTML = `✉ ${d.email || 'info@tvkduclap.edu.vn'}  ☎ ${d.phone || '0261 3 620 999'}  <a href="admin.html">QUẢN TRỊ ↗</a>`;
+    [1,2,3].forEach(i => {
+      if (d["progImg" + i]) {
+        const el = document.getElementById("prog-img-" + i);
+        if (el) el.src = d["progImg" + i];
       }
+    });
+    [1,2,3,4,5].forEach(i => {
+      if (d["galImg" + i]) {
+        const el = document.getElementById("gal-img-" + i);
+        if (el) el.src = d["galImg" + i];
+      }
+    });
+    if (d.fb) { const el = document.getElementById("footer-fb"); if (el) el.href = d.fb; }
+    if (d.maps) { const el = document.getElementById("footer-maps"); if (el) el.href = d.maps; }
+    if (d.phone || d.email || d.address) {
+      const right = document.querySelector('.announcement .right');
+      if (right) right.innerHTML = `✉ ${d.email || 'tvkduclap@gmail.com'} &nbsp; ☎ ${d.phone || '085.710.1048'} &nbsp; <a href="admin.html">QUẢN TRỊ ↗</a>`;
+      const fc = document.getElementById('footer-contact-info');
+      if (fc) fc.innerHTML = `${d.address || 'Thôn Xuân Phong, xã Đức Lập, tỉnh Lâm Đồng'}<br>${d.email || 'tvkduclap@gmail.com'}<br>${d.phone || '085.710.1048'} · 7:00 – 16:30`;
     }
   }).catch(() => {});
 </script>
-</body></html>
+</body>
+</html>
