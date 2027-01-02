@@ -23,7 +23,7 @@
   .user-pill{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;color:#fff}
 
   .tabs-bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:48px;z-index:35;box-shadow:0 2px 6px rgba(9,45,75,.04)}
-  .tabs{max-width:1320px;margin:auto;display:flex;align-items:center;gap:6px;padding:0 16px;overflow-x:auto}
+  .tabs{max-width:1320px;margin:auto;display:flex;align-items:center;gap:6px;padding:0 16px;flex-wrap:wrap;overflow:visible}
   .tab-btn{padding:13px 16px;background:none;border:0;border-bottom:3px solid transparent;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
   .tab-btn:hover{color:var(--navy)}
   .tab-btn.active{color:var(--navy);border-bottom-color:var(--gold)}
@@ -176,6 +176,7 @@
     <button type="button" class="tab-btn" id="nav-btn-users" data-tab="users" onclick="chuyenTab('users', this)">🔐 Quản trị tài khoản</button>
   </div>
 </div>
+
 <!-- ==================== TAB 1: ĐẦU SÁCH & BẢN SAO ==================== -->
 <div id="tab-books" class="tab-panel active">
   <div class="container">
@@ -389,6 +390,7 @@
     </div>
   </div>
 </div>
+
 <!-- ==================== TAB 5: TIN TỨC ==================== -->
 <div id="tab-news" class="tab-panel">
   <div class="container">
@@ -496,7 +498,7 @@
   </div>
 </div>
 
-<!-- ==================== TAB 7: QUẢN TRỊ TÀI KHOẢN (ĐÃ THÊM GVBM & GVCN) ==================== -->
+<!-- ==================== TAB 7: QUẢN TRỊ TÀI KHOẢN ==================== -->
 <div id="tab-users" class="tab-panel">
   <div class="container">
     <div class="grid-even">
@@ -534,7 +536,10 @@
       </div>
 
       <div class="card">
-        <h2>👥 Danh sách tài khoản đăng nhập</h2>
+        <h2>
+          <span>👥 Danh sách tài khoản đăng nhập</span>
+          <button type="button" class="btn-sm b-ok" onclick="huySuaTaiKhoan(); document.getElementById('u-name').focus()">➕ Tạo tài khoản mới</button>
+        </h2>
         <div style="overflow-x:auto">
           <table>
             <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
@@ -545,7 +550,8 @@
     </div>
   </div>
 </div>
-<!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ (TÁCH 3 TAB VI / EN / MEDIA) ==================== -->
+
+<!-- ==================== TAB 6: GIAO DIỆN TRANG CHỦ ==================== -->
 <div id="tab-home" class="tab-panel">
   <div class="container">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
@@ -558,7 +564,6 @@
     </div>
     <p id="hm-status" class="status-msg" style="margin:0 0 12px"></p>
 
-    <!-- 🇻🇳 TIẾNG VIỆT -->
     <div id="hm-panel-vi">
       <details open class="card">
         <summary style="font-weight:700;color:var(--navy);cursor:pointer;font-size:15px">1. Đầu trang (Hero Banner)</summary>
@@ -652,7 +657,6 @@
       </details>
     </div>
 
-    <!-- 🇬🇧 TIẾNG ANH -->
     <div id="hm-panel-en" style="display:none">
       <details open class="card">
         <summary style="font-weight:700;color:var(--navy);cursor:pointer;font-size:15px">1. Hero Banner (English)</summary>
@@ -746,7 +750,6 @@
       </details>
     </div>
 
-    <!-- 🖼️ LOGO, HÌNH ẢNH & LIÊN HỆ -->
     <div id="hm-panel-media" style="display:none">
       <div class="card">
         <h2>🏷️ Logo trường &amp; Thông tin liên hệ</h2>
@@ -982,6 +985,7 @@
     <p style="font-size:12px;color:#64748b;margin-top:10px">Đưa mã QR trên sách hoặc thẻ thư viện vào trước camera.</p>
   </div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -1139,6 +1143,8 @@
         const u = d.data();
         if (u.password === pass) found = { id: d.id, ...u };
       });
+      // LƯU Ý BẢO MẬT: Khi bạn đã tạo tài khoản Admin trong Firestore (admin_users),
+      // bạn có thể xóa 3 dòng dự phòng bên dưới để bảo mật tuyệt đối.
       if (!found && email === 'admin@tvk.edu.vn' && pass === 'tvk2026') {
         found = { id: 'root', name: 'Super Admin', email, role: 'admin', active: true };
       }
@@ -1165,13 +1171,27 @@
     badge.innerText = `${ROLE_LABELS[currentUser.role] || currentUser.role}: ${currentUser.name || currentUser.email}`;
 
     const role = currentUser.role || 'admin';
-    document.getElementById('group-library').style.display = (role === 'admin' || role === 'librarian') ? '' : 'none';
-    document.getElementById('group-website').style.display = (role === 'admin' || role === 'editor') ? '' : 'none';
-    document.getElementById('nav-btn-eduhub').style.display = (role === 'admin') ? '' : 'none';
-    document.getElementById('nav-btn-users').style.display = (role === 'admin') ? '' : 'none';
+    const isLib   = (role === 'admin' || role === 'librarian');
+    const isWeb   = (role === 'admin' || role === 'editor');
+    const isAdmin = (role === 'admin');
+    const isEdu   = (role === 'admin' || role === 'homeroom' || role === 'teacher');
 
-    if (role === 'editor') chuyenTab('news', document.getElementById('dd-news'));
-    else chuyenTab('books');
+    document.getElementById('group-library').style.display = isLib ? '' : 'none';
+    document.getElementById('group-website').style.display = isWeb ? '' : 'none';
+    document.getElementById('nav-btn-eduhub').style.display = isEdu ? '' : 'none';
+    document.getElementById('nav-btn-users').style.display = isAdmin ? '' : 'none';
+
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dd-item, .tab-btn').forEach(b => b.classList.remove('active'));
+
+    if (isLib) {
+      chuyenTab('books', document.querySelector('.dd-item[data-tab="books"]'));
+    } else if (isWeb) {
+      chuyenTab('news', document.getElementById('dd-news'));
+    } else if (isEdu) {
+      chuyenTab('eduhub', document.getElementById('nav-btn-eduhub'));
+      taiGiamSatEduHub();
+    }
 
     taiTatCaThuVien();
   }
@@ -1196,6 +1216,7 @@
     document.querySelectorAll('.nav-group.open').forEach(g => g.classList.remove('open'));
   }
 
+  // ==================== TỐI ƯU: TẢI DỮ LIỆU ĐỒNG LOẠT & RIÊNG LẺ ====================
   async function taiTatCaThuVien() {
     try {
       const [bSnap, cSnap, rSnap, lSnap, resSnap, pSnap, nSnap, hmDoc, uSnap] = await Promise.all([
@@ -1335,6 +1356,7 @@
     else expandedBooks.add(id);
     veBangSach();
   }
+
   function moModalSach(bookId, tabNum = 1) {
     document.getElementById('book-status').innerText = '';
     if (bookId) {
@@ -1378,6 +1400,8 @@
     document.getElementById('btab-need-save').style.display = (n === 2 && !hasId) ? 'block' : 'none';
     document.getElementById('btab-copy-tools').style.display = (n === 2 && hasId) ? 'block' : 'none';
   }
+
+  // TỐI ƯU: Cập nhật mảng allBooks cục bộ thay vì kéo lại toàn bộ 9 collection
   async function luuDauSachPopup() {
     const id = document.getElementById('book-edit-id').value;
     const title = document.getElementById('book-title').value.trim();
@@ -1401,13 +1425,18 @@
     try {
       if (id) {
         await db.collection('books').doc(id).update(data);
+        const idx = allBooks.findIndex(b => b.id === id);
+        if (idx !== -1) allBooks[idx] = { ...allBooks[idx], ...data };
         st.style.color = '#166534'; st.innerText = '✅ Đã cập nhật đầu sách!';
       } else {
         const ref = await db.collection('books').add(data);
         document.getElementById('book-edit-id').value = ref.id;
+        allBooks.unshift({ id: ref.id, ...data });
         st.style.color = '#166534'; st.innerText = '✅ Đã thêm đầu sách! Chuyển sang tab "Thông tin chi tiết" để nhập bản sao.';
       }
-      await taiTatCaThuVien();
+      capNhatThongKe();
+      veBangSach();
+      veDropdownMuon();
       veBanSaoTrongPopup(document.getElementById('book-edit-id').value);
     } catch (e) { st.style.color = '#991b1b'; st.innerText = '❌ Lỗi: ' + e.message; }
   }
@@ -1459,6 +1488,11 @@
   }
 
   async function xoaBanSao(copyId) {
+    const copy = allCopies.find(c => c.id === copyId);
+    if (copy && copy.status === 'Đang mượn') {
+      alert('⚠️ Bản sao này đang được cho mượn, không thể xóa!');
+      return;
+    }
     if (!confirm('Xóa bản sao này?')) return;
     await db.collection('book_copies').doc(copyId).delete();
     allCopies = allCopies.filter(c => c.id !== copyId);
@@ -1467,30 +1501,72 @@
     capNhatThongKe(); veBangSach(); veDropdownMuon();
   }
 
+  // TỐI ƯU: Xóa cục bộ sau khi xóa trên Firestore
   async function xoaDauSach(id) {
     if (!confirm('Xóa đầu sách này và toàn bộ bản sao kèm theo?')) return;
     const copies = allCopies.filter(c => c.bookId === id);
+    const isBorrowed = copies.some(c => c.status === 'Đang mượn');
+    if (isBorrowed) {
+      alert('⚠️ Đầu sách này đang có bản sao cho mượn, không thể xóa!');
+      return;
+    }
     for (const c of copies) await db.collection('book_copies').doc(c.id).delete();
     await db.collection('books').doc(id).delete();
-    await taiTatCaThuVien();
+    allCopies = allCopies.filter(c => c.bookId !== id);
+    allBooks = allBooks.filter(b => b.id !== id);
+    capNhatThongKe();
+    veBangSach();
+    veDropdownMuon();
   }
 
+  // SỬA LỖI: Kiểm tra trùng ĐKCB an toàn, bỏ qua bản sao đang nằm trong phiếu mượn
   async function kiemTraTrungDKCB(btn) {
+    const activeCopyIds = new Set(allLoans.filter(l => l.status !== 'Đã trả').map(l => l.copyId));
     const map = {};
     const dups = [];
-    allCopies.forEach(c => {
+    let skippedBorrowed = 0;
+
+    // Sắp xếp ưu tiên giữ lại bản đang mượn trước
+    const sortedCopies = [...allCopies].sort((a, b) => {
+      const aAct = activeCopyIds.has(a.id) || a.status === 'Đang mượn' ? 1 : 0;
+      const bAct = activeCopyIds.has(b.id) || b.status === 'Đang mượn' ? 1 : 0;
+      return bAct - aAct;
+    });
+
+    sortedCopies.forEach(c => {
       const key = (c.dkcb || c.code || '').trim().toUpperCase();
       if (!key) return;
-      if (map[key]) dups.push(c);
-      else map[key] = c;
+      if (map[key]) {
+        if (activeCopyIds.has(c.id) || c.status === 'Đang mượn') {
+          skippedBorrowed++;
+        } else {
+          dups.push(c);
+        }
+      } else {
+        map[key] = c;
+      }
     });
-    if (!dups.length) { alert('✅ Không phát hiện mã ĐKCB nào bị trùng!'); return; }
-    if (!confirm(`Phát hiện ${dups.length} bản sao bị trùng mã ĐKCB. Bạn có muốn xóa các bản trùng không?`)) return;
+
+    if (!dups.length) {
+      alert(skippedBorrowed
+        ? `ℹ️ Không có bản sao rảnh nào bị trùng. (Đã bỏ qua ${skippedBorrowed} bản trùng đang cho mượn để bảo toàn phiếu mượn).`
+        : '✅ Không phát hiện mã ĐKCB nào bị trùng!');
+      return;
+    }
+    const msg = `Phát hiện ${dups.length} bản sao bị trùng mã ĐKCB (có thể xóa an toàn)` +
+      (skippedBorrowed ? ` và ${skippedBorrowed} bản trùng đang cho mượn (sẽ được bỏ qua)` : '') +
+      `. Bạn có muốn xóa ${dups.length} bản trùng rảnh không?`;
+    if (!confirm(msg)) return;
+
     btn.disabled = true;
+    const dupIds = new Set(dups.map(d => d.id));
     for (const d of dups) await db.collection('book_copies').doc(d.id).delete();
-    await taiTatCaThuVien();
+    allCopies = allCopies.filter(c => !dupIds.has(c.id));
+    capNhatThongKe();
+    veBangSach();
+    veDropdownMuon();
     btn.disabled = false;
-    alert(`✅ Đã xóa ${dups.length} bản sao trùng!`);
+    alert(`✅ Đã xóa an toàn ${dups.length} bản sao trùng!`);
   }
 
   function moModalQRSach(bookId) {
@@ -1544,7 +1620,7 @@
         const title = String(r['Tên sách'] || r['title'] || '').trim();
         if (!title) continue;
         const kho = docPrefix(r['Loại kho'] || r['Kho'] || r['kho'] || 'TK');
-        const ref = await db.collection('books').add({
+        const bookData = {
           title,
           author: String(r['Tác giả'] || r['author'] || '').trim(),
           isbn: String(r['ISBN'] || '').trim(),
@@ -1553,12 +1629,16 @@
           ddc: String(r['DDC'] || '').trim(),
           image: chuanHoaAnh(String(r['Ảnh bìa'] || r['image'] || '')),
           time: firebase.firestore.FieldValue.serverTimestamp()
-        });
+        };
+        const ref = await db.collection('books').add(bookData);
+        allBooks.unshift({ id: ref.id, ...bookData });
         const dkcb = String(r['Mã ĐKCB'] || r['ĐKCB'] || sinhMaDKCB(kho)).trim();
-        await db.collection('book_copies').add({ bookId: ref.id, dkcb, shelf: String(r['Vị trí'] || '').trim(), status: 'Sẵn sàng', condition: 'Tốt' });
+        const copyData = { bookId: ref.id, dkcb, shelf: String(r['Vị trí'] || '').trim(), status: 'Sẵn sàng', condition: 'Tốt' };
+        const cRef = await db.collection('book_copies').add(copyData);
+        allCopies.push({ id: cRef.id, ...copyData });
         capNhatProgress(5 + (i + 1) / rows.length * 90, `Đang nhập ${i + 1}/${rows.length}: ${title}`);
       }
-      await taiTatCaThuVien();
+      capNhatThongKe(); veBangSach(); veDropdownMuon();
       capNhatProgress(100, 'Hoàn tất!');
     } catch (e) { alert('❌ Lỗi nhập Excel: ' + e.message); }
     finally { setTimeout(dongProgress, 600); inp.value = ''; }
@@ -1590,11 +1670,12 @@
         await ref.put(f);
         const url = await ref.getDownloadURL();
         await db.collection('books').doc(book.id).update({ image: url });
+        book.image = url;
         ok++;
       }
       capNhatProgress((i + 1) / files.length * 100, `Đã xử lý ${i + 1}/${files.length} (khớp ${ok} sách)`);
     }
-    await taiTatCaThuVien();
+    veBangSach();
     setTimeout(dongProgress, 700);
     inp.value = '';
   }
@@ -1613,10 +1694,10 @@
         if (!code || !url) continue;
         const copy = allCopies.find(c => (c.dkcb || c.code || '').toUpperCase() === code);
         const book = copy ? allBooks.find(b => b.id === copy.bookId) : allBooks.find(b => (b.isbn || '').toUpperCase() === code);
-        if (book) { await db.collection('books').doc(book.id).update({ image: url }); ok++; }
+        if (book) { await db.collection('books').doc(book.id).update({ image: url }); book.image = url; ok++; }
         capNhatProgress(10 + (i + 1) / rows.length * 85, `Đã khớp ${ok} đầu sách`);
       }
-      await taiTatCaThuVien();
+      veBangSach();
       alert(`✅ Đã gắn link ảnh cho ${ok} đầu sách!`);
     } catch (e) { alert('❌ Lỗi: ' + e.message); }
     finally { dongProgress(); inp.value = ''; }
@@ -1640,11 +1721,15 @@
   }
   async function duyetDatMuon(id) {
     await db.collection('reservations').doc(id).update({ status: 'Đã duyệt' });
-    await taiTatCaThuVien();
+    const r = allReservations.find(x => x.id === id);
+    if (r) r.status = 'Đã duyệt';
+    veBangDatMuon();
   }
   async function huyDatMuon(id) {
     await db.collection('reservations').doc(id).update({ status: 'Đã hủy' });
-    await taiTatCaThuVien();
+    const r = allReservations.find(x => x.id === id);
+    if (r) r.status = 'Đã hủy';
+    veBangDatMuon();
   }
 
   function veDropdownMuon() {
@@ -1679,14 +1764,17 @@
     const book = copy ? allBooks.find(b => b.id === copy.bookId) : null;
     if (!reader || !copy || !dueDate) { st.style.color = '#991b1b'; st.innerText = '⚠️ Chọn đầy đủ bạn đọc, sách và hạn trả!'; return; }
     const dkcbVal = copy.dkcb || copy.code || '';
-    await db.collection('loans').add({
+    const loanData = {
       readerId: reader.id, readerCode: reader.code, readerName: reader.name,
       copyId: copy.id, dkcb: dkcbVal, copyCode: dkcbVal, bookId: copy.bookId, bookTitle: book ? book.title : '',
       borrowDate: toIsoDate(), dueDate, status: 'Đang mượn'
-    });
+    };
+    const ref = await db.collection('loans').add(loanData);
     await db.collection('book_copies').doc(copy.id).update({ status: 'Đang mượn' });
+    allLoans.unshift({ id: ref.id, ...loanData });
+    copy.status = 'Đang mượn';
     st.style.color = '#166534'; st.innerText = `✅ Đã lập phiếu mượn ${dkcbVal} cho ${reader.name}!`;
-    await taiTatCaThuVien();
+    capNhatThongKe(); veDropdownMuon(); veBangMuon(); veBangSach();
   }
 
   function veBangMuon() {
@@ -1716,9 +1804,16 @@
   }
 
   async function traSach(loanId, copyId) {
-    await db.collection('loans').doc(loanId).update({ status: 'Đã trả', returnDate: toIsoDate() });
-    if (copyId) await db.collection('book_copies').doc(copyId).update({ status: 'Sẵn sàng' });
-    await taiTatCaThuVien();
+    const retDate = toIsoDate();
+    await db.collection('loans').doc(loanId).update({ status: 'Đã trả', returnDate: retDate });
+    const l = allLoans.find(x => x.id === loanId);
+    if (l) { l.status = 'Đã trả'; l.returnDate = retDate; }
+    if (copyId) {
+      await db.collection('book_copies').doc(copyId).update({ status: 'Sẵn sàng' });
+      const c = allCopies.find(x => x.id === copyId);
+      if (c) c.status = 'Sẵn sàng';
+    }
+    capNhatThongKe(); veDropdownMuon(); veBangMuon(); veBangSach();
   }
 
   function xuatCSVMuon() {
@@ -1799,11 +1894,17 @@
       dob, pin: chuanHoaNgaySinhPin(dob),
       phone: document.getElementById('r-phone').value.trim()
     };
-    if (id) await db.collection('readers').doc(id).update(data);
-    else await db.collection('readers').add(data);
+    if (id) {
+      await db.collection('readers').doc(id).update(data);
+      const idx = allReaders.findIndex(r => r.id === id);
+      if (idx !== -1) allReaders[idx] = { ...allReaders[idx], ...data };
+    } else {
+      const ref = await db.collection('readers').add(data);
+      allReaders.unshift({ id: ref.id, ...data });
+    }
     huySuaBanDoc();
     st.style.color = '#166534'; st.innerText = '✅ Đã lưu bạn đọc!';
-    await taiTatCaThuVien();
+    capNhatThongKe(); veBangBanDoc(); veDropdownMuon();
   }
   function suaBanDoc(id) {
     const r = allReaders.find(x => x.id === id); if (!r) return;
@@ -1826,8 +1927,9 @@
   async function xoaBanDoc(id) {
     if (!confirm('Xóa bạn đọc này?')) return;
     await db.collection('readers').doc(id).delete();
+    allReaders = allReaders.filter(r => r.id !== id);
     selectedReaderIds.delete(id);
-    await taiTatCaThuVien();
+    capNhatThongKe(); veBangBanDoc(); veDropdownMuon();
   }
   async function xoaNhieuBanDoc() {
     const ids = Array.from(selectedReaderIds);
@@ -1837,8 +1939,10 @@
       await db.collection('readers').doc(ids[i]).delete();
       capNhatProgress((i + 1) / ids.length * 100, `Đã xóa ${i + 1}/${ids.length}`);
     }
+    const idSet = new Set(ids);
+    allReaders = allReaders.filter(r => !idSet.has(r.id));
     selectedReaderIds.clear();
-    await taiTatCaThuVien();
+    capNhatThongKe(); veBangBanDoc(); veDropdownMuon();
     setTimeout(dongProgress, 500);
   }
   async function nhapExcelBanDoc(inp, typeLabel) {
@@ -1853,15 +1957,17 @@
         if (!name) continue;
         const code = String(r['Mã học sinh'] || r['Mã HS'] || r['Mã GV'] || r['Mã thẻ'] || r['code'] || ('BD' + Math.floor(1000 + Math.random()*9000))).trim().toUpperCase();
         const dob = String(r['Ngày sinh'] || r['dob'] || '').trim();
-        await db.collection('readers').add({
+        const data = {
           code, name, type: typeLabel,
           className: String(r['Lớp'] || r['Tổ'] || r['Lớp / Tổ'] || r['className'] || '').trim(),
           dob, pin: chuanHoaNgaySinhPin(dob),
           phone: String(r['SĐT'] || r['Số điện thoại'] || r['phone'] || '').trim()
-        });
+        };
+        const ref = await db.collection('readers').add(data);
+        allReaders.push({ id: ref.id, ...data });
         capNhatProgress(5 + (i + 1) / rows.length * 90, `Đang nhập ${i + 1}/${rows.length}: ${name}`);
       }
-      await taiTatCaThuVien();
+      capNhatThongKe(); veBangBanDoc(); veDropdownMuon();
       capNhatProgress(100, 'Hoàn tất!');
     } catch (e) { alert('❌ Lỗi import: ' + e.message); }
     finally { setTimeout(dongProgress, 600); inp.value = ''; }
@@ -1888,11 +1994,13 @@
       url = await ref.getDownloadURL();
     }
     if (!url) { st.style.color = '#991b1b'; st.innerText = '⚠️ Nhập link hoặc chọn file PDF!'; return; }
-    await db.collection('pdfs').add({ title, cat: document.getElementById('pdf-cat').value, url, note: document.getElementById('pdf-note').value.trim(), time: firebase.firestore.FieldValue.serverTimestamp() });
+    const data = { title, cat: document.getElementById('pdf-cat').value, url, note: document.getElementById('pdf-note').value.trim(), time: firebase.firestore.FieldValue.serverTimestamp() };
+    const docRef = await db.collection('pdfs').add(data);
+    allPdfs.unshift({ id: docRef.id, ...data });
     ['pdf-title','pdf-url','pdf-note'].forEach(i => document.getElementById(i).value = '');
     document.getElementById('pdf-file').value = '';
     st.style.color = '#166534'; st.innerText = '✅ Đã lưu tài liệu PDF!';
-    await taiTatCaThuVien();
+    veBangPDF();
   }
   function veBangPDF() {
     document.getElementById('list-pdfs').innerHTML = allPdfs.map(p => `<tr>
@@ -1903,7 +2011,8 @@
   async function xoaPDF(id) {
     if (!confirm('Xóa tài liệu PDF này?')) return;
     await db.collection('pdfs').doc(id).delete();
-    await taiTatCaThuVien();
+    allPdfs = allPdfs.filter(p => p.id !== id);
+    veBangPDF();
   }
 
   function fmt(cmd, val = null) { document.execCommand(cmd, false, val); }
@@ -1949,11 +2058,17 @@
       image: chuanHoaAnh(document.getElementById('image').value),
       time: firebase.firestore.FieldValue.serverTimestamp()
     };
-    if (id) await db.collection('news').doc(id).update(data);
-    else await db.collection('news').add(data);
+    if (id) {
+      await db.collection('news').doc(id).update(data);
+      const idx = allNews.findIndex(n => n.id === id);
+      if (idx !== -1) allNews[idx] = { ...allNews[idx], ...data };
+    } else {
+      const ref = await db.collection('news').add(data);
+      allNews.unshift({ id: ref.id, ...data, time: new Date() });
+    }
     huySuaTin();
     st.style.color = '#166534'; st.innerText = '✅ Đã lưu bài viết!';
-    await taiTatCaThuVien();
+    veBangTin();
   }
   function veBangTin() {
     document.getElementById('list-news').innerHTML = allNews.map(n => `<tr>
@@ -1987,7 +2102,8 @@
   async function xoaTin(id) {
     if (!confirm('Xóa bài viết này?')) return;
     await db.collection('news').doc(id).delete();
-    await taiTatCaThuVien();
+    allNews = allNews.filter(n => n.id !== id);
+    veBangTin();
   }
 
   const HM_TEXT_KEYS = [
@@ -2158,6 +2274,7 @@
     }
   }
 
+  // ==================== GIÁM SÁT EDUHUB (ĐÃ PHÂN QUYỀN NÚT XÓA) ====================
   async function taiGiamSatEduHub() {
     const [asSnap, subSnap, ntSnap] = await Promise.all([
       db.collection('assignments').orderBy('time', 'desc').get().catch(() => ({ forEach: () => {} })),
@@ -2169,42 +2286,50 @@
     subSnap.forEach(d => subs.push({ id: d.id, ...d.data() }));
     ntSnap.forEach(d => notices.push({ id: d.id, ...d.data() }));
 
+    const isAdmin = currentUser && currentUser.role === 'admin';
+    const myId = currentUser ? currentUser.id : '';
+
     document.getElementById('adm-eh-assign-cnt').innerText = assigns.length;
     document.getElementById('adm-eh-sub-cnt').innerText = subs.length;
     document.getElementById('adm-eh-notice-cnt').innerText = notices.length;
 
     document.getElementById('adm-eh-assign-body').innerHTML = assigns.map(a => {
       const cnt = subs.filter(s => s.assignmentId === a.id).length;
+      const canDel = isAdmin || (a.teacherId && a.teacherId === myId);
       return `<tr>
         <td><b>${a.title || ''}</b><br><small style="color:#64748b">${a.subject || ''}</small></td>
         <td>${a.teacherName || '—'}</td>
         <td><span class="badge bg-ok">${a.targetClass || '—'}</span></td>
         <td>${a.dueDate ? fmtDate(a.dueDate) : '—'}</td>
         <td><b>${cnt}</b> bài</td>
-        <td><button type="button" class="btn-sm b-del" onclick="admXoaBaiTap('${a.id}')">Xóa</button></td>
+        <td>${canDel ? `<button type="button" class="btn-sm b-del" onclick="admXoaBaiTap('${a.id}')">Xóa</button>` : '<span style="color:#94a3b8;font-size:12px">—</span>'}</td>
       </tr>`;
     }).join('') || '<tr><td colspan="6" style="color:#64748b">Chưa có bài tập nào.</td></tr>';
 
-    document.getElementById('adm-eh-notice-body').innerHTML = notices.map(n => `
+    document.getElementById('adm-eh-notice-body').innerHTML = notices.map(n => {
+      const canDel = isAdmin || (n.senderId && n.senderId === myId);
+      return `
       <tr>
         <td><b>${n.priority === 'urgent' ? '📌 ' : ''}${n.title || ''}</b><br><small style="color:#64748b">${(n.content || '').slice(0, 90)}</small></td>
         <td>${n.senderName || '—'}</td>
         <td>${(n.targetClasses || []).join(', ') || 'ALL'}</td>
         <td>${fmtDate(n.createdAt)}</td>
-        <td><button type="button" class="btn-sm b-del" onclick="admXoaThongBao('${n.id}')">Xóa</button></td>
-      </tr>`).join('') || '<tr><td colspan="5" style="color:#64748b">Chưa có thông báo nào.</td></tr>';
+        <td>${canDel ? `<button type="button" class="btn-sm b-del" onclick="admXoaThongBao('${n.id}')">Xóa</button>` : '<span style="color:#94a3b8;font-size:12px">—</span>'}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="5" style="color:#64748b">Chưa có thông báo nào.</td></tr>';
   }
   async function admXoaBaiTap(id) {
-    if (!confirm('Admin xác nhận xóa bài tập này?')) return;
+    if (!confirm('Xác nhận xóa bài tập này?')) return;
     await db.collection('assignments').doc(id).delete();
     taiGiamSatEduHub();
   }
   async function admXoaThongBao(id) {
-    if (!confirm('Admin xác nhận xóa thông báo này?')) return;
+    if (!confirm('Xác nhận xóa thông báo này?')) return;
     await db.collection('notices').doc(id).delete();
     taiGiamSatEduHub();
   }
 
+  // ==================== QUẢN TRỊ TÀI KHOẢN (CHẶN TRÙNG EMAIL) ====================
   async function luuTaiKhoan() {
     const id = document.getElementById('u-edit-id').value;
     const name = document.getElementById('u-name').value.trim();
@@ -2212,12 +2337,27 @@
     const password = document.getElementById('u-pass').value;
     const st = document.getElementById('u-status');
     if (!name || !email || !password) { st.style.color = '#991b1b'; st.innerText = '⚠️ Nhập đầy đủ thông tin!'; return; }
+
+    // Kiểm tra trùng email
+    const dup = allUsers.find(u => (u.email || '').trim().toLowerCase() === email && u.id !== id);
+    if (dup) {
+      st.style.color = '#991b1b';
+      st.innerText = '⚠️ Email này đã tồn tại trong hệ thống!';
+      return;
+    }
+
     const data = { name, email, password, role: document.getElementById('u-role').value, active: document.getElementById('u-active').value === 'true' };
-    if (id) await db.collection('admin_users').doc(id).update(data);
-    else await db.collection('admin_users').add(data);
+    if (id) {
+      await db.collection('admin_users').doc(id).update(data);
+      const idx = allUsers.findIndex(u => u.id === id);
+      if (idx !== -1) allUsers[idx] = { ...allUsers[idx], ...data };
+    } else {
+      const ref = await db.collection('admin_users').add(data);
+      allUsers.unshift({ id: ref.id, ...data });
+    }
     huySuaTaiKhoan();
     st.style.color = '#166534'; st.innerText = '✅ Đã lưu tài khoản!';
-    await taiTatCaThuVien();
+    veBangTaiKhoan();
   }
   function veBangTaiKhoan() {
     document.getElementById('list-users').innerHTML = allUsers.map(u => `<tr>
@@ -2246,7 +2386,8 @@
   async function xoaTaiKhoan(id) {
     if (!confirm('Xóa tài khoản này?')) return;
     await db.collection('admin_users').doc(id).delete();
-    await taiTatCaThuVien();
+    allUsers = allUsers.filter(u => u.id !== id);
+    veBangTaiKhoan();
   }
 </script>
 </body>

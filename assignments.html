@@ -143,8 +143,10 @@
         </div>
         <div class="grid-3">
           <div>
-            <label>Lớp nhận bài (* cách nhau bởi dấu phẩy)</label>
-            <input id="a-classes" placeholder="VD: 10A1, 10A2">
+            <label>Lớp nhận bài (*)</label>
+            <select id="a-classes">
+              <option value="">-- Đang tải danh sách lớp... --</option>
+            </select>
           </div>
           <div>
             <label>Hạn nộp</label>
@@ -225,8 +227,10 @@
             <input id="n-title" placeholder="VD: Lịch họp phụ huynh giữa kỳ 1">
           </div>
           <div>
-            <label>Lớp nhận (* ghi ALL nếu toàn trường)</label>
-            <input id="n-classes" placeholder="VD: 10A1 hoặc ALL">
+            <label>Lớp nhận (*)</label>
+            <select id="n-classes">
+              <option value="ALL">ALL – Toàn trường</option>
+            </select>
           </div>
         </div>
         <label>Mức độ ưu tiên</label>
@@ -333,6 +337,32 @@
     location.reload();
   }
 
+  async function taiDanhSachLop() {
+    try {
+      const snap = await db.collection('readers').get();
+      const setLop = new Set();
+      snap.forEach(d => {
+        const cls = String(d.data().className || '').trim().toUpperCase();
+        if (cls) setLop.add(cls);
+      });
+      const dsLop = Array.from(setLop).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+
+      const selA = document.getElementById('a-classes');
+      if (selA) {
+        selA.innerHTML = '<option value="">-- Chọn lớp --</option>' +
+          dsLop.map(c => `<option value="${c}">${c}</option>`).join('') +
+          '<option value="ALL">ALL – Toàn trường</option>';
+      }
+      const selN = document.getElementById('n-classes');
+      if (selN) {
+        selN.innerHTML = '<option value="ALL">ALL – Toàn trường</option>' +
+          dsLop.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+    } catch (e) {
+      console.error('Lỗi tải danh sách lớp:', e);
+    }
+  }
+
   async function sauKhiDangNhap() {
     document.getElementById('login-card').style.display = 'none';
     document.getElementById('tabs-wrap').style.display = 'block';
@@ -342,7 +372,7 @@
     pill.style.display = 'inline-block';
     pill.innerText = `${gv.name || gv.email} (${roleLabel})`;
     document.getElementById('btn-logout').style.display = 'inline-block';
-    await Promise.all([taiBaiDaGiao(), taiBaiNop(), taiThongBaoDaGui()]);
+    await Promise.all([taiDanhSachLop(), taiBaiDaGiao(), taiBaiNop(), taiThongBaoDaGui()]);
   }
 
   // 1. GIAO BÀI TẬP MỚI
@@ -524,7 +554,9 @@
     });
     msg.style.color = 'var(--ok)';
     msg.innerText = '✅ Đã gửi thông báo thành công!';
-    ['n-title','n-classes','n-content'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('n-title').value = '';
+    document.getElementById('n-classes').value = 'ALL';
+    document.getElementById('n-content').value = '';
     taiThongBaoDaGui();
   }
 

@@ -439,6 +439,11 @@
     return (Number(n) || 0).toLocaleString('vi-VN') + ' đ';
   }
 
+  function laGiaoVienNhanVien(user) {
+    const t = String((user && user.type) || '').toLowerCase();
+    return t.includes('giáo viên') || t.includes('nhân viên') || t.includes('gv') || t.includes('teacher') || t.includes('staff');
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     applyLang();
     const saved = localStorage.getItem('tvk_student_user') || localStorage.getItem('tvk_reader');
@@ -470,6 +475,8 @@
 
   function dangXuat() {
     localStorage.removeItem('tvk_student_user');
+    localStorage.removeItem('tvk_reader');
+    stu = null;
     location.reload();
   }
 
@@ -481,6 +488,20 @@
     pill.style.display = 'inline-block';
     pill.innerText = `${stu.name} (${stu.className || stu.code})`;
     document.getElementById('btn-logout').style.display = 'inline-block';
+
+    // Nếu là Giáo viên / Nhân viên: ẩn Báo bài & các mục dành riêng cho học sinh
+    const isStaff = laGiaoVienNhanVien(stu);
+    ['assignments', 'grades', 'conduct', 'tuition'].forEach(key => {
+      const btn = document.querySelector(`.tab-btn[data-tab="${key}"]`);
+      if (btn) btn.style.display = isStaff ? 'none' : '';
+    });
+    const assignStatCard = document.querySelector('.stat-card[onclick*="assignments"]');
+    if (assignStatCard) assignStatCard.style.display = isStaff ? 'none' : '';
+    const attendStatCard = document.querySelector('.stat-card[onclick*="conduct"]');
+    if (attendStatCard) attendStatCard.style.display = isStaff ? 'none' : '';
+    const tuitionStatCard = document.querySelector('.stat-card[onclick*="tuition"]');
+    if (tuitionStatCard) tuitionStatCard.style.display = isStaff ? 'none' : '';
+
     applyLang();
     await taiTatCaDuLieu();
   }
